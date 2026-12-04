@@ -1,0 +1,190 @@
+/*
+  Wellermann Design System v0.1
+  Technology-neutral reference CSS + Tailwind CSS 4 token bridge.
+  Import after `@import "tailwindcss"` in a Tailwind project.
+  Standalone browser use also works: this file does not require Tailwind.
+*/
+@import "./tokens.css";
+
+/* Tailwind CSS 4 reads these aliases. Browsers safely ignore @theme. */
+@theme inline {
+  --color-wm-canvas: var(--wm-canvas);
+  --color-wm-surface: var(--wm-surface);
+  --color-wm-tint: var(--wm-tint);
+  --color-wm-ink: var(--wm-ink);
+  --color-wm-text: var(--wm-text);
+  --color-wm-muted: var(--wm-muted);
+  --color-wm-rule: var(--wm-rule);
+  --color-wm-link: var(--wm-link);
+  --color-wm-accent: var(--wm-accent);
+  --color-wm-success: var(--wm-success);
+  --color-wm-warning: var(--wm-warning);
+  --color-wm-danger: var(--wm-danger);
+  --font-wm-ui: var(--wm-font-ui);
+  --font-wm-tech: var(--wm-font-tech);
+}
+
+/* Component reference styles. Opt-in using wm-* to avoid collisions. */
+.wm-app, .wm-app * { box-sizing: border-box; }
+.wm-app {
+  font-family: var(--wm-font-ui);
+  font-size: var(--wm-text-base);
+  line-height: 1.5;
+  color: var(--wm-text);
+  background: var(--wm-canvas);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+.wm-app button, .wm-app input, .wm-app select, .wm-app textarea { font: inherit; }
+.wm-app button { cursor: pointer; }
+.wm-app button:disabled { cursor: not-allowed; }
+.wm-app :where(a) { color: var(--wm-link); }
+.wm-app :where(a:hover) { text-decoration: underline; text-underline-offset: 3px; }
+.wm-app :focus-visible {
+  outline: 2px solid var(--wm-focus);
+  outline-offset: 2px;
+}
+.wm-app ::selection { background: var(--wm-ink); color: var(--wm-canvas); }
+.wm-mono, .wm-label, .wm-kicker, .wm-stat__value, .wm-table thead, .wm-data,
+.wm-btn, .wm-nav-brand, .wm-badge, .wm-meta {
+  font-family: var(--wm-font-tech);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Structure */
+.wm-shell { min-height: 100dvh; display: grid; grid-template-columns: var(--wm-sidebar) minmax(0, 1fr); }
+.wm-sidebar {
+  border-right: 1px solid var(--wm-rule);
+  background: var(--wm-surface);
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
+.wm-nav-brand {
+  padding: 23px 22px; border-bottom: 1px solid var(--wm-rule);
+  font-weight: 700; font-size: 15px; color: var(--wm-ink); letter-spacing: -.03em;
+}
+.wm-nav-brand span { color: var(--wm-accent); }
+.wm-side-section { padding: 22px 12px 10px; }
+.wm-side-footer { margin-top: auto; padding: 16px 22px; border-top: 1px solid var(--wm-rule); }
+.wm-nav-list { margin: 9px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.wm-nav-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; text-decoration: none; color: var(--wm-text) !important;
+  border-left: 2px solid transparent; min-height: 36px;
+  font-size: var(--wm-text-sm);
+}
+.wm-nav-link:hover { background: var(--wm-tint); text-decoration: none !important; }
+.wm-nav-link[aria-current="page"] {
+  color: var(--wm-ink) !important; background: var(--wm-tint); border-left-color: var(--wm-accent); font-weight: 650;
+}
+.wm-main { min-width: 0; }
+.wm-topbar {
+  min-height: 65px; border-bottom: 1px solid var(--wm-rule); background: var(--wm-surface);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px clamp(16px, 3.5vw, 40px);
+}
+.wm-content { max-width: var(--wm-content-max); margin: 0 auto; padding: 32px clamp(16px, 3.5vw, 40px) 56px; }
+.wm-section { margin-top: 28px; }
+.wm-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wm-row--between { justify-content: space-between; }
+.wm-title { margin: 7px 0 8px; color: var(--wm-ink); font-family: var(--wm-font-tech); font-size: clamp(24px, 2.8vw, 34px); line-height: 1.2; letter-spacing: -.035em; font-weight: 700; }
+.wm-subtitle { margin: 0; color: var(--wm-muted); max-width: 62ch; }
+.wm-kicker { color: var(--wm-muted); font-size: var(--wm-text-xs); letter-spacing: .08em; text-transform: uppercase; }
+.wm-label { color: var(--wm-muted); font-size: var(--wm-text-xs); letter-spacing: .06em; text-transform: uppercase; }
+.wm-meta { font-size: var(--wm-text-xs); color: var(--wm-muted); }
+.wm-muted { color: var(--wm-muted); }
+.wm-ink { color: var(--wm-ink); }
+.wm-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.wm-stat { background: var(--wm-surface); border: 1px solid var(--wm-rule); padding: 19px 20px; min-width: 0; }
+.wm-stat__value { color: var(--wm-ink); font-weight: 700; font-size: 28px; line-height: 1.3; margin-top: 11px; letter-spacing: -.05em; }
+.wm-stat__footer { font-size: 12px; margin-top: 6px; color: var(--wm-muted); }
+.wm-panel { border: 1px solid var(--wm-rule); background: var(--wm-surface); min-width: 0; }
+.wm-panel__header { padding: 17px 19px; border-bottom: 1px solid var(--wm-rule); }
+.wm-panel__title { margin: 0; font: 700 15px/1.4 var(--wm-font-tech); color: var(--wm-ink); }
+.wm-panel__body { padding: 18px 19px; }
+.wm-toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--wm-rule); }
+
+/* Buttons and inputs */
+.wm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--wm-control); padding: 0 15px;
+  border: 1px solid var(--wm-rule-strong); border-radius: var(--wm-radius);
+  background: var(--wm-surface); color: var(--wm-ink);
+  font-size: var(--wm-text-sm); font-weight: 650; line-height: 1.25;
+  text-decoration: none; white-space: nowrap;
+  transition: background var(--wm-motion-quick), transform var(--wm-motion-quick), box-shadow var(--wm-motion-quick);
+}
+.wm-btn:hover:not(:disabled) { background: var(--wm-tint); }
+.wm-btn:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: none; }
+.wm-btn--primary { background: var(--wm-accent); color: var(--wm-on-accent); border-color: var(--wm-accent); }
+.wm-btn--primary:hover:not(:disabled) { background: var(--wm-accent); transform: translate(-2px,-2px); box-shadow: 2px 2px 0 var(--wm-ink); }
+.wm-btn--quiet { background: transparent; border-color: var(--wm-rule); }
+.wm-btn--small { min-height: var(--wm-control-compact); padding: 0 11px; font-size: var(--wm-text-xs); }
+.wm-btn:disabled, .wm-btn[aria-disabled="true"], .wm-input:disabled { opacity: .5; }
+.wm-field { display: grid; gap: 6px; min-width: 0; }
+.wm-field label { color: var(--wm-ink); font-weight: 600; font-size: 13px; }
+.wm-input, .wm-select {
+  width: 100%; min-width: 0; min-height: var(--wm-control); padding: 0 12px;
+  border: 1px solid var(--wm-rule-strong); border-radius: var(--wm-radius);
+  background: var(--wm-surface); color: var(--wm-ink);
+}
+.wm-input::placeholder { color: var(--wm-muted); }
+.wm-input[aria-invalid="true"] { border-color: var(--wm-danger); }
+.wm-hint { color: var(--wm-muted); font-size: 12px; }
+.wm-search { min-width: min(100%, 240px); flex: 1; max-width: 330px; }
+
+/* Status and tables */
+.wm-badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--wm-rule); padding: 4px 8px; background: var(--wm-tint); font-size: 11px; font-weight: 600; color: var(--wm-ink); }
+.wm-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--wm-muted); }
+.wm-badge--ok::before { background: var(--wm-success); }
+.wm-badge--warn::before { background: var(--wm-warning); }
+.wm-badge--error::before { background: var(--wm-danger); }
+.wm-table-wrap { width: 100%; overflow-x: auto; }
+.wm-table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: var(--wm-text-sm); }
+.wm-table th {
+  height: 42px; padding: 8px 16px; text-align: left; font-size: 11px;
+  letter-spacing: .055em; font-weight: 650; text-transform: uppercase;
+  background: var(--wm-tint); color: var(--wm-muted); border-bottom: 1px solid var(--wm-rule-strong);
+}
+.wm-table td { height: var(--wm-table-row); padding: 8px 16px; border-bottom: 1px solid var(--wm-rule); vertical-align: middle; }
+.wm-table tbody tr:last-child td { border-bottom: none; }
+.wm-table tbody tr:hover { background: var(--wm-tint); }
+.wm-table th button { border: 0; background: transparent; color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; padding: 4px 0; }
+.wm-table th button:hover { color: var(--wm-ink); }
+.wm-table [data-sort="asc"]::after { content: ' ↑'; }
+.wm-table [data-sort="desc"]::after { content: ' ↓'; }
+.wm-table [data-sort="none"]::after { content: ' ↕'; }
+.wm-table [data-selected="true"] { background: var(--wm-tint); }
+.wm-data { color: var(--wm-ink); font-size: 12px; }
+.wm-empty { padding: 28px; text-align: center; color: var(--wm-muted); }
+.wm-table-footer { padding: 12px 18px; border-top: 1px solid var(--wm-rule); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+
+/* Example dialog. In Vue/Vuetify0 keep its accessibility and focus management. */
+.wm-dialog { border: 1px solid var(--wm-rule-strong); border-radius: 0; background: var(--wm-surface); color: var(--wm-text); padding: 0; width: min(92vw, 480px); max-height: min(90dvh, 680px); box-shadow: 7px 7px 0 color-mix(in srgb, var(--wm-ink) 22%, transparent); }
+.wm-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.wm-dialog__head { border-bottom: 1px solid var(--wm-rule); padding: 20px; }
+.wm-dialog__body { padding: 20px; }
+.wm-dialog__foot { border-top: 1px solid var(--wm-rule); padding: 15px 20px; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+
+/* Compact desktop density is opt-in; never shrink focus affordances invisibly. */
+.wm-app[data-density="compact"] .wm-table td { height: var(--wm-table-row-compact); padding-top: 5px; padding-bottom: 5px; }
+.wm-app[data-density="compact"] .wm-input,
+.wm-app[data-density="compact"] .wm-select,
+.wm-app[data-density="compact"] .wm-btn { min-height: var(--wm-control-compact); }
+
+@media (max-width: 980px) {
+  .wm-shell { grid-template-columns: 1fr; }
+  .wm-sidebar { display: none; }
+  .wm-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .wm-content { padding-top: 20px; }
+  .wm-metrics { grid-template-columns: 1fr; }
+  .wm-topbar { min-height: 58px; }
+  .wm-title { font-size: 25px; }
+  .wm-search { max-width: none; }
+  .wm-toolbar > * { flex-grow: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-app *, .wm-app *::before, .wm-app *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

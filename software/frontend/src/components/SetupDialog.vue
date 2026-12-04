@@ -2,15 +2,8 @@
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { SelectDataDirectory, CompleteSetup } from '../api.js';
-import {
-  NButton,
-  NCard,
-  NSpace,
-  NText,
-  NAlert,
-  NCode,
-  useMessage,
-} from 'naive-ui';
+import { useMessage } from '../composables/message.js';
+import { WButton, WCard, WSpace, WText, WAlert, WCode } from './ui';
 
 const { t } = useI18n();
 const message = useMessage();
@@ -22,26 +15,19 @@ const errorMessage = ref('');
 const isCompleting = ref(false);
 
 async function selectDirectory() {
-  console.log('Starting directory selection...');
   isSelecting.value = true;
   errorMessage.value = '';
 
   try {
-    console.log('Calling SelectDataDirectory()...');
     const result = await SelectDataDirectory();
-    console.log('Result received:', result);
-
     if (result.success) {
-      console.log('Directory selected:', result.data);
       selectedDirectory.value = result.data;
       message.success(t('setup.directorySelected') || 'Directory selected');
     } else {
-      console.error('Selection failed:', result.error);
       errorMessage.value = result.error || 'Fehler bei Verzeichnis-Auswahl';
       message.error(errorMessage.value);
     }
   } catch (error) {
-    console.error('Exception caught:', error);
     errorMessage.value = 'Unerwarteter Fehler: ' + error.message;
     message.error(errorMessage.value);
   } finally {
@@ -50,25 +36,20 @@ async function selectDirectory() {
 }
 
 async function startApp() {
-  console.log('Starting app with directory:', selectedDirectory.value);
   isCompleting.value = true;
   errorMessage.value = '';
 
   try {
     const result = await CompleteSetup(selectedDirectory.value);
-
     if (result.success) {
-      console.log('Setup completed successfully!');
       message.success(t('setup.setupComplete') || 'Setup complete!');
       emit('setupComplete', selectedDirectory.value);
     } else {
-      console.error('Setup failed:', result.error);
       errorMessage.value = result.error || 'Fehler beim Setup';
       message.error(errorMessage.value);
       selectedDirectory.value = '';
     }
   } catch (error) {
-    console.error('Exception during setup:', error);
     errorMessage.value = 'Unerwarteter Fehler: ' + error.message;
     message.error(errorMessage.value);
     selectedDirectory.value = '';
@@ -86,121 +67,84 @@ function changeDirectory() {
 <template>
   <div class="setup-overlay">
     <div class="setup-container">
-      <n-card size="large" class="setup-card">
-        <n-space vertical :size="24" align="center">
+      <WCard class="setup-card">
+        <WSpace vertical :size="24" align="stretch">
           <!-- Logo & Header -->
           <div class="header-section">
             <img src="../assets/logo.svg" alt="Metric Neo Logo" class="logo" />
-            <h1 class="title">{{ t('setup.welcome') }}</h1>
-            <p class="subtitle">{{ t('setup.subtitle') }}</p>
+            <h1 class="wm-title" style="font-size: 28px">{{ t('setup.welcome') }}</h1>
+            <p class="wm-subtitle">{{ t('setup.subtitle') }}</p>
           </div>
 
           <!-- Content -->
           <div class="content-section">
             <!-- Schritt 1: Verzeichnis wählen -->
             <div v-if="!selectedDirectory">
-              <n-alert type="info" style="margin-bottom: 20px;">
-                <n-space vertical :size="8">
-                  <n-text strong>{{ t('setup.firstSetup') }}</n-text>
-                  <n-text>{{ t('setup.selectDirectory') }}</n-text>
-                  <n-text depth="3" style="font-size: 0.9em;">
-                    💡 {{ t('setup.tipCreateFolder') }} <n-code>MetricNeo</n-code>)
-                  </n-text>
-                  <n-text depth="3" style="font-size: 0.9em;">
+              <WAlert type="info" style="margin-bottom: 20px">
+                <WSpace vertical :size="8" align="stretch">
+                  <WText strong>{{ t('setup.firstSetup') }}</WText>
+                  <WText>{{ t('setup.selectDirectory') }}</WText>
+                  <WText type="secondary" size="0.9em">
+                    💡 {{ t('setup.tipCreateFolder') }} <WCode>MetricNeo</WCode>)
+                  </WText>
+                  <WText type="secondary" size="0.9em">
                     {{ t('setup.dataStorage') }}
-                  </n-text>
-                </n-space>
-              </n-alert>
+                  </WText>
+                </WSpace>
+              </WAlert>
 
-              <n-button
-                type="primary"
-                size="large"
-                block
-                @click="selectDirectory"
-                :loading="isSelecting"
-              >
-                <template #icon>
-                  <span class="mdi mdi-folder-open"></span>
-                </template>
-                {{ t('setup.buttonSelectDir') }}
-              </n-button>
+              <WButton variant="primary" block :disabled="isSelecting" @click="selectDirectory">
+                <span class="mdi mdi-folder-open" />
+                {{ isSelecting ? '...' : t('setup.buttonSelectDir') }}
+              </WButton>
             </div>
 
             <!-- Schritt 2: Bestätigung & Start -->
             <div v-if="selectedDirectory">
-              <n-alert type="success" style="margin-bottom: 16px;">
-                <n-space vertical :size="8">
-                  <n-text strong>{{ t('setup.selectedDirectory') }}</n-text>
-                  <n-code style="word-break: break-all; display: block;">
-                    {{ selectedDirectory }}
-                  </n-code>
-                </n-space>
-              </n-alert>
+              <WAlert type="success" style="margin-bottom: 16px">
+                <WSpace vertical :size="8" align="stretch">
+                  <WText strong>{{ t('setup.selectedDirectory') }}</WText>
+                  <WCode style="word-break: break-all; display: block">{{ selectedDirectory }}</WCode>
+                </WSpace>
+              </WAlert>
 
-              <n-card size="small" embedded style="margin-bottom: 16px;">
-                <n-text strong style="display: block; margin-bottom: 12px;">
+              <WCard style="margin-bottom: 16px; border-style: dashed">
+                <WText strong style="display: block; margin-bottom: 12px">
                   {{ t('setup.foldersCreated') }}
-                </n-text>
-                <n-space vertical :size="4">
-                  <n-text depth="3">
-                    <span class="mdi mdi-folder" style="margin-right: 8px;"></span>
-                    profiles/
-                  </n-text>
-                  <n-text depth="3">
-                    <span class="mdi mdi-folder" style="margin-right: 8px;"></span>
-                    projectiles/
-                  </n-text>
-                  <n-text depth="3">
-                    <span class="mdi mdi-folder" style="margin-right: 8px;"></span>
-                    sessions/
-                  </n-text>
-                  <n-text depth="3">
-                    <span class="mdi mdi-folder" style="margin-right: 8px;"></span>
-                    sights/
-                  </n-text>
-                </n-space>
-              </n-card>
+                </WText>
+                <WSpace vertical :size="4" align="stretch">
+                  <WText type="secondary" v-for="d in ['profiles/', 'projectiles/', 'sessions/', 'sights/']" :key="d">
+                    <span class="mdi mdi-folder" style="margin-right: 8px" />{{ d }}
+                  </WText>
+                </WSpace>
+              </WCard>
 
-              <n-space justify="space-between">
-                <n-button
-                  @click="changeDirectory"
-                  :disabled="isCompleting"
-                  secondary
-                >
-                  <template #icon>
-                    <span class="mdi mdi-arrow-left"></span>
-                  </template>
+              <WSpace justify="space-between">
+                <WButton variant="quiet" :disabled="isCompleting" @click="changeDirectory">
+                  <span class="mdi mdi-arrow-left" />
                   {{ t('setup.buttonChangeDir') }}
-                </n-button>
-
-                <n-button
-                  type="success"
-                  size="large"
-                  @click="startApp"
-                  :loading="isCompleting"
-                >
-                  <template #icon>
-                    <span class="mdi mdi-rocket-launch"></span>
-                  </template>
-                  {{ t('setup.buttonStart') }}
-                </n-button>
-              </n-space>
+                </WButton>
+                <WButton variant="primary" :disabled="isCompleting" @click="startApp">
+                  <span class="mdi mdi-rocket-launch" />
+                  {{ isCompleting ? '...' : t('setup.buttonStart') }}
+                </WButton>
+              </WSpace>
             </div>
 
             <!-- Error -->
-            <n-alert v-if="errorMessage" type="error" style="margin-top: 16px;">
+            <WAlert v-if="errorMessage" type="error" style="margin-top: 16px">
               {{ errorMessage }}
-            </n-alert>
+            </WAlert>
           </div>
 
           <!-- Footer -->
           <div class="footer-section">
-            <n-text depth="3" style="text-align: center; font-size: 0.85em;">
-              {{ t('setup.configLocation') }} <n-code>~/.config/metric-neo/</n-code>
-            </n-text>
+            <WText type="secondary" size="0.85em" style="text-align: center">
+              {{ t('setup.configLocation') }} <WCode>~/.config/metric-neo/</WCode>
+            </WText>
           </div>
-        </n-space>
-      </n-card>
+        </WSpace>
+      </WCard>
     </div>
   </div>
 </template>
@@ -208,21 +152,14 @@ function changeDirectory() {
 <style scoped>
 .setup-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100vw;
-  height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  inset: 0;
   z-index: 10000;
   overflow-y: auto;
-  overflow-x: hidden;
+  background: var(--wm-canvas);
 }
 
 .setup-container {
   min-height: 100vh;
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -232,8 +169,6 @@ function changeDirectory() {
 .setup-card {
   max-width: 600px;
   width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  border-radius: 16px;
 }
 
 .header-section {
@@ -249,26 +184,10 @@ function changeDirectory() {
   margin: 0 auto 20px auto;
 }
 
-.title {
-  margin: 0 0 8px 0;
-  font-size: 1.8em;
-  font-weight: 600;
-}
-
-.subtitle {
-  margin: 0;
-  font-size: 1em;
-  opacity: 0.7;
-}
-
-.content-section {
-  width: 100%;
-}
-
 .footer-section {
   width: 100%;
   padding-top: 16px;
   margin-top: 16px;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-top: 1px solid var(--wm-rule);
 }
 </style>

@@ -1,19 +1,17 @@
 <template>
   <div class="page">
-    <n-card :segmented="true">
+    <WCard >
       <template #header>
         <div class="header">
-          <n-button text @click="$router.back()" size="small">
-            <template #icon>
-              <span class="mdi mdi-arrow-left"></span>
-            </template>
-          </n-button>
+          <WButton variant="quiet" @click="$router.back()">
+            
+          </WButton>
           <span class="mdi mdi-crosshairs"></span>
           <span>{{ t('sessions.detail') || 'Session Detail' }}</span>
         </div>
       </template>
 
-      <n-space vertical size="large" style="max-width: 900px; margin: 0 auto;">
+      <WSpace vertical  style="max-width: 900px; margin: 0 auto;">
         <!-- Velocity Flash Display -->
         <transition name="flash">
           <div v-if="showFlash" class="velocity-flash">
@@ -33,146 +31,145 @@
         </div>
 
         <!-- Chrono Status -->
-        <n-space align="center">
-          <n-text>{{ t('sessions.chronoStatus') || 'Chrono' }}:</n-text>
-          <n-tag :type="chronoConfigured ? 'success' : 'warning'" size="small">
+        <WSpace align="center">
+          <WText>{{ t('sessions.chronoStatus') || 'Chrono' }}:</WText>
+          <WTag :type="chronoConfigured ? 'success' : 'warning'">
             {{ chronoConfigured ? (t('sessions.chronoConfigured') || 'Configured') : (t('sessions.chronoNotConfigured') || 'Not configured') }}
-          </n-tag>
-          <n-text v-if="chronoConfigured" depth="3">
+          </WTag>
+          <WText v-if="chronoConfigured" type="secondary">
             {{ chronoConfig.port }} @ {{ chronoConfig.baudRate }}
-          </n-text>
-        </n-space>
+          </WText>
+        </WSpace>
 
         <!-- Recording Section -->
-        <n-card size="small">
-          <n-space vertical size="small" style="width: 100%;">
-            <n-space align="center" justify="space-between">
-              <n-text strong>{{ t('sessions.recordShot') || 'Record Shot' }}</n-text>
-              <n-tag v-if="chronoListening" size="small" type="success" style="animation: pulse 1s infinite;">
+        <WCard>
+          <WSpace vertical style="width: 100%;">
+            <WSpace align="center" justify="space-between">
+              <WText strong>{{ t('sessions.recordShot') || 'Record Shot' }}</WText>
+              <WTag v-if="chronoListening" variant="primary" style="animation: pulse 1s infinite;">
                 <span class="mdi mdi-pulse"></span>
                 {{ t('sessions.listening') || 'Listening...' }}
-              </n-tag>
-            </n-space>
+              </WTag>
+            </WSpace>
 
-            <n-space align="center">
-              <n-input-number v-model:value="recordVelocity" :min="0" :step="0.1" style="width: 160px;" />
-              <n-text>m/s</n-text>
-            </n-space>
+            <WSpace align="center">
+              <WNumberField v-model="recordVelocity" :min="0" :step="0.1" style="width: 160px;" />
+              <WText>m/s</WText>
+            </WSpace>
 
-            <n-space>
-              <n-button
-                type="primary"
+            <WSpace>
+              <WButton
+                variant="primary"
                 @click="handleRecordShot"
-                :loading="recording"
-                :disabled="!session"
+                :disabled="recording || !session"
               >
                 {{ t('sessions.record') || 'Record' }}
-              </n-button>
-              <n-button
+              </WButton>
+              <WButton
                 v-if="!chronoListening"
-                type="info"
+                variant="quiet"
                 @click="startMeasurement"
                 :disabled="!chronoConfigured"
               >
                 {{ t('sessions.startMeasurement') || 'Start Measurement' }}
-              </n-button>
-              <n-button
+              </WButton>
+              <WButton
                 v-if="chronoListening"
-                type="warning"
+                variant="quiet"
                 @click="stopMeasurement"
               >
                 {{ t('sessions.stopMeasurement') || 'Stop' }}
-              </n-button>
-            </n-space>
+              </WButton>
+            </WSpace>
 
-            <n-text depth="3" style="display: block; margin-top: 4px;">
+            <WText type="secondary" style="display: block; margin-top: 4px;">
               {{ chronoConfigured ? (t('sessions.chronoReady') || 'Chrono ready') : (t('sessions.chronoManual') || 'Manual input') }}
-            </n-text>
-          </n-space>
-        </n-card>
+            </WText>
+          </WSpace>
+        </WCard>
 
         <!-- Statistics -->
-        <n-card size="small">
-          <n-text strong>{{ t('sessions.statistics') || 'Statistics' }}</n-text>
-          <n-grid :cols="3" :x-gap="12" :y-gap="12" style="margin-top: 12px;">
-            <n-gi>
+        <WCard>
+          <WText strong>{{ t('sessions.statistics') || 'Statistics' }}</WText>
+          <WGrid :cols="3" :x-gap="12" :y-gap="12" style="margin-top: 12px;">
+            <WGi>
               <div class="stat-item">
                 <div class="stat-label">{{ t('sessions.avgVelocity') || 'Avg Velocity' }}</div>
                 <div class="stat-value">{{ formatNumber(stats.avgVelocityMPS, 2) }} m/s</div>
               </div>
-            </n-gi>
-            <n-gi>
+            </WGi>
+            <WGi>
               <div class="stat-item">
                 <div class="stat-label">{{ t('sessions.stdDev') || 'Std. Deviation' }}</div>
                 <div class="stat-value">{{ formatNumber(stats.standardDeviation, 2) }} m/s</div>
               </div>
-            </n-gi>
-            <n-gi>
+            </WGi>
+            <WGi>
               <div class="stat-item">
                 <div class="stat-label">{{ t('sessions.extremeSpread') || 'Extreme Spread' }}</div>
                 <div class="stat-value">{{ formatNumber(stats.extremeSpread, 2) }} m/s</div>
               </div>
-            </n-gi>
-            <n-gi>
+            </WGi>
+            <WGi>
               <div class="stat-item">
                 <div class="stat-label">{{ t('sessions.minVelocity') || 'Min' }}</div>
                 <div class="stat-value">{{ formatNumber(stats.minVelocityMPS, 2) }} m/s</div>
               </div>
-            </n-gi>
-            <n-gi>
+            </WGi>
+            <WGi>
               <div class="stat-item">
                 <div class="stat-label">{{ t('sessions.maxVelocity') || 'Max' }}</div>
                 <div class="stat-value">{{ formatNumber(stats.maxVelocityMPS, 2) }} m/s</div>
               </div>
-            </n-gi>
-            <n-gi>
+            </WGi>
+            <WGi>
               <div class="stat-item">
                 <div class="stat-label">{{ t('sessions.avgEnergy') || 'Avg Energy' }}</div>
                 <div class="stat-value">{{ formatNumber(stats.avgEnergyJoules, 2) }} J</div>
               </div>
-            </n-gi>
-          </n-grid>
-        </n-card>
+            </WGi>
+          </WGrid>
+        </WCard>
 
         <!-- Shots Table -->
-        <n-card size="small">
-          <n-text strong>{{ t('sessions.shots') || 'Shots' }} ({{ session?.shots?.length || 0 }})</n-text>
+        <WCard>
+          <WText strong>{{ t('sessions.shots') || 'Shots' }} ({{ session?.shots?.length || 0 }})</WText>
           <div v-if="!session?.shots?.length" style="margin-top: 12px; padding: 20px; text-align: center;">
-            <n-empty :description="t('common.noData') || 'No shots'" />
+            <WEmpty :description="t('common.noData') || 'No shots'" />
           </div>
-          <n-data-table
+          <WTable
             v-else
             :columns="shotColumns"
             :data="session.shots"
             :pagination="false"
             style="margin-top: 12px;"
           />
-        </n-card>
+        </WCard>
 
         <!-- Note -->
-        <n-card size="small">
-          <n-text strong>{{ t('sessions.note') || 'Note' }}</n-text>
-          <n-space align="center" style="margin-top: 8px; width: 100%;">
-            <n-input
-              v-model:value="noteEdit"
+        <WCard>
+          <WText strong>{{ t('sessions.note') || 'Note' }}</WText>
+          <WSpace align="center" style="margin-top: 8px; width: 100%;">
+            <WInput
+              v-model="noteEdit"
               type="textarea"
-              :autosize="{ minRows: 2, maxRows: 4 }"
+              :rows="3"
               style="flex: 1;"
             />
-            <n-button type="primary" @click="handleSaveNote" :loading="savingNote">
+            <WButton variant="primary" @click="handleSaveNote" :disabled="savingNote">
               {{ t('common.save') || 'Save' }}
-            </n-button>
-          </n-space>
-        </n-card>
+            </WButton>
+          </WSpace>
+        </WCard>
 
         <!-- Delete Button -->
-        <n-space>
-          <n-button type="error" @click="handleDelete">
+        <WSpace>
+          <WButton variant="danger" @click="handleDelete">
             {{ t('common.delete') || 'Delete' }}
-          </n-button>
-        </n-space>
-      </n-space>
-    </n-card>
+          </WButton>
+        </WSpace>
+      </WSpace>
+    </WCard>
   </div>
 </template>
 
@@ -180,21 +177,6 @@
 import { ref, h, onMounted, onBeforeUnmount, computed } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import {
-  NButton,
-  NCard,
-  NDataTable,
-  NEmpty,
-  NGrid,
-  NGi,
-  NInput,
-  NInputNumber,
-  NSpace,
-  NTag,
-  NText,
-  useDialog,
-  useMessage,
-} from 'naive-ui';
 
 const { t } = useI18n();
 const router = useRouter();
@@ -238,6 +220,7 @@ const showFlash = ref(false);
 let flashTimer = null;
 
 import { getBinding } from '../api.js';
+import { WButton, WCard, WEmpty, WForm, WFormItem, WGrid, WGi, WInput, WNumberField, WSelect, WSpace, WSpin, WSwitch, WTable, WTag, WText, WDivider, WAlert, WCode, WModal } from '../components/ui';
 
 const parseWailsResult = (result) => {
   if (!result?.data) return result;
@@ -335,13 +318,13 @@ const shotColumns = [
     title: t('sessions.actions') || 'Actions',
     key: 'actions',
     align: 'center',
-    render: (row, index) => h(NSpace, null, {
+    render: (row, index) => h(WSpace, null, {
       default: () => [
         h(
           NButton,
           {
-            text: true,
-            type: 'warning',
+            variant: 'quiet',
+            variant: 'quiet',
             size: 'small',
             disabled: !row.valid,
             onClick: () => handleMarkInvalid(index),
@@ -519,7 +502,6 @@ const handleDelete = () => {
 };
 
 onMounted(async () => {
-  await new Promise(resolve => setTimeout(resolve, 100));
   const sessionId = route.params.id;
   if (sessionId) {
     await loadChronoConfig();
@@ -559,20 +541,20 @@ onBeforeUnmount(() => {
 
 .detail-meta {
   font-size: 0.9rem;
-  color: var(--n-text-color-3);
+  color: var(--wm-muted);
   margin-top: 4px;
 }
 
 .stat-item {
   padding: 12px;
-  border: 1px solid var(--n-border-color);
+  border: 1px solid var(--wm-rule);
   border-radius: 4px;
   text-align: center;
 }
 
 .stat-label {
   font-size: 0.85rem;
-  color: var(--n-text-color-3);
+  color: var(--wm-muted);
   margin-bottom: 4px;
 }
 

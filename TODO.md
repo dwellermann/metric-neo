@@ -9,21 +9,21 @@ Entscheidungen: Wails **v3.0.0** direkt (kein v2.17-Zwischenschritt), UI auf **@
 - [x] Skill `.opencode/skills/wellermann-ui/SKILL.md`
 - [x] Skill `.opencode/skills/domain-rules/SKILL.md`
 
-## Phase 1 — Build reparieren + Port auf Wails v3.0.0
-- [ ] Velocity-Test-Fix: 0 m/s als gültige Fehlmessung erlauben → `go test ./...` grün
-- [ ] `go.mod`: `github.com/wailsapp/wails/v3` v3.0.0, Go-Directive anheben, `go mod tidy`
-- [ ] `main.go` auf v3-Modell portieren (explizites Application/Window statt `wails.Run`)
-- [ ] `app.go` portieren (v2 `Bind`/`runtime.*` → v3 Services/APIs; Fachlogik bleibt)
-- [ ] `wails3` CLI installieren, `wailsjs/`-Bindings neu generieren, `@wailsio/runtime` auf v3 pinnen
-- [ ] Frontend: `npm install` (vite fix), `npm run build` grün
-- [ ] `wails.json` auf v3-Format anpassen, `build.sh` wieder +x
-- [ ] `wails3 build` (Linux) erfolgreich
+## Phase 1 — Build reparieren + Port auf Wails v3 (erledigt: v3.1.0)
+- [x] Velocity-Test-Fix: 0 m/s als gültige Fehlmessung erlauben → `go test ./...` grün
+- [x] `go.mod`: `github.com/wailsapp/wails/v3` v3.0.0, Go-Directive anheben, `go mod tidy`
+- [x] `main.go` auf v3-Modell portieren (explizites Application/Window statt `wails.Run`)
+- [x] `app.go` portieren (v2 `Bind`/`runtime.*` → v3 Services/APIs; Fachlogik bleibt)
+- [x] `wails3` CLI installieren, `wailsjs/`-Bindings neu generieren, `@wailsio/runtime` auf v3 pinnen
+- [x] Frontend: `npm install` (vite fix), `npm run build` grün
+- [x] `wails.json` auf v3-Format anpassen, `build.sh` wieder +x
+- [x] `wails3 build` (Linux) erfolgreich
 
 ## Phase 2 — UI: Naive-UI raus, Vuetify0 + Wellermann Design
-- [ ] Wellermann `tokens.css`/`tokens.json` aus `KLUB/wellermann-design-system` übernehmen, Light/Dark-Theme
-- [ ] `@vuetify/v0` installieren, Komponenten-Schicht `src/components/ui/` bauen
-- [ ] Views migrieren: Dashboard, Profiles, Projectiles, Sessions, SessionDetail, Sights, Settings + MainApp
-- [ ] Naive-UI komplett entfernen, i18n de/en erhalten
+- [x] Wellermann `tokens.css`/`tokens.json` aus `KLUB/wellermann-design-system` übernehmen, Light/Dark-Theme
+- [x] `@vuetify/v0` installieren, Komponenten-Schicht `src/components/ui/` bauen
+- [x] Views migrieren: Dashboard, Profiles, Projectiles, Sessions, SessionDetail, Sights, Settings + MainApp
+- [x] Naive-UI komplett entfernen, i18n de/en erhalten
 
 ## Phase 3 — Build testen / CI
 - [ ] `go vet ./...`, `go test ./...`, `npm run build`, `wails3 build` alle grün

@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <n-card :segmented="true">
+    <WCard>
       <template #header>
         <div class="header">
           <span class="mdi mdi-ammunition"></span>
@@ -9,139 +9,103 @@
       </template>
 
       <template #header-extra>
-        <n-button type="primary" @click="showCreateModal = true" :disabled="loading">
-          <template #icon>
-            <span class="mdi mdi-plus"></span>
-          </template>
+        <WButton variant="primary" :disabled="loading" @click="showCreateModal = true">
+          <span class="mdi mdi-plus"></span>
           {{ t('common.add') || 'Add' }}
-        </n-button>
+        </WButton>
       </template>
 
       <!-- Loading State -->
       <div v-if="loading" style="padding: 40px; text-align: center;">
-        <n-spin size="large" />
+        <WSpin />
       </div>
 
       <!-- Empty State -->
-      <n-empty v-else-if="projectiles.length === 0" :description="t('common.noData') || 'No projectiles'" />
+      <WEmpty v-else-if="projectiles.length === 0" :description="t('common.noData') || 'No projectiles'" />
 
       <!-- Projectiles Table -->
-      <n-data-table v-else :columns="columns" :data="projectiles" :pagination="false" />
-    </n-card>
+      <WTable v-else :columns="columns" :data="projectiles" :pagination="false" />
+    </WCard>
 
     <!-- Create Projectile Modal -->
-    <n-modal v-model:show="showCreateModal" preset="dialog" :title="t('projectiles.createNew') || 'New Projectile'">
-      <n-form ref="createFormRef" :model="createForm" :rules="formRules">
-        <n-form-item :label="t('projectiles.name') || 'Name'" path="name">
-          <n-input v-model:value="createForm.name" placeholder="e.g., .308 Match" />
-        </n-form-item>
-        <n-form-item :label="t('projectiles.weight') || 'Weight (g)'" path="weight">
-          <n-input-number v-model:value="createForm.weight" :min="0" :step="0.001" :precision="3" />
-        </n-form-item>
-        <n-form-item :label="t('projectiles.bc') || 'BC'" path="bc">
-          <n-input-number v-model:value="createForm.bc" :min="0" :max="1" :step="0.001" />
-        </n-form-item>
-      </n-form>
+    <WModal v-model:show="showCreateModal" :title="t('projectiles.createNew') || 'New Projectile'">
+      <WForm ref="createFormRef" :model="createForm" :rules="formRules">
+        <WFormItem :label="t('projectiles.name') || 'Name'" path="name">
+          <WInput v-model="createForm.name" placeholder="e.g., .308 Match" />
+        </WFormItem>
+        <WFormItem :label="t('projectiles.weight') || 'Weight (g)'" path="weight">
+          <WNumberField v-model="createForm.weight" :min="0" :step="0.001" />
+        </WFormItem>
+        <WFormItem :label="t('projectiles.bc') || 'BC'" path="bc">
+          <WNumberField v-model="createForm.bc" :min="0" :max="1" :step="0.001" />
+        </WFormItem>
+      </WForm>
 
-      <template #action>
-        <n-space>
-          <n-button @click="showCreateModal = false">{{ t('common.cancel') || 'Cancel' }}</n-button>
-          <n-button type="primary" @click="handleCreateProjectile" :loading="creating">
+      <template #footer>
+        <WSpace>
+          <WButton variant="quiet" @click="showCreateModal = false">{{ t('common.cancel') || 'Cancel' }}</WButton>
+          <WButton variant="primary" :disabled="creating" @click="handleCreateProjectile">
             {{ t('common.create') || 'Create' }}
-          </n-button>
-        </n-space>
+          </WButton>
+        </WSpace>
       </template>
-    </n-modal>
+    </WModal>
 
     <!-- Edit Projectile Modal -->
-    <n-modal v-model:show="showEditModal" preset="dialog" :title="t('projectiles.edit') || 'Edit Projectile'">
-      <n-form v-if="editingProjectile" ref="editFormRef" :model="editForm" :rules="formRules">
-        <n-form-item :label="t('projectiles.name') || 'Name'" path="name">
-          <n-input v-model:value="editForm.name" />
-        </n-form-item>
-        <n-form-item :label="t('projectiles.weight') || 'Weight (g)'" path="weight">
-          <n-input-number v-model:value="editForm.weight" :min="0" :step="0.001" :precision="3" />
-        </n-form-item>
-        <n-form-item :label="t('projectiles.bc') || 'BC'" path="bc">
-          <n-input-number v-model:value="editForm.bc" :min="0" :max="1" :step="0.001" />
-        </n-form-item>
-      </n-form>
+    <WModal v-model:show="showEditModal" :title="t('projectiles.edit') || 'Edit Projectile'">
+      <WForm v-if="editingProjectile" ref="editFormRef" :model="editForm" :rules="formRules">
+        <WFormItem :label="t('projectiles.name') || 'Name'" path="name">
+          <WInput v-model="editForm.name" />
+        </WFormItem>
+        <WFormItem :label="t('projectiles.weight') || 'Weight (g)'" path="weight">
+          <WNumberField v-model="editForm.weight" :min="0" :step="0.001" />
+        </WFormItem>
+        <WFormItem :label="t('projectiles.bc') || 'BC'" path="bc">
+          <WNumberField v-model="editForm.bc" :min="0" :max="1" :step="0.001" />
+        </WFormItem>
+      </WForm>
 
-      <template #action>
-        <n-space>
-          <n-button @click="showEditModal = false">{{ t('common.cancel') || 'Cancel' }}</n-button>
-          <n-button type="primary" @click="handleSaveProjectile" :loading="saving">
+      <template #footer>
+        <WSpace>
+          <WButton variant="quiet" @click="showEditModal = false">{{ t('common.cancel') || 'Cancel' }}</WButton>
+          <WButton variant="primary" :disabled="saving" @click="handleSaveProjectile">
             {{ t('common.save') || 'Save' }}
-          </n-button>
-        </n-space>
+          </WButton>
+        </WSpace>
       </template>
-    </n-modal>
+    </WModal>
   </div>
 </template>
 
 <script setup>
 import { ref, h, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
-import {
-  NButton,
-  NCard,
-  NEmpty,
-  NForm,
-  NFormItem,
-  NInput,
-  NInputNumber,
-  NModal,
-  NDataTable,
-  NSpin,
-  NSpace,
-  useDialog,
-  useMessage,
-} from 'naive-ui';
+import { getBinding } from '../api.js';
+import { useDialog } from '../composables/confirm.js';
+import { useMessage } from '../composables/message.js';
+import { WButton, WCard, WEmpty, WForm, WFormItem, WInput, WNumberField, WModal, WTable, WSpin, WSpace } from '../components/ui';
 
 const { t } = useI18n();
 const dialog = useDialog();
 const message = useMessage();
-
-// Helper to get Wails bindings - they're injected at runtime
-import { getBinding } from '../api.js';
 
 // Helper to parse Wails Result data (handles double-stringification)
 const parseWailsResult = (result) => {
   if (!result?.data) return result;
 
   if (Array.isArray(result.data)) {
-    const parsed = {
+    return {
       ...result,
       data: result.data.map((item) => {
-        const stringified = JSON.stringify(item);
-        if (stringified.includes('\\\"') || (stringified.startsWith('"{') && stringified.endsWith('}"'))) {
-          try {
-            const firstParse = typeof item === 'string' ? item : JSON.parse(item);
-            const secondParse = JSON.parse(firstParse);
-            return secondParse;
-          } catch (e) {
-            return item;
-          }
-        }
-
         if (typeof item === 'string') {
-          try {
-            return JSON.parse(item);
-          } catch (e) {
-            return item;
-          }
+          try { return JSON.parse(item); } catch (e) { return item; }
         }
-
         return item;
       }),
     };
-    return parsed;
   } else if (typeof result.data === 'string') {
     try {
-      return {
-        ...result,
-        data: JSON.parse(result.data)
-      };
+      return { ...result, data: JSON.parse(result.data) };
     } catch (e) {
       return result;
     }
@@ -200,28 +164,18 @@ const columns = [
     title: 'Actions',
     key: 'actions',
     align: 'center',
-    render: (row) => h(NSpace, null, {
+    render: (row) => h(WSpace, { size: 8 }, {
       default: () => [
-        h(
-          NButton,
-          {
-            text: true,
-            type: 'primary',
-            size: 'small',
-            onClick: () => openEditModal(row),
-          },
-          { default: () => h('span', { class: 'mdi mdi-pencil' }) }
-        ),
-        h(
-          NButton,
-          {
-            text: true,
-            type: 'error',
-            size: 'small',
-            onClick: () => handleDeleteProjectile(row),
-          },
-          { default: () => h('span', { class: 'mdi mdi-delete' }) }
-        ),
+        h(WButton, {
+          variant: 'quiet',
+          size: 'small',
+          onClick: () => openEditModal(row),
+        }, { default: () => h('span', { class: 'mdi mdi-pencil' }) }),
+        h(WButton, {
+          variant: 'danger',
+          size: 'small',
+          onClick: () => handleDeleteProjectile(row),
+        }, { default: () => h('span', { class: 'mdi mdi-delete' }) }),
       ],
     }),
   },

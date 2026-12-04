@@ -1,39 +1,21 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import {
-  NButton,
-  NCard,
-  NForm,
-  NFormItem,
-  NInput,
-  NInputNumber,
-  NSelect,
-  NSpace,
-  NSwitch,
-  NText,
-  useMessage,
-} from 'naive-ui';
+import { getBinding } from '../api.js';
+import { useMessage } from '../composables/message.js';
+import { WButton, WCard, WSpace, WText, WForm, WFormItem, WInput, WNumberField, WSelect, WSwitch } from '../components/ui';
 
 const { t, locale } = useI18n();
 const message = useMessage();
 
 const languageOptions = computed(() => [
-  {
-    label: 'Deutsch',
-    value: 'de',
-  },
-  {
-    label: 'English',
-    value: 'en',
-  },
+  { label: 'Deutsch', value: 'de' },
+  { label: 'English', value: 'en' },
 ]);
 
 const currentLanguage = computed({
   get: () => locale.value,
-  set: (val) => {
-    locale.value = val;
-  },
+  set: (val) => { locale.value = val; },
 });
 
 const chronoForm = ref({
@@ -45,46 +27,23 @@ const chronoForm = ref({
 
 const loadingChrono = ref(false);
 
-// Helper to get Wails bindings - they're injected at runtime
-import { getBinding } from '../api.js';
-
 // Helper to parse Wails Result data (handles double-stringification)
 const parseWailsResult = (result) => {
   if (!result?.data) return result;
 
   if (Array.isArray(result.data)) {
-    const parsed = {
+    return {
       ...result,
       data: result.data.map((item) => {
-        const stringified = JSON.stringify(item);
-        if (stringified.includes('\\\"') || (stringified.startsWith('"{') && stringified.endsWith('}"'))) {
-          try {
-            const firstParse = typeof item === 'string' ? item : JSON.parse(item);
-            const secondParse = JSON.parse(firstParse);
-            return secondParse;
-          } catch (e) {
-            return item;
-          }
-        }
-
         if (typeof item === 'string') {
-          try {
-            return JSON.parse(item);
-          } catch (e) {
-            return item;
-          }
+          try { return JSON.parse(item); } catch (e) { return item; }
         }
-
         return item;
       }),
     };
-    return parsed;
   } else if (typeof result.data === 'string') {
     try {
-      return {
-        ...result,
-        data: JSON.parse(result.data)
-      };
+      return { ...result, data: JSON.parse(result.data) };
     } catch (e) {
       return result;
     }
@@ -135,46 +94,41 @@ const saveChronoConfig = async () => {
 };
 
 onMounted(async () => {
-  await new Promise(resolve => setTimeout(resolve, 100));
   await loadChronoConfig();
 });
 </script>
 
 <template>
   <div class="settings-page">
-    <n-card :title="t('settings.title')" :segmented="true">
-      <n-space vertical size="large">
+    <WCard :title="t('settings.title')">
+      <WSpace vertical :size="24" align="stretch">
         <div class="setting-item">
-          <n-text strong>{{ t('settings.language') }}</n-text>
-          <n-select
-            v-model:value="currentLanguage"
-            :options="languageOptions"
-            style="width: 200px"
-          />
+          <WText strong>{{ t('settings.language') }}</WText>
+          <WSelect v-model="currentLanguage" :options="languageOptions" style="width: 200px" />
         </div>
 
         <div>
-          <n-text strong>{{ t('settings.chronoTitle') || 'Chronograph (RS232)' }}</n-text>
-          <n-form :model="chronoForm" style="margin-top: 12px;">
-            <n-form-item :label="t('settings.chronoEnabled') || 'Enabled'">
-              <n-switch v-model:value="chronoForm.enabled" />
-            </n-form-item>
-            <n-form-item :label="t('settings.chronoPort') || 'Port'">
-              <n-input v-model:value="chronoForm.port" placeholder="/dev/ttyUSB0" />
-            </n-form-item>
-            <n-form-item :label="t('settings.chronoBaud') || 'Baud Rate'">
-              <n-input-number v-model:value="chronoForm.baudRate" :min="1200" :step="1200" />
-            </n-form-item>
-            <n-form-item :label="t('settings.chronoAutoRecord') || 'Auto Record'">
-              <n-switch v-model:value="chronoForm.autoRecord" />
-            </n-form-item>
-            <n-button type="primary" @click="saveChronoConfig" :loading="loadingChrono">
-              {{ t('common.save') || 'Save' }}
-            </n-button>
-          </n-form>
+          <WText strong>{{ t('settings.chronoTitle') || 'Chronograph (RS232)' }}</WText>
+          <WForm :model="chronoForm" style="margin-top: 12px">
+            <WFormItem :label="t('settings.chronoEnabled') || 'Enabled'">
+              <WSwitch v-model="chronoForm.enabled" />
+            </WFormItem>
+            <WFormItem :label="t('settings.chronoPort') || 'Port'">
+              <WInput v-model="chronoForm.port" placeholder="/dev/ttyUSB0" />
+            </WFormItem>
+            <WFormItem :label="t('settings.chronoBaud') || 'Baud Rate'">
+              <WNumberField v-model="chronoForm.baudRate" :min="1200" :step="1200" />
+            </WFormItem>
+            <WFormItem :label="t('settings.chronoAutoRecord') || 'Auto Record'">
+              <WSwitch v-model="chronoForm.autoRecord" />
+            </WFormItem>
+            <WButton variant="primary" :disabled="loadingChrono" @click="saveChronoConfig">
+              {{ loadingChrono ? '...' : (t('common.save') || 'Save') }}
+            </WButton>
+          </WForm>
         </div>
-      </n-space>
-    </n-card>
+      </WSpace>
+    </WCard>
   </div>
 </template>
 

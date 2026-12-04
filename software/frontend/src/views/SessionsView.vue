@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <n-card :segmented="true">
+    <WCard>
       <template #header>
         <div class="header">
           <span class="mdi mdi-chart-line"></span>
@@ -9,72 +9,70 @@
       </template>
 
       <template #header-extra>
-        <n-button type="primary" @click="showCreateModal = true" :disabled="loadingSessions">
-          <template #icon>
-            <span class="mdi mdi-plus"></span>
-          </template>
+        <WButton variant="primary" :disabled="loadingSessions" @click="showCreateModal = true">
+          <span class="mdi mdi-plus"></span>
           {{ t('sessions.create') || 'New Session' }}
-        </n-button>
+        </WButton>
       </template>
 
-      <n-space align="center" style="margin-bottom: 12px;">
-        <n-text>{{ t('sessions.chronoStatus') || 'Chrono' }}:</n-text>
-        <n-tag :type="chronoConfigured ? 'success' : 'warning'" size="small">
+      <WSpace align="center" style="margin-bottom: 12px;">
+        <WText>{{ t('sessions.chronoStatus') || 'Chrono' }}:</WText>
+        <WTag :type="chronoConfigured ? 'success' : 'warning'">
           {{ chronoConfigured ? (t('sessions.chronoConfigured') || 'Configured') : (t('sessions.chronoNotConfigured') || 'Not configured') }}
-        </n-tag>
-        <n-text v-if="chronoConfigured" depth="3">
+        </WTag>
+        <WText v-if="chronoConfigured" type="secondary">
           {{ chronoConfig.port }} @ {{ chronoConfig.baudRate }}
-        </n-text>
-      </n-space>
+        </WText>
+      </WSpace>
 
       <!-- Filter Section -->
-      <n-space align="center" style="margin-bottom: 12px;">
-        <n-input type="date" v-model:value="filterStartDate" :placeholder="t('sessions.filterFrom') || 'From'" style="width: 160px;" />
-        <n-input type="date" v-model:value="filterEndDate" :placeholder="t('sessions.filterTo') || 'To'" style="width: 160px;" />
-        <n-text depth="3">{{ filteredSessions.length }} / {{ sessions.length }}</n-text>
-        <n-button text type="primary" @click="filterStartDate = null; filterEndDate = null;" v-if="filterStartDate || filterEndDate">
+      <WSpace align="center" style="margin-bottom: 12px;">
+        <WInput type="date" v-model="filterStartDate" :placeholder="t('sessions.filterFrom') || 'From'" style="width: 160px;" />
+        <WInput type="date" v-model="filterEndDate" :placeholder="t('sessions.filterTo') || 'To'" style="width: 160px;" />
+        <WText type="secondary">{{ filteredSessions.length }} / {{ sessions.length }}</WText>
+        <WButton v-if="filterStartDate || filterEndDate" variant="quiet" size="small" @click="filterStartDate = null; filterEndDate = null;">
           {{ t('common.clear') || 'Clear' }}
-        </n-button>
-      </n-space>
+        </WButton>
+      </WSpace>
 
       <!-- Loading State -->
       <div v-if="loadingSessions" style="padding: 40px; text-align: center;">
-        <n-spin size="large" />
+        <WSpin />
       </div>
 
       <!-- Empty State -->
-      <n-empty v-else-if="filteredSessions.length === 0" :description="filterStartDate || filterEndDate ? (t('sessions.noMatching') || 'No matching sessions') : (t('common.noData') || 'No sessions')" />
+      <WEmpty v-else-if="filteredSessions.length === 0" :description="filterStartDate || filterEndDate ? (t('sessions.noMatching') || 'No matching sessions') : (t('common.noData') || 'No sessions')" />
 
       <!-- Sessions Table -->
-      <n-data-table v-else :columns="sessionColumns" :data="filteredSessions" :pagination="false" />
-    </n-card>
+      <WTable v-else :columns="sessionColumns" :data="filteredSessions" :pagination="false" />
+    </WCard>
 
     <!-- Create Session Modal -->
-    <n-modal v-model:show="showCreateModal" preset="dialog" :title="t('sessions.create') || 'New Session'">
-      <n-form ref="createFormRef" :model="createForm" :rules="createRules">
-        <n-form-item :label="t('sessions.profile') || 'Profile'" path="profileId">
-          <n-select v-model:value="createForm.profileId" :options="profileOptions" />
-        </n-form-item>
-        <n-form-item :label="t('sessions.projectile') || 'Projectile'" path="projectileId">
-          <n-select v-model:value="createForm.projectileId" :options="projectileOptions" />
-        </n-form-item>
-        <n-form-item :label="t('sessions.temperature') || 'Temperature (°C)'" path="temperature">
-          <n-input-number v-model:value="createForm.temperature" :step="0.1" />
-        </n-form-item>
-        <n-form-item :label="t('sessions.note') || 'Note'" path="note">
-          <n-input v-model:value="createForm.note" type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" />
-        </n-form-item>
-      </n-form>
+    <WModal v-model:show="showCreateModal" :title="t('sessions.create') || 'New Session'">
+      <WForm ref="createFormRef" :model="createForm" :rules="createRules">
+        <WFormItem :label="t('sessions.profile') || 'Profile'" path="profileId">
+          <WSelect v-model="createForm.profileId" :options="profileOptions" />
+        </WFormItem>
+        <WFormItem :label="t('sessions.projectile') || 'Projectile'" path="projectileId">
+          <WSelect v-model="createForm.projectileId" :options="projectileOptions" />
+        </WFormItem>
+        <WFormItem :label="t('sessions.temperature') || 'Temperature (°C)'" path="temperature">
+          <WNumberField v-model="createForm.temperature" :step="0.1" />
+        </WFormItem>
+        <WFormItem :label="t('sessions.note') || 'Note'" path="note">
+          <WInput v-model="createForm.note" type="textarea" :rows="3" />
+        </WFormItem>
+      </WForm>
 
-      <template #action>
-        <n-space>
-          <n-button @click="showCreateModal = false">{{ t('common.cancel') || 'Cancel' }}</n-button>
-          <n-button type="primary" @click="handleCreateSession" :loading="creating">
+      <template #footer>
+        <WSpace>
+          <WButton variant="quiet" @click="showCreateModal = false">{{ t('common.cancel') || 'Cancel' }}</WButton>
+          <WButton variant="primary" :disabled="creating" @click="handleCreateSession">
             {{ t('common.create') || 'Create' }}
-          </n-button>
-        </n-space>
+          </WButton>
+        </WSpace>
       </template>
-    </n-modal>
+    </WModal>
   </div>
 </template>
 
@@ -82,24 +80,10 @@
 import { ref, computed, h, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import {
-  NButton,
-  NCard,
-  NDataTable,
-  NEmpty,
-  NForm,
-  NFormItem,
-  NInput,
-  NInputNumber,
-  NModal,
-  NSelect,
-  NSpace,
-  NSpin,
-  NTag,
-  NText,
-  useMessage,
-  useDialog,
-} from 'naive-ui';
+import { getBinding } from '../api.js';
+import { useMessage } from '../composables/message.js';
+import { useDialog } from '../composables/confirm.js';
+import { WButton, WCard, WEmpty, WForm, WFormItem, WInput, WNumberField, WModal, WSelect, WSpace, WSpin, WTag, WText, WTable } from '../components/ui';
 
 const { t } = useI18n();
 const router = useRouter();
@@ -219,34 +203,22 @@ const sessionColumns = [
     title: t('sessions.actions') || 'Actions',
     key: 'actions',
     align: 'center',
-    render: (row) => h(NSpace, null, {
+    render: (row) => h(WSpace, { size: 8 }, {
       default: () => [
-        h(
-          NButton,
-          {
-            text: true,
-            type: 'info',
-            size: 'small',
-            onClick: () => router.push(`/sessions/${row.id}`),
-          },
-          { default: () => h('span', { class: 'mdi mdi-eye' }) }
-        ),
-        h(
-          NButton,
-          {
-            text: true,
-            type: 'error',
-            size: 'small',
-            onClick: () => handleDeleteSession(row),
-          },
-          { default: () => h('span', { class: 'mdi mdi-delete-outline' }) }
-        ),
+        h(WButton, {
+          variant: 'quiet',
+          size: 'small',
+          onClick: () => router.push(`/sessions/${row.id}`),
+        }, { default: () => h('span', { class: 'mdi mdi-eye' }) }),
+        h(WButton, {
+          variant: 'danger',
+          size: 'small',
+          onClick: () => handleDeleteSession(row),
+        }, { default: () => h('span', { class: 'mdi mdi-delete-outline' }) }),
       ],
     }),
   },
 ];
-
-import { getBinding } from '../api.js';
 
 const parseWailsResult = (result) => {
   if (!result?.data) return result;
@@ -255,34 +227,15 @@ const parseWailsResult = (result) => {
     return {
       ...result,
       data: result.data.map((item) => {
-        const stringified = JSON.stringify(item);
-        if (stringified.includes('\\\"') || (stringified.startsWith('"{') && stringified.endsWith('}"'))) {
-          try {
-            const firstParse = typeof item === 'string' ? item : JSON.parse(item);
-            const secondParse = JSON.parse(firstParse);
-            return secondParse;
-          } catch (e) {
-            return item;
-          }
-        }
-
         if (typeof item === 'string') {
-          try {
-            return JSON.parse(item);
-          } catch (e) {
-            return item;
-          }
+          try { return JSON.parse(item); } catch (e) { return item; }
         }
-
         return item;
       }),
     };
   } else if (typeof result.data === 'string') {
     try {
-      return {
-        ...result,
-        data: JSON.parse(result.data)
-      };
+      return { ...result, data: JSON.parse(result.data) };
     } catch (e) {
       return result;
     }
@@ -421,7 +374,6 @@ const deleteSession = async (sessionId) => {
 };
 
 onMounted(async () => {
-  await new Promise(resolve => setTimeout(resolve, 100));
   await loadChronoConfig();
   await loadProfiles();
   await loadProjectiles();

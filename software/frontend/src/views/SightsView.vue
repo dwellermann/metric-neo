@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <n-card :segmented="true">
+    <WCard >
       <template #header>
         <div class="header">
           <span class="mdi mdi-target"></span>
@@ -9,107 +9,89 @@
       </template>
 
       <template #header-extra>
-        <n-button type="primary" @click="showCreateModal = true" :disabled="loading">
-          <template #icon>
-            <span class="mdi mdi-plus"></span>
-          </template>
+        <WButton variant="primary" @click="showCreateModal = true" :disabled="loading">
+          
           {{ t('common.add') || 'Add' }}
-        </n-button>
+        </WButton>
       </template>
 
       <!-- Loading State -->
       <div v-if="loading" style="padding: 40px; text-align: center;">
-        <n-spin size="large" />
+        <WSpin />
       </div>
 
       <!-- Empty State -->
-      <n-empty v-else-if="sights.length === 0" :description="t('common.noData') || 'No sights'" />
+      <WEmpty v-else-if="sights.length === 0" :description="t('common.noData') || 'No sights'" />
 
       <!-- Sights Table -->
-      <n-data-table v-else :columns="columns" :data="sights" :pagination="false" />
-    </n-card>
+      <WTable v-else :columns="columns" :data="sights" :pagination="false" />
+    </WCard>
 
     <!-- Create Sight Modal -->
-    <n-modal v-model:show="showCreateModal" preset="dialog" :title="t('sights.createNew') || 'New Sight'">
-      <n-form ref="createFormRef" :model="createForm" :rules="formRules">
-        <n-form-item :label="t('sights.type') || 'Type'" path="type">
-          <n-select v-model:value="createForm.type" :options="typeOptions" />
-        </n-form-item>
-        <n-form-item :label="t('sights.modelName') || 'Model Name'" path="modelName">
-          <n-input v-model:value="createForm.modelName" placeholder="e.g., Leupold Mark 5HD" />
-        </n-form-item>
-        <n-form-item :label="t('sights.weight') || 'Weight (g)'" path="weight">
-          <n-input-number v-model:value="createForm.weight" :min="0" :step="1" />
-        </n-form-item>
-        <n-form-item :label="t('sights.minMagnification') || 'Min Magnification'" path="minMagnification">
-          <n-input-number v-model:value="createForm.minMagnification" :min="0" :step="0.1" />
-        </n-form-item>
-        <n-form-item :label="t('sights.maxMagnification') || 'Max Magnification'" path="maxMagnification">
-          <n-input-number v-model:value="createForm.maxMagnification" :min="0" :step="0.1" />
-        </n-form-item>
-      </n-form>
+    <WModal v-model:show="showCreateModal"  :title="t('sights.createNew') || 'New Sight'">
+      <WForm ref="createFormRef" :model="createForm" :rules="formRules">
+        <WFormItem :label="t('sights.type') || 'Type'" path="type">
+          <WSelect v-model="createForm.type" :options="typeOptions" />
+        </WFormItem>
+        <WFormItem :label="t('sights.modelName') || 'Model Name'" path="modelName">
+          <WInput v-model="createForm.modelName" placeholder="e.g., Leupold Mark 5HD" />
+        </WFormItem>
+        <WFormItem :label="t('sights.weight') || 'Weight (g)'" path="weight">
+          <WNumberField v-model="createForm.weight" :min="0" :step="1" />
+        </WFormItem>
+        <WFormItem :label="t('sights.minMagnification') || 'Min Magnification'" path="minMagnification">
+          <WNumberField v-model="createForm.minMagnification" :min="0" :step="0.1" />
+        </WFormItem>
+        <WFormItem :label="t('sights.maxMagnification') || 'Max Magnification'" path="maxMagnification">
+          <WNumberField v-model="createForm.maxMagnification" :min="0" :step="0.1" />
+        </WFormItem>
+      </WForm>
 
-      <template #action>
-        <n-space>
-          <n-button @click="showCreateModal = false">{{ t('common.cancel') || 'Cancel' }}</n-button>
-          <n-button type="primary" @click="handleCreateSight" :loading="creating">
+      <template #footer>
+        <WSpace>
+          <WButton @click="showCreateModal = false">{{ t('common.cancel') || 'Cancel' }}</WButton>
+          <WButton variant="primary" @click="handleCreateSight" :disabled="creating">
             {{ t('common.create') || 'Create' }}
-          </n-button>
-        </n-space>
+          </WButton>
+        </WSpace>
       </template>
-    </n-modal>
+    </WModal>
 
     <!-- Edit Sight Modal -->
-    <n-modal v-model:show="showEditModal" preset="dialog" :title="t('sights.edit') || 'Edit Sight'">
-      <n-form v-if="editingSight" ref="editFormRef" :model="editForm" :rules="formRules">
-        <n-form-item :label="t('sights.type') || 'Type'" path="type">
-          <n-select v-model:value="editForm.type" :options="typeOptions" />
-        </n-form-item>
-        <n-form-item :label="t('sights.modelName') || 'Model Name'" path="modelName">
-          <n-input v-model:value="editForm.modelName" />
-        </n-form-item>
-        <n-form-item :label="t('sights.weight') || 'Weight (g)'" path="weight">
-          <n-input-number v-model:value="editForm.weight" :min="0" :step="1" />
-        </n-form-item>
-        <n-form-item :label="t('sights.minMagnification') || 'Min Magnification'" path="minMagnification">
-          <n-input-number v-model:value="editForm.minMagnification" :min="0" :step="0.1" />
-        </n-form-item>
-        <n-form-item :label="t('sights.maxMagnification') || 'Max Magnification'" path="maxMagnification">
-          <n-input-number v-model:value="editForm.maxMagnification" :min="0" :step="0.1" />
-        </n-form-item>
-      </n-form>
+    <WModal v-model:show="showEditModal"  :title="t('sights.edit') || 'Edit Sight'">
+      <WForm v-if="editingSight" ref="editFormRef" :model="editForm" :rules="formRules">
+        <WFormItem :label="t('sights.type') || 'Type'" path="type">
+          <WSelect v-model="editForm.type" :options="typeOptions" />
+        </WFormItem>
+        <WFormItem :label="t('sights.modelName') || 'Model Name'" path="modelName">
+          <WInput v-model="editForm.modelName" />
+        </WFormItem>
+        <WFormItem :label="t('sights.weight') || 'Weight (g)'" path="weight">
+          <WNumberField v-model="editForm.weight" :min="0" :step="1" />
+        </WFormItem>
+        <WFormItem :label="t('sights.minMagnification') || 'Min Magnification'" path="minMagnification">
+          <WNumberField v-model="editForm.minMagnification" :min="0" :step="0.1" />
+        </WFormItem>
+        <WFormItem :label="t('sights.maxMagnification') || 'Max Magnification'" path="maxMagnification">
+          <WNumberField v-model="editForm.maxMagnification" :min="0" :step="0.1" />
+        </WFormItem>
+      </WForm>
 
-      <template #action>
-        <n-space>
-          <n-button @click="showEditModal = false">{{ t('common.cancel') || 'Cancel' }}</n-button>
-          <n-button type="primary" @click="handleSaveSight" :loading="saving">
+      <template #footer>
+        <WSpace>
+          <WButton @click="showEditModal = false">{{ t('common.cancel') || 'Cancel' }}</WButton>
+          <WButton variant="primary" @click="handleSaveSight" :disabled="saving">
             {{ t('common.save') || 'Save' }}
-          </n-button>
-        </n-space>
+          </WButton>
+        </WSpace>
       </template>
-    </n-modal>
+    </WModal>
   </div>
 </template>
 
 <script setup>
 import { ref, h, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
-import {
-  NButton,
-  NCard,
-  NEmpty,
-  NForm,
-  NFormItem,
-  NInput,
-  NInputNumber,
-  NModal,
-  NSelect,
-  NDataTable,
-  NSpin,
-  NSpace,
-  useDialog,
-  useMessage,
-} from 'naive-ui';
 
 const { t } = useI18n();
 const dialog = useDialog();
@@ -117,6 +99,7 @@ const message = useMessage();
 
 // Helper to get Wails bindings - they're injected at runtime
 import { getBinding } from '../api.js';
+import { WButton, WCard, WEmpty, WForm, WFormItem, WGrid, WGi, WInput, WNumberField, WSelect, WSpace, WSpin, WSwitch, WTable, WTag, WText, WDivider, WAlert, WCode, WModal } from '../components/ui';
 
 // Helper to parse Wails Result data (handles double-stringification)
 const parseWailsResult = (result) => {
@@ -247,13 +230,13 @@ const columns = [
     title: 'Actions',
     key: 'actions',
     align: 'center',
-    render: (row) => h(NSpace, null, {
+    render: (row) => h(WSpace, null, {
       default: () => [
         h(
           NButton,
           {
-            text: true,
-            type: 'primary',
+            variant: 'quiet',
+            variant: 'primary',
             size: 'small',
             onClick: () => openEditModal(row),
           },
@@ -262,8 +245,8 @@ const columns = [
         h(
           NButton,
           {
-            text: true,
-            type: 'error',
+            variant: 'quiet',
+            variant: 'danger',
             size: 'small',
             onClick: () => handleDeleteSight(row),
           },

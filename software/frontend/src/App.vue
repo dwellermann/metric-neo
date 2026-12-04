@@ -1,37 +1,30 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import { darkTheme, NConfigProvider, NMessageProvider, NDialogProvider } from 'naive-ui';
 import { NeedsSetup, GetSystemTheme } from './api.js';
 import SetupDialog from './components/SetupDialog.vue';
 import MainApp from './components/MainApp.vue';
+import { WMessageHost, WConfirmHost } from './components/ui';
 
 const needsSetup = ref(true);
 const isLoading = ref(true);
-const naiveTheme = ref(null);
 
-// Apply theme from Go backend
+// Wellermann Theme: data-theme="light|dark" auf <html> (Tokens schalten um)
 async function applyThemeFromSystem() {
+  let theme = 'light';
   try {
-    const systemTheme = await GetSystemTheme();
-    console.log('System theme from Go backend:', systemTheme);
-
-    naiveTheme.value = systemTheme === 'dark' ? darkTheme : null;
+    theme = await GetSystemTheme();
   } catch (error) {
     console.error('Failed to get system theme:', error);
-    // Fallback zu Browser detection
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    naiveTheme.value = prefersDark ? darkTheme : null;
+    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
+  document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
 }
 
 onMounted(async () => {
-  // Apply theme on startup
   await applyThemeFromSystem();
 
   try {
-    // Prüfe ob Setup benötigt wird
     needsSetup.value = await NeedsSetup();
-    console.log('Setup needed:', needsSetup.value);
   } catch (error) {
     console.error('Failed to check setup status:', error);
   } finally {
@@ -39,72 +32,39 @@ onMounted(async () => {
   }
 });
 
-function onSetupComplete(dataDir) {
-  console.log('Setup completed! Data directory:', dataDir);
+function onSetupComplete() {
   needsSetup.value = false;
 }
 </script>
 
 <template>
-  <n-config-provider :theme="naiveTheme">
-    <n-message-provider>
-      <n-dialog-provider>
-        <!-- Ladebildschirm -->
-        <div v-if="isLoading" class="loading-screen">
-          <div class="spinner"></div>
-          <p>Metric Neo wird geladen...</p>
-        </div>
+  <div class="wm-app" data-density="compact">
+    <!-- Ladebildschirm -->
+    <div v-if="isLoading" class="loading-screen">
+      <div class="wm-spinner" />
+      <p>Metric Neo wird geladen...</p>
+    </div>
 
-        <!-- Setup-Dialog beim ersten Start -->
-        <SetupDialog
-          v-else-if="needsSetup"
-          @setupComplete="onSetupComplete"
-        />
+    <!-- Setup-Dialog beim ersten Start -->
+    <SetupDialog v-else-if="needsSetup" @setupComplete="onSetupComplete" />
 
-        <!-- Haupt-Anwendung -->
-        <MainApp v-else />
-      </n-dialog-provider>
-    </n-message-provider>
-  </n-config-provider>
+    <!-- Haupt-Anwendung -->
+    <MainApp v-else />
+
+    <!-- Globale Hosts (Toasts + Confirm) -->
+    <WMessageHost />
+    <WConfirmHost />
+  </div>
 </template>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-}
-
 .loading-screen {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-}
-
-.spinner {
-  width: 50px;
-  height: 50px;
-  border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-bottom: 20px;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.loading-screen p {
-  font-size: 1.2em;
-  opacity: 0.9;
+  gap: 16px;
+  color: var(--wm-muted);
 }
 </style>

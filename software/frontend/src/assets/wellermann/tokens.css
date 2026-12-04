@@ -1,0 +1,63 @@
+/* AUTO-GENERATED from tokens.json — do not edit manually. */
+:root {
+  --wm-accent: #F35815;
+  --wm-on-accent: #000000;
+  --wm-font-ui: "Inter Variable", Inter, "Segoe UI", system-ui, sans-serif;
+  --wm-font-tech: "JetBrains Mono Variable", "JetBrains Mono", SFMono-Regular, Consolas, monospace;
+  --wm-text-xs: 12px;
+  --wm-text-sm: 13px;
+  --wm-text-base: 14px;
+  --wm-text-md: 16px;
+  --wm-text-lg: 20px;
+  --wm-text-xl: 28px;
+  --wm-text-display: 40px;
+  --wm-space-1: 4px;
+  --wm-space-2: 8px;
+  --wm-space-3: 12px;
+  --wm-space-4: 16px;
+  --wm-space-5: 20px;
+  --wm-space-6: 24px;
+  --wm-space-8: 32px;
+  --wm-space-10: 40px;
+  --wm-space-12: 48px;
+  --wm-radius: 0px;
+  --wm-radius-pill: 999px;
+  --wm-control: 40px;
+  --wm-control-compact: 32px;
+  --wm-table-row: 44px;
+  --wm-table-row-compact: 36px;
+  --wm-sidebar: 248px;
+  --wm-content-max: 1440px;
+  --wm-motion-quick: 120ms;
+  --wm-motion-normal: 180ms;
+  --wm-canvas: #FAFAFA;
+  --wm-surface: #FFFFFF;
+  --wm-tint: #F1F1F1;
+  --wm-ink: #111111;
+  --wm-text: #414141;
+  --wm-muted: #666666;
+  --wm-rule: #DCDCDC;
+  --wm-rule-strong: #AFAFAF;
+  --wm-link: #0B6EC5;
+  --wm-success: #16743C;
+  --wm-warning: #865B00;
+  --wm-danger: #B42318;
+  --wm-focus: #0B6EC5;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --wm-canvas: #101112;
+  --wm-surface: #17191A;
+  --wm-tint: #202223;
+  --wm-ink: #FAFAFA;
+  --wm-text: #D0D2D3;
+  --wm-muted: #B5B7B9;
+  --wm-rule: #353839;
+  --wm-rule-strong: #64696B;
+  --wm-link: #75B7FF;
+  --wm-success: #4ACB84;
+  --wm-warning: #F0BB58;
+  --wm-danger: #FF796F;
+  --wm-focus: #75B7FF;
+  color-scheme: dark;
+}

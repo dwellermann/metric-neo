@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <n-card :segmented="true">
+    <WCard>
       <template #header>
         <div class="header">
           <span class="mdi mdi-pistol"></span>
@@ -9,180 +9,140 @@
       </template>
 
       <template #header-extra>
-        <n-button type="primary" @click="showCreateModal = true" :disabled="loading">
+        <WButton variant="primary" :disabled="loading" @click="showCreateModal = true">
           {{ t('profiles.createNew') || 'New Profile' }}
-        </n-button>
+        </WButton>
       </template>
 
       <!-- Profiles Table -->
-      <n-data-table :columns="columns" :data="profiles" :pagination="false"></n-data-table>
-    </n-card>
+      <WTable :columns="columns" :data="profiles" :pagination="false" />
+    </WCard>
 
     <!-- Create Profile Modal -->
-    <n-modal v-model:show="showCreateModal" preset="dialog" :title="t('profiles.createNew') || 'New Profile'">
-      <n-form ref="createFormRef" :model="createForm" :rules="formRules">
-        <n-form-item :label="t('profiles.name') || 'Name'" path="name">
-          <n-input v-model:value="createForm.name" placeholder="e.g., My Rifle" />
-        </n-form-item>
-        <n-form-item :label="t('profiles.category') || 'Category'" path="category">
-          <n-select v-model:value="createForm.category" :options="categoryOptions" />
-        </n-form-item>
-        <n-form-item :label="t('profiles.barrelLength') || 'Barrel Length (mm)'" path="barrelLength">
-          <n-input-number v-model:value="createForm.barrelLength" :min="0" />
-        </n-form-item>
-        <n-form-item :label="t('profiles.triggerWeight') || 'Trigger Weight (g)'" path="triggerWeight">
-          <n-input-number v-model:value="createForm.triggerWeight" :min="0" />
-        </n-form-item>
-        <n-form-item :label="t('profiles.sightHeight') || 'Sight Height (mm)'" path="sightHeight">
-          <n-input-number v-model:value="createForm.sightHeight" :min="0" />
-        </n-form-item>
-        <n-divider />
-        <n-form-item :label="t('profiles.hasOptics') || 'Has Optics'" path="hasOptics">
-          <n-switch v-model:value="createForm.hasOptics" />
-        </n-form-item>
+    <WModal v-model:show="showCreateModal" :title="t('profiles.createNew') || 'New Profile'">
+      <WForm ref="createFormRef" :model="createForm" :rules="formRules">
+        <WFormItem :label="t('profiles.name') || 'Name'" path="name">
+          <WInput v-model="createForm.name" placeholder="e.g., My Rifle" />
+        </WFormItem>
+        <WFormItem :label="t('profiles.category') || 'Category'" path="category">
+          <WSelect v-model="createForm.category" :options="categoryOptions" />
+        </WFormItem>
+        <WFormItem :label="t('profiles.barrelLength') || 'Barrel Length (mm)'" path="barrelLength">
+          <WNumberField v-model="createForm.barrelLength" :min="0" />
+        </WFormItem>
+        <WFormItem :label="t('profiles.triggerWeight') || 'Trigger Weight (g)'" path="triggerWeight">
+          <WNumberField v-model="createForm.triggerWeight" :min="0" />
+        </WFormItem>
+        <WFormItem :label="t('profiles.sightHeight') || 'Sight Height (mm)'" path="sightHeight">
+          <WNumberField v-model="createForm.sightHeight" :min="0" />
+        </WFormItem>
+        <WDivider />
+        <WFormItem :label="t('profiles.hasOptics') || 'Has Optics'" path="hasOptics">
+          <WSwitch v-model="createForm.hasOptics" />
+        </WFormItem>
         <div v-if="createForm.hasOptics">
-          <n-form-item :label="t('profiles.opticType') || 'Optic Type'" path="opticType">
-            <n-select v-model:value="createForm.opticType" :options="opticTypeOptions" />
-          </n-form-item>
-          <n-form-item :label="t('profiles.modelName') || 'Model Name'" path="modelName">
-            <n-input v-model:value="createForm.modelName" />
-          </n-form-item>
-          <n-form-item :label="t('profiles.opticWeight') || 'Weight (g)'" path="opticWeight">
-            <n-input-number v-model:value="createForm.opticWeight" :min="0" />
-          </n-form-item>
-          <n-form-item :label="t('profiles.minMagnification') || 'Min Magnification'" path="minMagnification">
-            <n-input-number v-model:value="createForm.minMagnification" :min="0" :step="0.1" />
-          </n-form-item>
-          <n-form-item :label="t('profiles.maxMagnification') || 'Max Magnification'" path="maxMagnification">
-            <n-input-number v-model:value="createForm.maxMagnification" :min="0" :step="0.1" />
-          </n-form-item>
+          <WFormItem :label="t('profiles.opticType') || 'Optic Type'" path="opticType">
+            <WSelect v-model="createForm.opticType" :options="opticTypeOptions" />
+          </WFormItem>
+          <WFormItem :label="t('profiles.modelName') || 'Model Name'" path="modelName">
+            <WInput v-model="createForm.modelName" />
+          </WFormItem>
+          <WFormItem :label="t('profiles.opticWeight') || 'Weight (g)'" path="opticWeight">
+            <WNumberField v-model="createForm.opticWeight" :min="0" />
+          </WFormItem>
+          <WFormItem :label="t('profiles.minMagnification') || 'Min Magnification'" path="minMagnification">
+            <WNumberField v-model="createForm.minMagnification" :min="0" :step="0.1" />
+          </WFormItem>
+          <WFormItem :label="t('profiles.maxMagnification') || 'Max Magnification'" path="maxMagnification">
+            <WNumberField v-model="createForm.maxMagnification" :min="0" :step="0.1" />
+          </WFormItem>
         </div>
-      </n-form>
+      </WForm>
 
-      <template #action>
-        <n-space>
-          <n-button @click="showCreateModal = false">{{ t('common.cancel') || 'Cancel' }}</n-button>
-          <n-button type="primary" @click="handleCreateProfile" :loading="creating">
+      <template #footer>
+        <WSpace>
+          <WButton variant="quiet" @click="showCreateModal = false">{{ t('common.cancel') || 'Cancel' }}</WButton>
+          <WButton variant="primary" :disabled="creating" @click="handleCreateProfile">
             {{ t('common.create') || 'Create' }}
-          </n-button>
-        </n-space>
+          </WButton>
+        </WSpace>
       </template>
-    </n-modal>
+    </WModal>
 
     <!-- Edit Profile Modal -->
-    <n-modal v-model:show="showEditModal" preset="dialog" :title="t('profiles.editProfile') || 'Edit Profile'">
-      <n-form v-if="editingProfile" ref="editFormRef" :model="editForm" :rules="editFormRules">
-        <n-form-item :label="t('profiles.name') || 'Name'" path="name">
-          <n-input v-model:value="editForm.name" />
-        </n-form-item>
-        <n-form-item :label="t('profiles.category') || 'Category'" path="category">
-          <n-select v-model:value="editForm.category" :options="categoryOptions" />
-        </n-form-item>
-        <n-form-item :label="t('profiles.barrelLength') || 'Barrel Length (mm)'" path="barrelLength">
-          <n-input-number v-model:value="editForm.barrelLength" :min="0" />
-        </n-form-item>
-        <n-form-item :label="t('profiles.triggerWeight') || 'Trigger Weight (g)'" path="triggerWeight">
-          <n-input-number v-model:value="editForm.triggerWeight" :min="0" />
-        </n-form-item>
-        <n-form-item :label="t('profiles.sightHeight') || 'Sight Height (mm)'" path="sightHeight">
-          <n-input-number v-model:value="editForm.sightHeight" :min="0" />
-        </n-form-item>
-        <n-divider />
-        <n-form-item :label="t('profiles.hasOptics') || 'Has Optics'" path="hasOptics">
-          <n-switch v-model:value="editForm.hasOptics" />
-        </n-form-item>
+    <WModal v-model:show="showEditModal" :title="t('profiles.editProfile') || 'Edit Profile'">
+      <WForm v-if="editingProfile" ref="editFormRef" :model="editForm" :rules="editFormRules">
+        <WFormItem :label="t('profiles.name') || 'Name'" path="name">
+          <WInput v-model="editForm.name" />
+        </WFormItem>
+        <WFormItem :label="t('profiles.category') || 'Category'" path="category">
+          <WSelect v-model="editForm.category" :options="categoryOptions" />
+        </WFormItem>
+        <WFormItem :label="t('profiles.barrelLength') || 'Barrel Length (mm)'" path="barrelLength">
+          <WNumberField v-model="editForm.barrelLength" :min="0" />
+        </WFormItem>
+        <WFormItem :label="t('profiles.triggerWeight') || 'Trigger Weight (g)'" path="triggerWeight">
+          <WNumberField v-model="editForm.triggerWeight" :min="0" />
+        </WFormItem>
+        <WFormItem :label="t('profiles.sightHeight') || 'Sight Height (mm)'" path="sightHeight">
+          <WNumberField v-model="editForm.sightHeight" :min="0" />
+        </WFormItem>
+        <WDivider />
+        <WFormItem :label="t('profiles.hasOptics') || 'Has Optics'" path="hasOptics">
+          <WSwitch v-model="editForm.hasOptics" />
+        </WFormItem>
         <div v-if="editForm.hasOptics">
-          <n-form-item :label="t('profiles.selectOptic') || 'Select Optic'" path="sightId">
-            <n-select v-model:value="editForm.sightId" :options="sightOptions" clearable />
-          </n-form-item>
+          <WFormItem :label="t('profiles.selectOptic') || 'Select Optic'" path="sightId">
+            <WSelect v-model="editForm.sightId" :options="sightOptions" />
+          </WFormItem>
         </div>
-        <n-divider />
-        <n-form-item :label="t('profiles.twistRate') || 'Twist Rate (mm)'" path="twistRate">
-          <n-input-number v-model:value="editForm.twistRate" :min="0" :step="0.1" clearable />
-        </n-form-item>
-      </n-form>
+        <WDivider />
+        <WFormItem :label="t('profiles.twistRate') || 'Twist Rate (mm)'" path="twistRate">
+          <WNumberField v-model="editForm.twistRate" :min="0" :step="0.1" />
+        </WFormItem>
+      </WForm>
 
-      <template #action>
-        <n-space>
-          <n-button @click="showEditModal = false">{{ t('common.cancel') || 'Cancel' }}</n-button>
-          <n-button type="primary" @click="handleSaveProfile" :loading="saving">
+      <template #footer>
+        <WSpace>
+          <WButton variant="quiet" @click="showEditModal = false">{{ t('common.cancel') || 'Cancel' }}</WButton>
+          <WButton variant="primary" :disabled="saving" @click="handleSaveProfile">
             {{ t('common.save') || 'Save' }}
-          </n-button>
-        </n-space>
+          </WButton>
+        </WSpace>
       </template>
-    </n-modal>
+    </WModal>
   </div>
 </template>
 
 <script setup>
 import { ref, computed, h, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
-import {
-  NButton,
-  NCard,
-  NEmpty,
-  NForm,
-  NFormItem,
-  NInput,
-  NInputNumber,
-  NModal,
-  NSelect,
-  NSpin,
-  NDataTable,
-  NSpace,
-  NSwitch,
-  NDivider,
-} from 'naive-ui';
-import { useDialog, useMessage } from 'naive-ui';
+import { getBinding } from '../api.js';
+import { useDialog } from '../composables/confirm.js';
+import { useMessage } from '../composables/message.js';
+import { WButton, WCard, WForm, WFormItem, WInput, WNumberField, WModal, WSelect, WTable, WSpace, WSwitch, WDivider } from '../components/ui';
 
 const { t } = useI18n();
 const dialog = useDialog();
 const message = useMessage();
 
-import { getBinding } from '../api.js';
-
 // Helper to parse Wails Result data (handles double-stringification)
 const parseWailsResult = (result) => {
   if (!result?.data) return result;
 
-  // Check if data is double-stringified
   if (Array.isArray(result.data)) {
-    const parsed = {
+    return {
       ...result,
-      data: result.data.map((item, idx) => {
-        // Try to detect if it's a JSON string by looking at the stringified form
-        const stringified = JSON.stringify(item);
-        if (stringified.includes('\\\"') || (stringified.startsWith('"{') && stringified.endsWith('}"'))) {
-          try {
-            // Parse once to get the string content
-            const firstParse = typeof item === 'string' ? item : JSON.parse(item);
-            // Parse again to get the object
-            const secondParse = JSON.parse(firstParse);
-            return secondParse;
-          } catch (e) {
-            return item;
-          }
-        }
-
-        // Single parse attempt
+      data: result.data.map((item) => {
         if (typeof item === 'string') {
-          try {
-            return JSON.parse(item);
-          } catch (e) {
-            return item;
-          }
+          try { return JSON.parse(item); } catch (e) { return item; }
         }
-
         return item;
       }),
     };
-    return parsed;
   } else if (typeof result.data === 'string') {
     try {
-      return {
-        ...result,
-        data: JSON.parse(result.data)
-      };
+      return { ...result, data: JSON.parse(result.data) };
     } catch (e) {
       return result;
     }
@@ -312,28 +272,18 @@ const columns = [
     title: 'Actions',
     key: 'actions',
     align: 'center',
-    render: (row) => h(NSpace, null, {
+    render: (row) => h(WSpace, { size: 8 }, {
       default: () => [
-        h(
-          NButton,
-          {
-            text: true,
-            type: 'primary',
-            size: 'small',
-            onClick: () => openEditModal(row),
-          },
-          { default: () => h('span', { class: 'mdi mdi-pencil' }) }
-        ),
-        h(
-          NButton,
-          {
-            text: true,
-            type: 'error',
-            size: 'small',
-            onClick: () => handleDeleteProfile(row),
-          },
-          { default: () => h('span', { class: 'mdi mdi-delete' }) }
-        ),
+        h(WButton, {
+          variant: 'quiet',
+          size: 'small',
+          onClick: () => openEditModal(row),
+        }, { default: () => h('span', { class: 'mdi mdi-pencil' }) }),
+        h(WButton, {
+          variant: 'danger',
+          size: 'small',
+          onClick: () => handleDeleteProfile(row),
+        }, { default: () => h('span', { class: 'mdi mdi-delete' }) }),
       ],
     }),
   },

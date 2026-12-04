@@ -1,0 +1,24 @@
+// Wellermann UI-Kit — zentrale Exporte
+export { default as WButton } from './WButton.vue';
+export { default as WText } from './WText.vue';
+export { default as WSpace } from './WSpace.vue';
+export { default as WGrid } from './WGrid.vue';
+export { default as WGi } from './WGi.vue';
+export { default as WCard } from './WCard.vue';
+export { default as WTag } from './WTag.vue';
+export { default as WAlert } from './WAlert.vue';
+export { default as WEmpty } from './WEmpty.vue';
+export { default as WDivider } from './WDivider.vue';
+export { default as WCode } from './WCode.vue';
+export { default as WSpin } from './WSpin.vue';
+export { default as WField } from './WField.vue';
+export { default as WForm } from './WForm.vue';
+export { default as WFormItem } from './WFormItem.vue';
+export { default as WInput } from './WInput.vue';
+export { default as WNumberField } from './WNumberField.vue';
+export { default as WSelect } from './WSelect.vue';
+export { default as WSwitch } from './WSwitch.vue';
+export { default as WModal } from './WModal.vue';
+export { default as WTable } from './WTable.vue';
+export { default as WMessageHost } from './WMessageHost.vue';
+export { default as WConfirmHost } from './WConfirmHost.vue';

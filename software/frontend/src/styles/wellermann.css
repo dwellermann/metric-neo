@@ -1,0 +1,183 @@
+/* Wellermann Design System — global entry für metric-neo */
+@import '../assets/wellermann/tokens.css';
+@import '../assets/wellermann/reference.css';
+
+html, body, #app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--wm-canvas);
+  color: var(--wm-text);
+  font-family: var(--wm-font-ui);
+  font-size: var(--wm-text-base);
+}
+
+#app .wm-app {
+  min-height: 100dvh;
+  height: 100%;
+}
+
+/* ---- Vuetify0 (headless) Styling auf Wellermann-Tokens ----
+   v0 exponiert State als ARIA/data-Attribute — hier nur Optik. */
+
+/* Select / Combobox Popover */
+[role='listbox'] {
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-rule-strong);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--wm-ink) 18%, transparent);
+  padding: 4px;
+  min-width: 180px;
+  z-index: 1000;
+}
+[role='option'] {
+  padding: 8px 12px;
+  font-size: var(--wm-text-sm);
+  color: var(--wm-text);
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+[role='option']:hover, [role='option'][aria-selected='true'] {
+  background: var(--wm-tint);
+  color: var(--wm-ink);
+}
+
+/* Select Activator (sieht aus wie wm-input) */
+.v0-select-activator, [data-v0-select-activator] {
+  width: 100%;
+  min-height: var(--wm-control);
+  padding: 0 12px;
+  border: 1px solid var(--wm-rule-strong);
+  border-radius: var(--wm-radius);
+  background: var(--wm-surface);
+  color: var(--wm-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--wm-text-sm);
+  cursor: pointer;
+}
+
+/* Dialog (v0 Dialog.Content + Scrim) */
+[role='dialog'], [role='alertdialog'] {
+  border: 1px solid var(--wm-rule-strong);
+  border-radius: 0;
+  background: var(--wm-surface);
+  color: var(--wm-text);
+  padding: 0;
+  width: min(92vw, 560px);
+  max-height: min(90dvh, 680px);
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--wm-ink) 22%, transparent);
+}
+.v0-scrim, [data-v0-scrim] {
+  background: rgb(0 0 0 / 55%);
+}
+
+/* Switch (v0) */
+[role='switch'] {
+  width: 40px;
+  min-height: 24px;
+  border: 1px solid var(--wm-rule-strong);
+  background: var(--wm-tint);
+  border-radius: var(--wm-radius-pill);
+  position: relative;
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+}
+[role='switch'][aria-checked='true'] {
+  background: var(--wm-accent);
+  border-color: var(--wm-accent);
+}
+[role='switch'] > span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--wm-surface);
+  transition: transform var(--wm-motion-quick);
+}
+[role='switch'][aria-checked='true'] > span {
+  transform: translateX(16px);
+}
+
+/* NumberField steppers */
+.wm-num-btn {
+  min-height: var(--wm-control);
+  width: 36px;
+  border: 1px solid var(--wm-rule-strong);
+  background: var(--wm-surface);
+  color: var(--wm-ink);
+  font-family: var(--wm-font-tech);
+  cursor: pointer;
+}
+.wm-num-btn:hover { background: var(--wm-tint); }
+
+/* v0 Input control */
+input.wm-input, [data-v0-input-control] {
+  width: 100%;
+  min-height: var(--wm-control);
+  padding: 0 12px;
+  border: 1px solid var(--wm-rule-strong);
+  border-radius: var(--wm-radius);
+  background: var(--wm-surface);
+  color: var(--wm-ink);
+  font-size: var(--wm-text-sm);
+}
+input.wm-input::placeholder { color: var(--wm-muted); }
+input.wm-input[aria-invalid='true'] { border-color: var(--wm-danger); }
+
+/* Message-Host (Toasts) */
+.wm-toast-host {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 8px;
+  z-index: 2000;
+  max-width: min(92vw, 420px);
+}
+.wm-toast {
+  border: 1px solid var(--wm-rule-strong);
+  background: var(--wm-surface);
+  color: var(--wm-text);
+  padding: 10px 14px;
+  font-size: var(--wm-text-sm);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--wm-ink) 18%, transparent);
+}
+.wm-toast::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wm-muted);
+  flex-shrink: 0;
+}
+.wm-toast--success::before { background: var(--wm-success); }
+.wm-toast--error::before { background: var(--wm-danger); }
+.wm-toast--warning::before { background: var(--wm-warning); }
+.wm-toast--info::before { background: var(--wm-link); }
+
+/* Spinner */
+.wm-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--wm-rule);
+  border-top-color: var(--wm-accent);
+  border-radius: 50%;
+  animation: wm-spin 0.8s linear infinite;
+}
+@keyframes wm-spin { to { transform: rotate(360deg); } }
+
+/* Formular-Fehler */
+.wm-field-error { color: var(--wm-danger); font-size: 12px; }
+
+/* Links in der Sidebar */
+.wm-app a { text-decoration: none; }

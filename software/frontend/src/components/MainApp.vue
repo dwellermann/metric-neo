@@ -1,126 +1,49 @@
 <script setup>
-import { computed, h, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute, useRouter } from 'vue-router';
-import {
-  NButton,
-  NLayout,
-  NLayoutContent,
-  NLayoutSider,
-  NMenu,
-  NDivider,
-} from 'naive-ui';
 
-const { t, locale } = useI18n();
-const router = useRouter();
-const route = useRoute();
-const collapsed = ref(false);
+const { t } = useI18n();
 
-const mainMenuOptions = computed(() => [
-  {
-    label: t('dashboard.quickActions'),
-    key: '/',
-    icon: () => h('span', { class: 'mdi mdi-view-dashboard' }),
-  },
-  {
-    label: t('profiles.title'),
-    key: '/profiles',
-    icon: () => h('span', { class: 'mdi mdi-pistol' }),
-  },
-  {
-    label: t('projectiles.title'),
-    key: '/projectiles',
-    icon: () => h('span', { class: 'mdi mdi-ammunition' }),
-  },
-  {
-    label: t('sights.title'),
-    key: '/sights',
-    icon: () => h('span', { class: 'mdi mdi-crosshairs-gps' }),
-  },
-  {
-    label: t('sessions.title'),
-    key: '/sessions',
-    icon: () => h('span', { class: 'mdi mdi-chart-line' }),
-  },
-]);
-
-const settingsMenuOptions = computed(() => [
-  {
-    label: t('settings.title'),
-    key: '/settings',
-    icon: () => h('span', { class: 'mdi mdi-cog' }),
-  },
-]);
-
-function handleSelect(key) {
-  if (key !== route.path) {
-    router.push(key);
-  }
-}
+const mainNav = [
+  { to: '/', label: () => t('dashboard.quickActions'), icon: 'mdi-view-dashboard' },
+  { to: '/profiles', label: () => t('profiles.title'), icon: 'mdi-pistol' },
+  { to: '/projectiles', label: () => t('projectiles.title'), icon: 'mdi-ammunition' },
+  { to: '/sights', label: () => t('sights.title'), icon: 'mdi-crosshairs-gps' },
+  { to: '/sessions', label: () => t('sessions.title'), icon: 'mdi-chart-line' },
+];
 </script>
 
 <template>
-  <n-layout has-sider style="height: 100vh">
-    <n-layout-sider
-      bordered
-      collapse-mode="width"
-      :collapsed="collapsed"
-      :collapsed-width="64"
-      :width="240"
-      show-trigger
-      @collapse="collapsed = true"
-      @expand="collapsed = false"
-    >
-      <div style="display: flex; flex-direction: column; height: 100%">
-        <!-- Header -->
-        <div style="padding: 16px; border-bottom: 1px solid var(--n-border-color); flex-shrink: 0">
-          <div :style="{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '12px',
-            justifyContent: collapsed ? 'center' : 'flex-start'
-          }">
-            <img src="../assets/logo.svg" alt="Metric Neo Logo" style="width: 36px; height: 36px; flex-shrink: 0" />
-            <span v-if="!collapsed" style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">
-              {{ t('app.title') }}
-            </span>
-          </div>
-        </div>
-
-        <!-- Main Menu (scrollable, takes remaining space) -->
-        <div style="flex: 1; overflow-y: auto; min-height: 0">
-          <n-menu
-            :value="route.path"
-            :options="mainMenuOptions"
-            :collapsed="collapsed"
-            :collapsed-width="64"
-            :collapsed-icon-size="22"
-            @update:value="handleSelect"
-          />
-        </div>
-
-        <!-- Settings Menu (fixed at bottom) -->
-        <div style="flex-shrink: 0; border-top: 1px solid var(--n-border-color)">
-          <n-menu
-            :value="route.path"
-            :options="settingsMenuOptions"
-            :collapsed="collapsed"
-            :collapsed-width="64"
-            :collapsed-icon-size="22"
-            @update:value="handleSelect"
-          />
-        </div>
+  <div class="wm-shell">
+    <aside class="wm-sidebar">
+      <div class="wm-nav-brand">
+        <img src="../assets/logo.svg" alt="" style="width: 22px; height: 22px; vertical-align: -4px; margin-right: 8px" />
+        Metric<span>Neo</span>
       </div>
-    </n-layout-sider>
-
-    <n-layout>
-      <n-layout-content style="padding: 16px">
-        <router-view />
-      </n-layout-content>
-    </n-layout>
-  </n-layout>
+      <div class="wm-side-section">
+        <ul class="wm-nav-list">
+          <li v-for="item in mainNav" :key="item.to">
+            <RouterLink :to="item.to" class="wm-nav-link">
+              <span class="mdi" :class="item.icon" />
+              <span>{{ item.label() }}</span>
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
+      <div class="wm-side-footer">
+        <ul class="wm-nav-list">
+          <li>
+            <RouterLink to="/settings" class="wm-nav-link">
+              <span class="mdi mdi-cog" />
+              <span>{{ t('settings.title') }}</span>
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <main class="wm-main">
+      <div class="wm-content">
+        <RouterView />
+      </div>
+    </main>
+  </div>
 </template>
-
-<style scoped>
-/* Minimal CSS - most layout handled by Naive UI components */
-</style>
