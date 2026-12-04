@@ -311,6 +311,11 @@ jobs:
           cache: 'npm'
           cache-dependency-path: software/frontend/package-lock.json
 
+      - name: Install Build Dependencies (GTK4/WebKitGTK 6.0 — für go vet auf package main)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev build-essential gcc
+
       - name: Go Vet
         run: go vet ./...
 
