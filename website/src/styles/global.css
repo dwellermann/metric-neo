@@ -1,34 +1,86 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 @plugin "@tailwindcss/typography";
 
+/* Wellermann Design System v0.1 (tokens.json) — auf bestehende Token-Namen gemappt */
 @theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
   --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--on-accent);
   --color-border: var(--border);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-card: var(--card);
+  --color-link: var(--link);
+
+  /* WDS: quadratische Ecken (0px), Pills nur für Status */
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --primary: #0254d8;
-  --border: #e5e7eb;
-  --muted: #f4f4f5;
-  --muted-foreground: #52525b;
-  --card: #ffffff;
+  /* WDS light */
+  --canvas: #FAFAFA;
+  --surface: #FFFFFF;
+  --tint: #F1F1F1;
+  --ink: #111111;
+  --text: #414141;
+  --muted-ink: #666666;
+  --rule: #DCDCDC;
+  --rule-strong: #AFAFAF;
+  --accent: #F35815;
+  --on-accent: #000000;
+  --link: #0B6EC5;
+  --success: #16743C;
+  --warning: #865B00;
+  --danger: #B42318;
+  color-scheme: light;
+
+  /* shadcn-Kompatibilität */
+  --background: var(--canvas);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --primary: var(--accent);
+  --primary-foreground: var(--on-accent);
+  --border: var(--rule);
+  --muted: var(--tint);
+  --muted-foreground: var(--muted-ink);
 }
 
 :root[data-theme="dark"] {
-  --background: #030303;
-  --foreground: #e5e7eb;
-  --primary: #8bbcff;
-  --border: #262626;
-  --muted: #171717;
-  --muted-foreground: #a1a1aa;
-  --card: #0a0a0a;
+  /* WDS dark */
+  --canvas: #101112;
+  --surface: #17191A;
+  --tint: #202223;
+  --ink: #FAFAFA;
+  --text: #D0D2D3;
+  --muted-ink: #B5B7B9;
+  --rule: #353839;
+  --rule-strong: #64696B;
+  --accent: #F35815;
+  --on-accent: #000000;
+  --link: #75B7FF;
+  --success: #4ACB84;
+  --warning: #F0BB58;
+  --danger: #FF796F;
+  color-scheme: dark;
+
+  --background: var(--canvas);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --primary: var(--accent);
+  --primary-foreground: var(--on-accent);
+  --border: var(--rule);
+  --muted: var(--tint);
+  --muted-foreground: var(--muted-ink);
 }
 
 /* Base styles using variables */
