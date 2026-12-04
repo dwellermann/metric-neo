@@ -41,6 +41,17 @@ Download `metric-neo_VERSION_windows_amd64.exe` and run directly. No installer r
 
 > Download the latest version from the [GitHub Releases page](https://github.com/wellermann/metric-neo/releases/latest).
 
+> **Note Linux (Wails v3):** the packages pull in `libwebkit2gtk-6.0-0` and `libgtk-4-0` automatically. For manual installs without a package manager: `sudo pacman -S webkitgtk-6.0 gtk4` (Arch) or `sudo apt install libwebkit2gtk-6.0-0 libgtk-4-0` (Debian/Ubuntu).
+
+### Build from source
+
+```bash
+go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0   # Wails v3 CLI
+cd software
+wails3 build        # binary: software/bin/metric-neo
+./run.sh            # start the app (works even without system-wide webkitgtk-6.0)
+```
+
 ---
 
 ## 2. First Launch & Setup

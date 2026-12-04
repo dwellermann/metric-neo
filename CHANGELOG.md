@@ -9,7 +9,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **Wails v2 → v3.1.0**: neuer App-/Window-Lifecycle (Services statt Bindings), Taskfile-Build (`wails3 build`), Linux braucht GTK4/WebKitGTK-6.0
+- **UI:** Naive-UI entfernt — Vuetify0 (`@vuetify/v0`, headless) + Wellermann Design System (Tokens, Light/Dark, Inter/JetBrains Mono)
+- CI: Go 1.26, Node 22, wails3, Quality-Gates (go vet/test, frontend build) als Pflicht für Releases
+
+### Fixed
+- `Velocity` = 0 m/s ist gültige Fehlmessung (vorher Test-Fehler/Panic) — alle Go-Tests grün
+
 ### Planned
+- Ballistik-Rechner (Trajektorie, Wind, Zeroing, Clicks) — Konzept in ADR 004
 - VitePress documentation site & landing page
 - Automated download page with platform detection
 

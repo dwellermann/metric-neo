@@ -41,6 +41,17 @@ sudo pacman -U metric-neo_VERSION_arch_amd64.pkg.tar.zst
 
 > Die neueste Version ist auf der [GitHub Releases-Seite](https://github.com/wellermann/metric-neo/releases/latest) verfügbar.
 
+> **Hinweis Linux (Wails v3):** Das Paket zieht `libwebkit2gtk-6.0-0` und `libgtk-4-0` automatisch als Abhängigkeit. Bei manueller Installation ohne Paketmanager: `sudo pacman -S webkitgtk-6.0 gtk4` (Arch) bzw. `sudo apt install libwebkit2gtk-6.0-0 libgtk-4-0` (Debian/Ubuntu).
+
+### Build aus dem Quellcode
+
+```bash
+go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0   # Wails v3 CLI
+cd software
+wails3 build        # Binary: software/bin/metric-neo
+./run.sh            # startet die App (auch ohne systemweites webkitgtk-6.0)
+```
+
 ---
 
 ## 2. Erster Start & Einrichtung
