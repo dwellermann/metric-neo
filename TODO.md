@@ -26,10 +26,10 @@ Entscheidungen: Wails **v3.0.0** direkt (kein v2.17-Zwischenschritt), UI auf **@
 - [x] Naive-UI komplett entfernen, i18n de/en erhalten
 
 ## Phase 3 — Build testen / CI
-- [ ] `go vet ./...`, `go test ./...`, `npm run build`, `wails3 build` alle grün
-- [ ] CI-Workflows auf Go-Version + wails3 umstellen, Quality Gates (vet/tests) aktivieren
+- [x] `go vet ./...`, `go test ./...`, `npm run build`, `wails3 build` alle grün
+- [x] CI-Workflows auf Go-Version + wails3 umstellen, Quality Gates (vet/tests) aktivieren
 
 ## Phase 4 — Balistik-Konzept in ADR + Doku
-- [ ] ADR 004 `docs/adr/004-ballistics-calculator.md` (Punkt-Masse-Modell, BC G1/G7, Wind, Zeroing, Clicks, Grenzen)
-- [ ] `docs/specs/domain-model.md` ergänzen, Roadmap-Update
-- [ ] Stack-Notiz (Wails v3 bleibt) kurz in `docs/ROADMAP.md`
+- [x] ADR 004 `docs/adr/004-ballistics-calculator.md` (Punkt-Masse-Modell, BC G1/G7, Wind, Zeroing, Clicks, Grenzen)
+- [x] `docs/specs/domain-model.md` ergänzen, Roadmap-Update
+- [x] Stack-Notiz (Wails v3 bleibt) kurz in `docs/ROADMAP.md`

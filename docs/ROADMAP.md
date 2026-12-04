@@ -38,9 +38,21 @@ This document tracks the full development history and future plans of Metric Neo
 ## 🔄 Phase 5: CI/CD & Automation
 - [x] GitHub Actions: Windows, Ubuntu 24.04+, Fedora, Arch Linux
 - [x] Automated Release Pipeline (versioned artifacts on GitHub Releases)
-- [ ] Quality Gates (Go Vet, biome.js, automated testing)
+- [x] Quality Gates (go vet + go test + frontend build als CI-Job, Release braucht Gates)
 
-## ⏳ Phase 6: Web Presence & Ecosystem
+> **Stack-Entscheidung (04.12.2026):** Wails **v3** bleibt (Port von v2.11 auf v3.1.0). Rust (egui/iced) und Go/GIO wurden verworfen: Domain ist klein, JSON-Support bleibt, CI steht. UI: Naive-UI → **Vuetify0 (@vuetify/v0) + Wellermann Design System** (Tokens, Light/Dark). Siehe TODO.md / Commit-History.
+
+## ✅ Phase 5b: Wails v3 + Vuetify0/Wellermann (Dez 2026)
+- [x] Port auf Wails v3.1.0 (Services, v3-Lifecycle, Taskfile-Build)
+- [x] UI-Migration auf @vuetify/v0 + Wellermann Design System (naive-ui entfernt)
+- [x] Velocity 0 m/s = gültige Fehlmessung (Tests grün)
+
+## ⏳ Phase 6: Ballistik-Rechner (Konzept in ADR 004)
+- [ ] `internal/domain/ballistics` (Punkt-Masse, G1/G7, Wind, Zeroing) + Tests
+- [ ] Application-Service + Wails-Binding + `BallisticsView.vue` (Tabelle + SVG-Chart)
+- [ ] Kaliber als Pflichtfeld im Projectile + Datenmigration
+
+## ⏳ Phase 7: Web Presence & Ecosystem
 - [ ] VitePress Documentation & Landing Page
 - [ ] GitHub Actions for automatic SFTP deployment
 - [ ] Automated Download Page with platform detection

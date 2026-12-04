@@ -232,6 +232,7 @@ $$ E = \frac{1}{2} \cdot m \cdot v^2 $$
 
 ### 5.3 Validierung
 *   `Velocity` < 0 ist technisch unmöglich -> Error.
+*   `Velocity` = 0 ist **gültig** und bedeutet Fehlmessung (Schuss nicht abgefeuert); der Shot wird als `Valid=false` markiert und fließt nicht in Statistiken ein.
 *   `Mass` <= 0 ist physikalisch unmöglich -> Error.
 *   `Magnification`: Min darf nicht größer als Max sein.
 
@@ -242,3 +243,11 @@ Aus Sicherheitsgründen und zur Vermeidung von Interpretationsfehlern erzwingt d
     *   *Hinweis:* Sendet die Hardware (LMBR) Werte in `fps`, werden diese sofort intern in `m/s` konvertiert. Es gibt keine Option, die UI auf `fps` umzustellen.
 *   **Energie:** Muss **immer** in **Joule (J)** angezeigt werden.
     *   Die Anzeige von `ft-lbs` ist deaktiviert, um Verwechslungen im DACH-Raum auszuschließen.
+### 5.5 Externer Ballistik-Rechner (siehe ADR 004)
+
+Zusätzlich zur reinen v0-Messung kann die **Flugbahn vorhergesagt** werden (Punkt-Masse-Modell, 3 DOF, Drag über BC mit G1/G7):
+
+*   **Eingaben:** v0 (manuell oder Ø gültiger Shots einer Session), Projektilgewicht, BC + Modell, Kaliber, Visierhöhe (`Profile.SightHeightMM`), Zero-Entfernung, Wind (m/s + Richtung), optional Temperatur/Luftdruck (Default ICAO).
+*   **Ausgaben je 10 m:** Drop (cm, relativ zur Visierlinie), Winddrift (cm), Restgeschwindigkeit (m/s), Restenergie (J), Flugzeit (s); aggregiert Click-Werte in **MOA und cm auf 100 m**.
+*   **Konsistenz:** Berechnungen nutzen ausschließlich die **Snapshots** der Session (ADR 003) — nachträgliche Stammdaten-Änderungen verfälschen keine historischen Vorhersagen.
+*   **Grenzen (dokumentiert):** kein Spin-Drift/Coriolis, G1/G7-Näherung typisch ±5–10 % Drop ab 300 m; transschalliger Bereich wird über Mach-Interpolation der Drag-Tabelle abgedeckt.
