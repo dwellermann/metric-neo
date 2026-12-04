@@ -19,35 +19,35 @@ const downloads = [
     icon: "tabler:brand-windows",
     file: "metric-neo_*_windows_amd64.exe",
     note: "Portable — no installer required",
-    iconClass: "text-blue-400",
+    iconClass: "text-foreground",
   },
   {
     os: "Ubuntu 24.04+",
     icon: "tabler:brand-ubuntu",
     file: ".deb package",
-    note: "WebKit2GTK 4.1",
-    iconClass: "text-orange-400",
+    note: "WebKitGTK 6.0 / GTK4 (Wails v3)",
+    iconClass: "text-foreground",
   },
   {
     os: "Fedora",
     icon: "lucide:layers",
     file: ".rpm package",
     note: "Tested on Fedora 43",
-    iconClass: "text-blue-500",
+    iconClass: "text-foreground",
   },
   {
     os: "Arch Linux",
     icon: "lucide:terminal",
     file: ".pkg.tar.zst",
     note: "via pacman",
-    iconClass: "text-cyan-400",
+    iconClass: "text-foreground",
   },
 ];
 ---
 
 <BaseLayout {metadata}>
   <Hero
-    title={`Offline-First<br class="hidden md:block" /> <span class="bg-linear-to-r from-blue-400 via-emerald-400 to-teal-400 bg-clip-text text-transparent">Chronograph Platform</span>`}
+    title={`Offline-First<br class="hidden md:block" /> <span class="text-primary">Chronograph Platform</span>`}
     tagline="v0.1.1 · Alpha · Open Source · MIT"
     description="Record, manage, and analyze ballistic measurement sessions — fully offline. Built for precision shooters and sports archers in the DACH region."
     actions={[
@@ -77,42 +77,49 @@ const downloads = [
         description:
           "Works without internet in bunkers, basements, and restricted areas. Zero telemetry, zero cloud dependency.",
         icon: "lucide:wifi-off",
-        iconClass: "bg-emerald-500/10 text-emerald-400",
+        iconClass: "bg-muted text-foreground",
       },
       {
         title: "LMBR Chronograph Integration",
         description:
           "Auto-discovers LMBR chronographs via RS232/USB. Shots are recorded automatically — no manual entry needed.",
         icon: "tabler:cpu",
-        iconClass: "bg-blue-500/10 text-blue-400",
+        iconClass: "bg-muted text-foreground",
       },
       {
         title: "Inventory Management",
         description:
           "Track rifles, air guns, bows, optics, and ammunition batches. Link profiles and projectiles to sessions.",
         icon: "lucide:package",
-        iconClass: "bg-purple-500/10 text-purple-400",
+        iconClass: "bg-muted text-foreground",
       },
       {
         title: "Shot Statistics & Analytics",
         description:
           "Real-time calculation of average velocity, standard deviation, extreme spread, and kinetic energy (Joule).",
         icon: "lucide:chart-line",
-        iconClass: "bg-pink-500/10 text-pink-400",
+        iconClass: "bg-muted text-foreground",
       },
       {
         title: "Cross-Platform",
         description:
-          "Native builds for Windows 10/11, Ubuntu 24.04+, Fedora, and Arch Linux from a single Go/Wails codebase.",
+          "Native builds for Windows 10/11, Ubuntu 24.04+, Fedora, and Arch Linux from a single Go/Wails v3 codebase.",
         icon: "tabler:device-laptop",
-        iconClass: "bg-indigo-500/10 text-indigo-400",
+        iconClass: "bg-muted text-foreground",
       },
       {
         title: "Privacy First",
         description:
           "Your data stays on your machine as human-readable JSON files. No accounts, no analytics, no phone-home.",
         icon: "lucide:shield-check",
-        iconClass: "bg-teal-500/10 text-teal-400",
+        iconClass: "bg-muted text-foreground",
+      },
+         {
+        title: "Wellermann Design System",
+        description:
+          "UI built on Vuetify0 (headless) with Wellermann tokens: technical, clear, light/dark — one design language across platforms.",
+        icon: "lucide:palette",
+        iconClass: "bg-muted text-foreground",
       },
     ]}
   />

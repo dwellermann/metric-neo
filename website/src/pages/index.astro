@@ -19,35 +19,35 @@ const downloads = [
     icon: "tabler:brand-windows",
     file: "metric-neo_*_windows_amd64.exe",
     note: "Portabel — kein Installer nötig",
-    iconClass: "text-blue-400",
+    iconClass: "text-foreground",
   },
   {
     os: "Ubuntu 24.04+",
     icon: "tabler:brand-ubuntu",
     file: ".deb Paket",
-    note: "WebKit2GTK 4.1",
-    iconClass: "text-orange-400",
+    note: "WebKitGTK 6.0 / GTK4 (Wails v3)",
+    iconClass: "text-foreground",
   },
   {
     os: "Fedora",
     icon: "lucide:layers",
     file: ".rpm Paket",
     note: "Getestet auf Fedora 43",
-    iconClass: "text-blue-500",
+    iconClass: "text-foreground",
   },
   {
     os: "Arch Linux",
     icon: "lucide:terminal",
     file: ".pkg.tar.zst",
     note: "via pacman",
-    iconClass: "text-cyan-400",
+    iconClass: "text-foreground",
   },
 ];
 ---
 
 <BaseLayout {metadata}>
   <Hero
-    title={`Offline-First<br class="hidden md:block" /> <span class="bg-linear-to-r from-blue-400 via-emerald-400 to-teal-400 bg-clip-text text-transparent">Chronograph-Plattform</span>`}
+    title={`Offline-First<br class="hidden md:block" /> <span class="text-primary">Chronograph-Plattform</span>`}
     tagline="v0.1.1 · Alpha · Open Source · MIT"
     description="Ballistische Messdaten erfassen, verwalten und analysieren — vollständig offline. Für Präzisionsschützen und Bogensportler im DACH-Raum."
     actions={[
@@ -77,42 +77,49 @@ const downloads = [
         description:
           "Funktioniert ohne Internet in Bunkern, Kellern und gesperrten Bereichen. Keine Telemetrie, keine Cloud-Abhängigkeit.",
         icon: "lucide:wifi-off",
-        iconClass: "bg-emerald-500/10 text-emerald-400",
+        iconClass: "bg-muted text-foreground",
       },
       {
         title: "LMBR Chronograph-Integration",
         description:
           "Automatische Erkennung von LMBR-Chronographen via RS232/USB. Schüsse werden automatisch aufgezeichnet.",
         icon: "tabler:cpu",
-        iconClass: "bg-blue-500/10 text-blue-400",
+        iconClass: "bg-muted text-foreground",
       },
       {
         title: "Inventarverwaltung",
         description:
           "Verwalte Gewehre, Luftgewehre, Bögen, Optiken und Munitionschargen. Profile und Projektile mit Sitzungen verknüpfen.",
         icon: "lucide:package",
-        iconClass: "bg-purple-500/10 text-purple-400",
+        iconClass: "bg-muted text-foreground",
       },
       {
         title: "Schuss-Statistik & Analyse",
         description:
           "Echtzeit-Berechnung von Durchschnittsgeschwindigkeit, Standardabweichung, Extremstreuung und kinetischer Energie (Joule).",
         icon: "lucide:chart-line",
-        iconClass: "bg-pink-500/10 text-pink-400",
+        iconClass: "bg-muted text-foreground",
       },
       {
         title: "Plattformübergreifend",
         description:
-          "Native Builds für Windows 10/11, Ubuntu 24.04+, Fedora und Arch Linux aus einer einzigen Go/Wails-Codebasis.",
+          "Native Builds für Windows 10/11, Ubuntu 24.04+, Fedora und Arch Linux aus einer einzigen Go/Wails-v3-Codebasis.",
         icon: "tabler:device-laptop",
-        iconClass: "bg-indigo-500/10 text-indigo-400",
+        iconClass: "bg-muted text-foreground",
       },
       {
         title: "Datenschutz hat Vorrang",
         description:
           "Deine Daten bleiben auf deinem Gerät als lesbare JSON-Dateien. Kein Account, keine Telemetrie, kein Cloud-Zwang.",
         icon: "lucide:shield-check",
-        iconClass: "bg-teal-500/10 text-teal-400",
+        iconClass: "bg-muted text-foreground",
+      },
+      {
+        title: "Wellermann Design System",
+        description:
+          "UI auf Vuetify0 (headless) mit Wellermann-Tokens: technisch, klar, Light/Dark — dieselbe Designsprache auf allen Plattformen.",
+        icon: "lucide:palette",
+        iconClass: "bg-muted text-foreground",
       },
     ]}
   />
