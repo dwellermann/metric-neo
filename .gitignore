@@ -55,7 +55,6 @@ Thumbs.db
 /software/wailsjs/
 /software/.task/
 /software/bin/
-go.sum
 go.work
 
 # --- Private Dirs ---

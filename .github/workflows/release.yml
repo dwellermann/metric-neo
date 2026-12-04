@@ -317,7 +317,9 @@ jobs:
           sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev build-essential gcc
 
       - name: Go Vet
-        run: go vet ./...
+        run: |
+          go mod download
+          go vet ./...
 
       - name: Go Tests
         run: go test ./...
