@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=metric-neo
+Exec=metric-neo
+Icon=metric-neo
+Categories=Development;
+Terminal=false
+Keywords=wails
+Version=1.0
+StartupNotify=false

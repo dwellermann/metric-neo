@@ -8,12 +8,15 @@ import (
 	"os"
 	"sync"
 
-	"github.com/wailsapp/wails/v2/pkg/runtime"
+	wails "github.com/wailsapp/wails/v3/pkg/application"
 )
 
-// App struct
+// App ist der Wails-v3-Service (v2: App struct mit ctx + Bind).
+// v3: plain Go struct mit expliziter App-Referenz (Dependency Injection),
+// Lifecycle über ServiceStartup/ServiceShutdown.
 type App struct {
 	ctx           context.Context
+	app           *wails.App
 	configService *application.ConfigService
 	// Services werden erst initialisiert nach Setup
 	profileService    *application.ProfileService
@@ -28,39 +31,44 @@ type App struct {
 	chronoMu           sync.Mutex
 }
 
-// NewApp creates a new App application struct
-func NewApp() *App {
-	return &App{}
+// NewApp erstellt den App-Service. v3: bekommt die Application per DI übergeben.
+func NewApp(app *wails.App) *App {
+	return &App{app: app}
 }
 
-// startup is called when the app starts. The context is saved
-// so we can call the runtime methods
-//
-// Go-Pattern: Lazy Initialization
-// Config wird geladen, Services erst nach Setup initialisiert
-func (a *App) startup(ctx context.Context) {
+// ServiceStartup ist der v3-Lifecycle-Hook (v2: startup(ctx) via OnStartup).
+// Wird vor app.Run() aufgerufen; Fehler terminieren den Start.
+func (a *App) ServiceStartup(ctx context.Context, options wails.ServiceOptions) error {
 	a.ctx = ctx
 
 	// Initialisiere ConfigService
 	configService, err := application.NewConfigService()
 	if err != nil {
-		runtime.LogFatal(ctx, "Failed to initialize config service: "+err.Error())
-		return
+		a.app.Logger.Error("Failed to initialize config service", "error", err.Error())
+		return err
 	}
 	a.configService = configService
 
 	// Prüfe ob Setup benötigt wird
 	if configService.NeedsSetup() {
-		runtime.LogInfo(ctx, "First start detected - setup required")
+		a.app.Logger.Info("First start detected - setup required")
 		// Frontend zeigt Setup-Dialog
 		// User wählt Verzeichnis über SelectDirectory()
-		return
+		return nil
 	}
 
 	// Setup bereits abgeschlossen - initialisiere Services
 	if err := a.initializeServices(); err != nil {
-		runtime.LogFatal(ctx, "Failed to initialize services: "+err.Error())
+		a.app.Logger.Error("Failed to initialize services", "error", err.Error())
+		return err
 	}
+	return nil
+}
+
+// ServiceShutdown räumt auf (v2: OnShutdown) — z. B. Chrono-Verbindung trennen.
+func (a *App) ServiceShutdown() error {
+	a.stopChrono()
+	return nil
 }
 
 // initializeServices erstellt alle Services mit Config
@@ -71,7 +79,7 @@ func (a *App) initializeServices() error {
 	cfg := a.configService.GetConfig()
 	dataDir := cfg.DataDir
 
-	runtime.LogInfo(a.ctx, "Initializing services with data directory: "+dataDir)
+	a.app.Logger.Info("Initializing services with data directory", "dir", dataDir)
 
 	// Erstelle Services
 	a.profileService = application.NewProfileService(dataDir)
@@ -108,7 +116,7 @@ func (a *App) GetSuggestedDataDir() string {
 
 // SelectDataDirectory öffnet Verzeichnis-Auswahl-Dialog
 //
-// Wails Runtime: runtime.OpenDirectoryDialog
+// v3: app.Dialog.OpenFile() mit Directory-Optionen (v2: runtime.OpenDirectoryDialog)
 // Gibt nur das gewählte Verzeichnis zurück, initialisiert NICHT
 // Frontend zeigt Verzeichnis an, User bestätigt mit "Start"
 func (a *App) SelectDataDirectory() application.Result[string] {
@@ -116,30 +124,32 @@ func (a *App) SelectDataDirectory() application.Result[string] {
 	// User kann dort neuen Ordner erstellen
 	homeDir, err := os.UserHomeDir()
 	if err != nil {
-		runtime.LogError(a.ctx, "Failed to get home directory: "+err.Error())
+		a.app.Logger.Error("Failed to get home directory", "error", err.Error())
 		return application.Fail[string](err)
 	}
 
-	runtime.LogDebug(a.ctx, "Opening directory dialog in: "+homeDir)
+	a.app.Logger.Debug("Opening directory dialog", "dir", homeDir)
 
-	// Öffne Directory-Dialog
-	selectedDir, err := runtime.OpenDirectoryDialog(a.ctx, runtime.OpenDialogOptions{
-		Title:            "Wähle Verzeichnis für Metric Neo Daten",
-		DefaultDirectory: homeDir,
-	})
+	// Öffne Directory-Dialog (v3: chainable Dialog-API)
+	selectedDir, err := a.app.Dialog.OpenFile().
+		SetTitle("Wähle Verzeichnis für Metric Neo Daten").
+		SetDirectory(homeDir).
+		CanChooseDirectories(true).
+		CanChooseFiles(false).
+		PromptForSingleSelection()
 
 	if err != nil {
-		runtime.LogError(a.ctx, "OpenDirectoryDialog failed: "+err.Error())
+		a.app.Logger.Error("OpenFile dialog failed", "error", err.Error())
 		return application.Fail[string](err)
 	}
 
 	// User hat abgebrochen
 	if selectedDir == "" {
-		runtime.LogInfo(a.ctx, "User cancelled directory selection")
+		a.app.Logger.Info("User cancelled directory selection")
 		return application.FailWithMessage[string]("Kein Verzeichnis gewählt")
 	}
 
-	runtime.LogInfo(a.ctx, "User selected directory: "+selectedDir)
+	a.app.Logger.Info("User selected directory", "dir", selectedDir)
 	return application.OK(selectedDir)
 }
 
@@ -148,21 +158,21 @@ func (a *App) SelectDataDirectory() application.Result[string] {
 // Erstellt Config, initialisiert Repository-Verzeichnisse, startet Services
 // Wird aufgerufen wenn User auf "Start" klickt nach Verzeichnis-Auswahl
 func (a *App) CompleteSetup(dataDir string) application.Result[bool] {
-	runtime.LogInfo(a.ctx, "Completing setup with directory: "+dataDir)
+	a.app.Logger.Info("Completing setup with directory", "dir", dataDir)
 
 	// Führe Setup durch
 	if err := a.configService.CompleteSetup(dataDir); err != nil {
-		runtime.LogError(a.ctx, "Setup failed: "+err.Error())
+		a.app.Logger.Error("Setup failed", "error", err.Error())
 		return application.Fail[bool](err)
 	}
 
 	// Initialisiere Services
 	if err := a.initializeServices(); err != nil {
-		runtime.LogError(a.ctx, "Service initialization failed: "+err.Error())
+		a.app.Logger.Error("Service initialization failed", "error", err.Error())
 		return application.Fail[bool](err)
 	}
 
-	runtime.LogInfo(a.ctx, "Setup completed successfully")
+	a.app.Logger.Info("Setup completed successfully")
 	return application.OK(true)
 }
 
@@ -311,10 +321,13 @@ func (a *App) GetSystemTheme() string {
 func (a *App) ChangeDataDirectory() application.Result[string] {
 	currentDir := a.configService.GetDataDir()
 
-	selectedDir, err := runtime.OpenDirectoryDialog(a.ctx, runtime.OpenDialogOptions{
-		Title:            "Neues Daten-Verzeichnis wählen",
-		DefaultDirectory: currentDir,
-	})
+	// v3: chainable Dialog-API (v2: runtime.OpenDirectoryDialog)
+	selectedDir, err := a.app.Dialog.OpenFile().
+		SetTitle("Neues Daten-Verzeichnis wählen").
+		SetDirectory(currentDir).
+		CanChooseDirectories(true).
+		CanChooseFiles(false).
+		PromptForSingleSelection()
 
 	if err != nil {
 		return application.Fail[string](err)
@@ -446,7 +459,7 @@ func (a *App) SightLoadSight(id string) application.Result[application.SightDTO]
 	return a.sightService.LoadSight(id)
 }
 
-// SightListSights listet alle Optiken
+// SightListSights listet alle Optiken auf
 func (a *App) SightListSights() application.Result[[]application.SightDTO] {
 	if a.sightService == nil {
 		return application.FailWithMessage[[]application.SightDTO]("Services not initialized - setup not completed")

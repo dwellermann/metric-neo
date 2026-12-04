@@ -11,9 +11,10 @@ import (
 type Velocity float64
 
 const (
-	// MinVelocityMPS: 0.1 für Debugging (kann nicht immer schießen)
+	// MinVelocityMPS: 0 ist AUSDRÜCKLICH gültig — Fehlmessung ("Schuss nicht abgefeuert").
+	// Der Shot wird dann als invalid markiert (Shot.MarkInvalid), bleibt aber in der Session.
 	// Für echte Messungen: typisch 100-1000 m/s
-	MinVelocityMPS = 0.1
+	MinVelocityMPS = 0.0
 	MaxVelocityMPS = 5000.0 // Extreme Rifles können bis ~4500 m/s erreichen
 )
 

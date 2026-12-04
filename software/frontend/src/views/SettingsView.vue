@@ -46,12 +46,7 @@ const chronoForm = ref({
 const loadingChrono = ref(false);
 
 // Helper to get Wails bindings - they're injected at runtime
-const getBinding = (method) => {
-  if (!window.go?.main?.App) {
-    return null;
-  }
-  return window.go.main.App[method];
-};
+import { getBinding } from '../api.js';
 
 // Helper to parse Wails Result data (handles double-stringification)
 const parseWailsResult = (result) => {

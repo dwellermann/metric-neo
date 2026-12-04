@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { darkTheme, NConfigProvider, NMessageProvider, NDialogProvider } from 'naive-ui';
-import { NeedsSetup, GetSystemTheme } from '../wailsjs/go/main/App';
+import { NeedsSetup, GetSystemTheme } from './api.js';
 import SetupDialog from './components/SetupDialog.vue';
 import MainApp from './components/MainApp.vue';
 

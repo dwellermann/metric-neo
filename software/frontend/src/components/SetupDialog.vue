@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { SelectDataDirectory, CompleteSetup } from '../../wailsjs/go/main/App';
+import { SelectDataDirectory, CompleteSetup } from '../api.js';
 import {
   NButton,
   NCard,

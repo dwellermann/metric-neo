@@ -1,0 +1,21 @@
+{
+  "mcp": {
+    "servers": {
+      "vuetify": {
+        "type": "remote",
+        "url": "https://mcp.vuetifyjs.com/mcp"
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {env:CONTEXT7_API_KEY}"
+        }
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/"
+      }
+    }
+  }
+}

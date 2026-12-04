@@ -53,6 +53,8 @@ Thumbs.db
 /software/frontend/dist/
 /software/frontend/node_modules/
 /software/wailsjs/
+/software/.task/
+/software/bin/
 go.sum
 go.work
 

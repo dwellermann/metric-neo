@@ -3,11 +3,9 @@ package main
 import (
 	"embed"
 	"log"
+	"log/slog"
 
-	"github.com/wailsapp/wails/v2"
-	"github.com/wailsapp/wails/v2/pkg/logger"
-	"github.com/wailsapp/wails/v2/pkg/options"
-	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
+	wails "github.com/wailsapp/wails/v3/pkg/application"
 )
 
 //go:embed all:frontend/dist
@@ -21,31 +19,29 @@ func loadIcon() []byte {
 }
 
 func main() {
-	// Create an instance of the app structure
-	app := NewApp()
-
-	// Create application with options
-	err := wails.Run(&options.App{
-		Title:  "Metric Neo",
-		Width:  1024,
-		Height: 768,
-		AssetServer: &assetserver.Options{
-			Assets: assets,
+	// Wails v3: explizites Application-Objekt statt wails.Run(&options.App{...})
+	app := wails.New(wails.Options{
+		Name:        "metric-neo",
+		Description: "Ballistische Messdaten & Inventar-Verwaltung",
+		LogLevel:    slog.LevelDebug,
+		Assets: wails.AssetOptions{
+			Handler: wails.AssetFileServerFS(assets),
 		},
-		BackgroundColour: &options.RGBA{R: 27, G: 38, B: 54, A: 1},
-		OnStartup:        app.startup,
-		Bind: []interface{}{
-			app,
-		},
-		// Enable DevTools in development
-		Debug: options.Debug{
-			OpenInspectorOnStartup: true,
-		},
-		// Logging
-		LogLevel: logger.DEBUG,
 	})
 
-	if err != nil {
+	// Service registrieren (v3: Services statt Bind, mit explizitem App-Reference via DI)
+	app.RegisterService(wails.NewService(NewApp(app)))
+
+	// Fenster als First-Class-Objekt
+	app.Window.NewWithOptions(wails.WebviewWindowOptions{
+		Title:            "Metric Neo",
+		Width:            1024,
+		Height:           768,
+		BackgroundColour: wails.NewRGB(27, 38, 54),
+		DevToolsEnabled:  true,
+	})
+
+	if err := app.Run(); err != nil {
 		log.Fatal("Error:", err.Error())
 	}
 }

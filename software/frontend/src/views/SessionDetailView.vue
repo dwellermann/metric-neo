@@ -237,10 +237,7 @@ const flashVelocity = ref(null);
 const showFlash = ref(false);
 let flashTimer = null;
 
-const getBinding = (method) => {
-  if (!window.go?.main?.App) return null;
-  return window.go.main.App[method];
-};
+import { getBinding } from '../api.js';
 
 const parseWailsResult = (result) => {
   if (!result?.data) return result;
