@@ -1,6 +1,7 @@
 <script setup>
 // WModal — Dialog auf Vuetify0 Dialog (ersetzt n-modal v-model:show :title)
-import { Dialog } from '@vuetify/v0';
+// Portal/Scrim sind Top-Level-Exporte von @vuetify/v0 (NICHT Dialog.Portal!)
+import { Dialog, Portal, Scrim } from '@vuetify/v0';
 
 const open = defineModel('show', { type: Boolean, default: false });
 defineProps({
@@ -11,8 +12,8 @@ defineProps({
 
 <template>
   <Dialog.Root v-model="open">
-    <Dialog.Portal>
-      <Dialog.Scrim class="v0-scrim" />
+    <Portal>
+      <Scrim class="v0-scrim" />
       <Dialog.Content :style="{ width: typeof width === 'number' ? width + 'px' : width }">
         <div class="wm-dialog__head">
           <Dialog.Title class="wm-panel__title">{{ title }}</Dialog.Title>
@@ -25,7 +26,7 @@ defineProps({
           <slot name="footer" />
         </div>
       </Dialog.Content>
-    </Dialog.Portal>
+    </Portal>
   </Dialog.Root>
 </template>
 
