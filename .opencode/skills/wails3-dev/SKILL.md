@@ -21,7 +21,11 @@ description: Build, dev and debug the metric-neo desktop app on Wails v3 (wails3
 - `OnStartup(ctx)`-Pattern entfällt → v3 Events/Services-Lifecycle nutzen
 
 ## Typische Stolperfallen
-- **Linux/WebKitGTK:** Build braucht `libwebkit2gtk-4.1-dev`, `libgtk-3-dev` etc. (`wails3 setup` prüft/installiert)
+- **Linux/WebKitGTK:** v3 braucht **GTK4 + WebKitGTK 6.0** (nicht mehr webkit2gtk-4.1!).
+  - Build: `libgtk-4-dev libwebkitgtk-6.0-dev` (apt) bzw. `gtk4 webkitgtk-6.0` (pacman)
+  - Runtime: Binary braucht `libwebkit2gtk-6.0.so.4` UND die Helper-Prozesse unter `/usr/lib/webkitgtk-6.0/` (WebKitNetworkProcess etc.) — sonst abort mit "Unable to spawn a new child process"
+  - **Starten:** `./run.sh` — startet direkt wenn systemweit installiert, sonst mit lokal entpacktem webkitgtk-6.0 (User-Namespace + Overlay, kein root nötig; lokal: `~/.local/share/metric-neo/webkit6`)
+  - Build ohne systemweites webkitgtk-6.0 (rootless): `PKG_CONFIG_PATH=~/.local/share/metric-neo/webkit6-pc wails3 build` (lokale .pc-Dateien)
 - **Embed:** `//go:embed all:frontend/dist` — `frontend/dist` muss vor Go-Build existieren (`npm run build` im frontend)
 - **Generics in Bindings:** v3 generiert TS-Modelle in `frontend/wailsjs/go/models.ts` — nach Port immer `wails3 generate module` laufen lassen und Frontend-Typen prüfen
 - **IPC/Events:** v2 `runtime.EventsOn` → v3 `window.On(...)` / Event-API der Window-Instanz
