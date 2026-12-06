@@ -1,19 +1,13 @@
 <template>
   <div class="page">
-    <WCard >
-      <template #header>
-        <div class="header">
-          <span class="mdi mdi-target"></span>
-          <span>{{ t('sights.title') || 'Sights' }}</span>
-        </div>
-      </template>
-
-      <template #header-extra>
-        <WButton variant="primary" @click="showCreateModal = true" :disabled="loading">
+        <div class="view-head">
+      <h1 class="view-title"><span class="mdi mdi-target"></span>{{ t('sights.title') || 'Sights' }}</h1>
+      <div class="view-actions"><WButton variant="primary" @click="showCreateModal = true" :disabled="loading">
           
           {{ t('common.add') || 'Add' }}
-        </WButton>
-      </template>
+        </WButton></div>
+    </div>
+    <WCard>
 
       <!-- Loading State -->
       <div v-if="loading" style="padding: 40px; text-align: center;">
@@ -99,6 +93,8 @@ const message = useMessage();
 
 // Helper to get Wails bindings - they're injected at runtime
 import { getBinding } from '../api.js';
+import { useDialog } from '../composables/confirm.js';
+import { useMessage } from '../composables/message.js';
 import { WButton, WCard, WEmpty, WForm, WFormItem, WGrid, WGi, WInput, WNumberField, WSelect, WSpace, WSpin, WSwitch, WTable, WTag, WText, WDivider, WAlert, WCode, WModal } from '../components/ui';
 
 // Helper to parse Wails Result data (handles double-stringification)
@@ -410,10 +406,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.page {
-  max-width: 1200px;
-  margin: 0 auto;
-}
+.page { }
 
 .header {
   display: flex;

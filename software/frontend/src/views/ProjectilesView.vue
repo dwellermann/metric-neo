@@ -1,19 +1,13 @@
 <template>
   <div class="page">
-    <WCard>
-      <template #header>
-        <div class="header">
-          <span class="mdi mdi-ammunition"></span>
-          <span>{{ t('projectiles.title') }}</span>
-        </div>
-      </template>
-
-      <template #header-extra>
-        <WButton variant="primary" :disabled="loading" @click="showCreateModal = true">
+        <div class="view-head">
+      <h1 class="view-title"><span class="mdi mdi-ammunition"></span>{{ t('projectiles.title') }}</h1>
+      <div class="view-actions"><WButton variant="primary" :disabled="loading" @click="showCreateModal = true">
           <span class="mdi mdi-plus"></span>
           {{ t('common.add') || 'Add' }}
-        </WButton>
-      </template>
+        </WButton></div>
+    </div>
+    <WCard>
 
       <!-- Loading State -->
       <div v-if="loading" style="padding: 40px; text-align: center;">
@@ -325,10 +319,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.page {
-  max-width: 1200px;
-  margin: 0 auto;
-}
+.page { }
 
 .header {
   display: flex;

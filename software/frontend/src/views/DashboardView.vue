@@ -13,13 +13,10 @@ const actions = [
 
 <template>
   <div class="dashboard">
+        <div class="view-head">
+      <h1 class="view-title">Dashboard</h1>
+    </div>
     <WCard>
-      <template #header>
-        <div class="wm-row">
-          <span class="mdi mdi-view-dashboard" style="font-size: 1.6rem" />
-          <span class="wm-ink" style="font-weight: 600">{{ t('dashboard.readyToStart') }}</span>
-        </div>
-      </template>
       <p>{{ t('dashboard.dataReady') }}</p>
       <p class="wm-muted">{{ t('dashboard.laterFeatures') }}</p>
     </WCard>

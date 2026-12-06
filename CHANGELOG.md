@@ -7,19 +7,25 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased]
+## [0.1.0] — 2026-12-06
+
+### Added
+- Natives Anwendungsmenü (Datei/Ansicht/Einstellungen/Hilfe), lokalisiert de/en, mit About-Dialog und Version aus Build
+- UI: Vuetify0 (`@vuetify/v0`, headless) + Wellermann Design System — volle Fensterbreite, View-Toolbar, sticky Tabellen-Header, Sidebar kollabierbar, Fokus in Akzentfarbe
+- `run.sh` startet die App auch ohne systemweites WebKitGTK-6.0 (User-Namespace)
 
 ### Changed
 - **Wails v2 → v3.1.0**: neuer App-/Window-Lifecycle (Services statt Bindings), Taskfile-Build (`wails3 build`), Linux braucht GTK4/WebKitGTK-6.0
-- **UI:** Naive-UI entfernt — Vuetify0 (`@vuetify/v0`, headless) + Wellermann Design System (Tokens, Light/Dark, Inter/JetBrains Mono)
+- Naive-UI entfernt; alle Views auf UI-Kit umgestellt
+- **Lizenz: MIT → GPL-3.0**
 - CI: Go 1.26, Node 22, wails3, Quality-Gates (go vet/test, frontend build) als Pflicht für Releases
 
 ### Fixed
 - `Velocity` = 0 m/s ist gültige Fehlmessung (vorher Test-Fehler/Panic) — alle Go-Tests grün
+- Session-Detail/Sights-View crashten durch fehlende Imports nach der UI-Migration
 
 ### Planned
 - Ballistik-Rechner (Trajektorie, Wind, Zeroing, Clicks) — Konzept in ADR 004
-- VitePress documentation site & landing page
 - Automated download page with platform detection
 
 ---

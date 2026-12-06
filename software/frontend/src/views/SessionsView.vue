@@ -1,19 +1,13 @@
 <template>
   <div class="page">
-    <WCard>
-      <template #header>
-        <div class="header">
-          <span class="mdi mdi-chart-line"></span>
-          <span>{{ t('sessions.title') || 'Sessions' }}</span>
-        </div>
-      </template>
-
-      <template #header-extra>
-        <WButton variant="primary" :disabled="loadingSessions" @click="showCreateModal = true">
+        <div class="view-head">
+      <h1 class="view-title"><span class="mdi mdi-chart-line"></span>{{ t('sessions.title') || 'Sessions' }}</h1>
+      <div class="view-actions"><WButton variant="primary" :disabled="loadingSessions" @click="showCreateModal = true">
           <span class="mdi mdi-plus"></span>
           {{ t('sessions.create') || 'New Session' }}
-        </WButton>
-      </template>
+        </WButton></div>
+    </div>
+    <WCard>
 
       <WSpace align="center" style="margin-bottom: 12px;">
         <WText>{{ t('sessions.chronoStatus') || 'Chrono' }}:</WText>
@@ -382,10 +376,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.page {
-  max-width: 1400px;
-  margin: 0 auto;
-}
+.page { }
 
 .header {
   display: flex;

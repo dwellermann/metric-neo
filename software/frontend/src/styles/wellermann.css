@@ -62,16 +62,35 @@ body {
   cursor: pointer;
 }
 
-/* Dialog (v0 Dialog.Content + Scrim) */
+/* Dialog (v0 Dialog.Content + Scrim) — App-Override: breiter, kein versetzter Rahmen, nur Body scrollt */
 [role='dialog'], [role='alertdialog'] {
   border: 1px solid var(--wm-rule-strong);
   border-radius: 0;
   background: var(--wm-surface);
   color: var(--wm-text);
   padding: 0;
-  width: min(92vw, 560px);
-  max-height: min(90dvh, 680px);
-  box-shadow: 7px 7px 0 color-mix(in srgb, var(--wm-ink) 22%, transparent);
+  width: min(94vw, 720px);
+  height: auto;
+  max-height: 90dvh;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 30%);
+}
+.wm-dialog__body {
+  overflow-y: auto;
+  max-height: calc(90dvh - 170px);
+}
+
+/* ---- App-spezifische WDS-Anpassungen (Desktop-App statt Web) ---- */
+
+/* 1. Fokus-Ring in Akzent statt Link-Blau */
+.wm-app :focus-visible {
+  outline-color: var(--wm-accent);
+}
+
+/* 2. Vollflächiges Layout: keine zentrierte Web-Spalte */
+.wm-app .wm-content {
+  max-width: none;
+  margin: 0;
+  padding: 24px 28px 48px;
 }
 .v0-scrim, [data-v0-scrim] {
   background: rgb(0 0 0 / 55%);
@@ -181,3 +200,54 @@ input.wm-input[aria-invalid='true'] { border-color: var(--wm-danger); }
 
 /* Links in der Sidebar */
 .wm-app a { text-decoration: none; }
+
+/* ---- Enterprise/Native View-Toolbar (Titel links, Aktionen rechts, Haarlinie) ---- */
+.view-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--wm-rule);
+}
+.view-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--wm-font-tech);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--wm-ink);
+}
+.view-title .mdi {
+  font-size: 22px;
+  color: var(--wm-accent);
+}
+.view-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Native: volle Breite, keine zentrierte Spalte */
+.page {
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* Tabellen-Header sticky bei langen Listen */
+.wm-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* Detail-Seiten: Sektionen mit Haarlinie statt verschachtelter Cards */
+.detail-section {
+  border-top: 1px solid var(--wm-rule);
+  padding: 18px 0 22px;
+}

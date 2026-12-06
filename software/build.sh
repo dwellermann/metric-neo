@@ -38,8 +38,15 @@ check_wails() {
 		return 0
 	fi
 	if ! command -v wails3 >/dev/null 2>&1; then
-		echo "Error: 'wails3' not found in PATH. Install Wails v3: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0" >&2
-		exit 2
+		# Fallback: GOPATH/bin (go install landet dort, ist aber oft nicht in PATH)
+		local gopath_bin
+		gopath_bin="$(go env GOPATH 2>/dev/null)/bin"
+		if [ -x "$gopath_bin/wails3" ]; then
+			export PATH="$gopath_bin:$PATH"
+		else
+			echo "Error: 'wails3' nicht gefunden (PATH und $gopath_bin). Install: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0" >&2
+			exit 2
+		fi
 	fi
 }
 

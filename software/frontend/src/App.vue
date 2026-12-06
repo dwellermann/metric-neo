@@ -4,6 +4,7 @@ import { NeedsSetup, GetSystemTheme } from './api.js';
 import SetupDialog from './components/SetupDialog.vue';
 import MainApp from './components/MainApp.vue';
 import { WMessageHost, WConfirmHost } from './components/ui';
+import { applyTheme } from './composables/uiState.js';
 
 const needsSetup = ref(true);
 const isLoading = ref(true);
@@ -17,7 +18,7 @@ async function applyThemeFromSystem() {
     console.error('Failed to get system theme:', error);
     theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
-  document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+  applyTheme(theme === 'dark' ? 'dark' : 'light');
 }
 
 onMounted(async () => {

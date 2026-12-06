@@ -1,9 +1,14 @@
 <script setup>
-import { ref } from 'vue';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { uiState } from '../composables/uiState.js';
 
 const { t } = useI18n();
-const collapsed = ref(false);
+// Sidebar-Zustand kommt aus dem gemeinsamen uiState (Menü "Ansicht" steuert mit)
+const collapsed = computed({
+  get: () => uiState.sidebarCollapsed,
+  set: (v) => { uiState.sidebarCollapsed = v; },
+});
 
 const mainNav = [
   { to: '/', label: () => t('dashboard.quickActions'), icon: 'mdi-view-dashboard' },
@@ -17,18 +22,18 @@ const mainNav = [
 <template>
   <div class="wm-shell" :class="{ 'wm-shell--collapsed': collapsed }">
     <aside class="wm-sidebar">
-      <div class="wm-nav-brand">
-        <img src="../assets/logo.svg" alt="" class="wm-brand-logo" />
+      <div class="wm-nav-brand" :class="{ 'wm-nav-brand--collapsed': collapsed }">
+        <!-- App-Logo: Ink-Kreis + Akzent-Puls (WDS), inline damit Theme-Variablen greifen -->
+        <svg class="wm-brand-logo" viewBox="0 0 512 512" aria-hidden="true">
+          <circle cx="256" cy="256" r="240" fill="var(--wm-ink)" />
+          <circle cx="256" cy="256" r="200" fill="none" stroke="var(--wm-accent)" stroke-width="20" stroke-opacity="0.9" />
+          <line x1="256" y1="40" x2="256" y2="80" stroke="var(--wm-accent)" stroke-width="15" stroke-linecap="round" />
+          <line x1="256" y1="472" x2="256" y2="432" stroke="var(--wm-accent)" stroke-width="15" stroke-linecap="round" />
+          <line x1="40" y1="256" x2="80" y2="256" stroke="var(--wm-accent)" stroke-width="15" stroke-linecap="round" />
+          <line x1="472" y1="256" x2="432" y2="256" stroke="var(--wm-accent)" stroke-width="15" stroke-linecap="round" />
+          <path d="M 100 256 L 180 256 L 220 160 L 290 350 L 330 256 L 412 256" fill="none" stroke="var(--wm-accent)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
         <span v-if="!collapsed" class="wm-brand-text">Metric<span>Neo</span></span>
-        <button
-          type="button"
-          class="wm-burger"
-          :aria-label="collapsed ? 'Menü ausklappen' : 'Menü einklappen'"
-          :aria-expanded="!collapsed"
-          @click="collapsed = !collapsed"
-        >
-          <span class="mdi" :class="collapsed ? 'mdi-menu-open' : 'mdi-menu'" />
-        </button>
       </div>
       <div class="wm-side-section">
         <ul class="wm-nav-list">
@@ -41,14 +46,17 @@ const mainNav = [
         </ul>
       </div>
       <div class="wm-side-footer">
-        <ul class="wm-nav-list">
-          <li>
-            <RouterLink to="/settings" class="wm-nav-link" :title="collapsed ? t('settings.title') : undefined">
-              <span class="mdi mdi-cog wm-nav-icon" />
-              <span v-if="!collapsed" class="wm-nav-label">{{ t('settings.title') }}</span>
-            </RouterLink>
-          </li>
-        </ul>
+        <!-- Einstellungen liegen im nativen Menü (Einstellungen… Ctrl+,) — kein Footer-Link nötig -->
+        <!-- Klappschalter unten, immer sichtbar (auch kollabiert) -->
+        <button
+          type="button"
+          class="wm-burger"
+          :aria-label="collapsed ? 'Menü ausklappen' : 'Menü einklappen'"
+          :aria-expanded="!collapsed"
+          @click="collapsed = !collapsed"
+        >
+          <span class="mdi" :class="collapsed ? 'mdi-chevron-double-right' : 'mdi-chevron-double-left'" />
+        </button>
       </div>
     </aside>
     <main class="wm-main">
@@ -83,9 +91,14 @@ const mainNav = [
   align-items: center;
   gap: 8px;
 }
+.wm-nav-brand--collapsed {
+  justify-content: center;
+  padding-left: 22px;
+  padding-right: 22px;
+}
 .wm-brand-logo {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
 }
 .wm-brand-text {
@@ -93,8 +106,13 @@ const mainNav = [
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.wm-side-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .wm-burger {
-  margin-left: auto;
+  margin: 0 12px 12px;
   border: 1px solid var(--wm-rule);
   background: transparent;
   color: var(--wm-ink);
@@ -104,6 +122,10 @@ const mainNav = [
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+.wm-shell--collapsed .wm-burger {
+  margin-left: auto;
+  margin-right: auto;
 }
 .wm-burger:hover {
   background: var(--wm-tint);

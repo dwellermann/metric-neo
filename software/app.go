@@ -354,6 +354,38 @@ func (a *App) Greet(name string) string {
 	return fmt.Sprintf("Hello %s, It's show time!", name)
 }
 
+// GetAppInfo liefert Metadaten fürs Über-Dialog und Frontend.
+func (a *App) GetAppInfo() map[string]string {
+	return map[string]string{
+		"name":    "Metric Neo",
+		"version": AppVersion,
+		"license": "GPL-3.0",
+		"repo":    "https://github.com/dwellermann/metric-neo",
+		"author":  "Daniel Wellermann",
+	}
+}
+
+// ShowAbout öffnet den nativen Über-Dialog (Menü Hilfe → Über), lokalisiert nach currentLocale.
+// v3-API: app.Dialog.Info() liefert *MessageDialog (chainable: SetTitle/SetMessage/Show).
+func (a *App) ShowAbout() {
+	title := "Über Metric Neo"
+	msg := "Metric Neo " + AppVersion + "\n\n" +
+		"Offline-first Plattform für ballistische Messdaten (LMBR-Chronograph via RS232),\n" +
+		"Inventar-Verwaltung und JSON-Audit-Trail.\n\n" +
+		"Autor: Daniel Wellermann\nLizenz: GPL-3.0\nhttps://github.com/dwellermann/metric-neo"
+	if currentLocale == "en" {
+		title = "About Metric Neo"
+		msg = "Metric Neo " + AppVersion + "\n\n" +
+			"Offline-first platform for ballistic measurement data (LMBR chronograph via RS232),\n" +
+			"inventory management and JSON audit trail.\n\n" +
+			"Author: Daniel Wellermann\nLicense: GPL-3.0\nhttps://github.com/dwellermann/metric-neo"
+	}
+	a.app.Dialog.Info().
+		SetTitle(title).
+		SetMessage(msg).
+		Show()
+}
+
 // ==================== PROFILE SERVICE DELEGATION ====================
 
 // ProfileCreateProfile erstellt ein neues Profil

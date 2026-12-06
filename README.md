@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/badge/Framework-Wails_v3-CF2F36?style=flat&logo=wails&logoColor=white" alt="Wails v3">
     <img src="https://img.shields.io/badge/Frontend-Vue.js-green?style=flat&logo=vue.js&logoColor=white" alt="Vue">
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Ubuntu%2024%2B%20%7C%20Fedora%20%7C%20Arch-lightblue?style=flat&logo=linux" alt="Platform">
-    <img src="https://img.shields.io/badge/License-MIT-orange?style=flat" alt="License">
+    <img src="https://img.shields.io/badge/License-GPL--3.0-orange?style=flat" alt="License">
   </p>
 </div>
 
@@ -95,4 +95,4 @@ Dev-Modus mit Hot Reload: `wails3 dev`. Build-System: `Taskfile.yml` (`wails3 ta
 
 ## 📄 License
 
-Distributed under the MIT License. See [LICENSE](LICENSE) for details.
+Distributed under the **GNU GPL-3.0**. See [LICENSE](LICENSE) for details.

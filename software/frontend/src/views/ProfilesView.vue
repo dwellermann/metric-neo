@@ -1,18 +1,12 @@
 <template>
   <div class="page">
-    <WCard>
-      <template #header>
-        <div class="header">
-          <span class="mdi mdi-pistol"></span>
-          <span>{{ t('profiles.title') }}</span>
-        </div>
-      </template>
-
-      <template #header-extra>
-        <WButton variant="primary" :disabled="loading" @click="showCreateModal = true">
+        <div class="view-head">
+      <h1 class="view-title"><span class="mdi mdi-pistol"></span>{{ t('profiles.title') }}</h1>
+      <div class="view-actions"><WButton variant="primary" :disabled="loading" @click="showCreateModal = true">
           {{ t('profiles.createNew') || 'New Profile' }}
-        </WButton>
-      </template>
+        </WButton></div>
+    </div>
+    <WCard>
 
       <!-- Profiles Table -->
       <WTable :columns="columns" :data="profiles" :pagination="false" />
@@ -560,10 +554,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.page {
-  max-width: 1200px;
-  margin: 0 auto;
-}
+.page { }
 
 .header {
   display: flex;

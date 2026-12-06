@@ -100,7 +100,10 @@ onMounted(async () => {
 
 <template>
   <div class="settings-page">
-    <WCard :title="t('settings.title')">
+        <div class="view-head">
+      <h1 class="view-title"><span class="mdi mdi-cog"></span>t('settings.title')</h1>
+    </div>
+    <WCard>
       <WSpace vertical :size="24" align="stretch">
         <div class="setting-item">
           <WText strong>{{ t('settings.language') }}</WText>
@@ -133,9 +136,7 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.settings-page {
-  max-width: 600px;
-}
+.settings-page { }
 
 .setting-item {
   display: flex;

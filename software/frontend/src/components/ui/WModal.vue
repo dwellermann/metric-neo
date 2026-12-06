@@ -6,7 +6,7 @@ import { Dialog, Portal, Scrim } from '@vuetify/v0';
 const open = defineModel('show', { type: Boolean, default: false });
 defineProps({
   title: { type: String, default: '' },
-  width: { type: [Number, String], default: 560 },
+  width: { type: [Number, String], default: 640 },
 });
 </script>
 

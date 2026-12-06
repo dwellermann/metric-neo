@@ -1,17 +1,14 @@
 <template>
   <div class="page">
-    <WCard >
-      <template #header>
-        <div class="header">
-          <WButton variant="quiet" @click="$router.back()">
-            
-          </WButton>
-          <span class="mdi mdi-crosshairs"></span>
-          <span>{{ t('sessions.detail') || 'Session Detail' }}</span>
-        </div>
-      </template>
+        <div class="view-head">
+      <h1 class="view-title">
+        <WButton variant="quiet" size="small" @click="$router.back()"><span class="mdi mdi-arrow-left"></span></WButton>
+        <span class="mdi mdi-crosshairs"></span>{{ t('sessions.detail') || 'Session Detail' }}
+      </h1>
+    </div>
+    <WCard>
 
-      <WSpace vertical  style="max-width: 900px; margin: 0 auto;">
+      <WSpace vertical :size="24" style="width: 100%;">
         <!-- Velocity Flash Display -->
         <transition name="flash">
           <div v-if="showFlash" class="velocity-flash">
@@ -42,7 +39,7 @@
         </WSpace>
 
         <!-- Recording Section -->
-        <WCard>
+        <section class="detail-section">
           <WSpace vertical style="width: 100%;">
             <WSpace align="center" justify="space-between">
               <WText strong>{{ t('sessions.recordShot') || 'Record Shot' }}</WText>
@@ -86,10 +83,10 @@
               {{ chronoConfigured ? (t('sessions.chronoReady') || 'Chrono ready') : (t('sessions.chronoManual') || 'Manual input') }}
             </WText>
           </WSpace>
-        </WCard>
+        </section>
 
         <!-- Statistics -->
-        <WCard>
+        <section class="detail-section">
           <WText strong>{{ t('sessions.statistics') || 'Statistics' }}</WText>
           <WGrid :cols="3" :x-gap="12" :y-gap="12" style="margin-top: 12px;">
             <WGi>
@@ -129,10 +126,10 @@
               </div>
             </WGi>
           </WGrid>
-        </WCard>
+        </section>
 
         <!-- Shots Table -->
-        <WCard>
+        <section class="detail-section">
           <WText strong>{{ t('sessions.shots') || 'Shots' }} ({{ session?.shots?.length || 0 }})</WText>
           <div v-if="!session?.shots?.length" style="margin-top: 12px; padding: 20px; text-align: center;">
             <WEmpty :description="t('common.noData') || 'No shots'" />
@@ -144,10 +141,10 @@
             :pagination="false"
             style="margin-top: 12px;"
           />
-        </WCard>
+        </section>
 
         <!-- Note -->
-        <WCard>
+        <section class="detail-section">
           <WText strong>{{ t('sessions.note') || 'Note' }}</WText>
           <WSpace align="center" style="margin-top: 8px; width: 100%;">
             <WInput
@@ -160,7 +157,7 @@
               {{ t('common.save') || 'Save' }}
             </WButton>
           </WSpace>
-        </WCard>
+        </section>
 
         <!-- Delete Button -->
         <WSpace>
@@ -220,6 +217,8 @@ const showFlash = ref(false);
 let flashTimer = null;
 
 import { getBinding } from '../api.js';
+import { useDialog } from '../composables/confirm.js';
+import { useMessage } from '../composables/message.js';
 import { WButton, WCard, WEmpty, WForm, WFormItem, WGrid, WGi, WInput, WNumberField, WSelect, WSpace, WSpin, WSwitch, WTable, WTag, WText, WDivider, WAlert, WCode, WModal } from '../components/ui';
 
 const parseWailsResult = (result) => {
@@ -519,9 +518,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.page {
-  max-width: 100%;
-}
+.page { }
 
 .header {
   display: flex;
