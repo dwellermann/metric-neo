@@ -17,6 +17,8 @@ type ProjectileDTO struct {
 	Name        string  `json:"name"`
 	WeightGrams float64 `json:"weightGrams"`
 	BC          float64 `json:"bc"` // Ballistic Coefficient
+	DiameterMM  float64 `json:"diameterMM"` // Kaliber (Pflicht für Ballistik, ADR 004)
+	BCDragModel string  `json:"bcDragModel,omitempty"` // "G1" (default) oder "G7"
 }
 
 // ProjectileToDTO konvertiert Domain-Entity zu DTO.
@@ -26,6 +28,7 @@ func ProjectileToDTO(p *entities.Projectile) ProjectileDTO {
 		Name:        p.Name,
 		WeightGrams: p.Weight.Grams(),
 		BC:          p.BC,
+		DiameterMM:  p.DiameterMM,
 	}
 }
 
@@ -39,10 +42,11 @@ func DTOToProjectile(dto ProjectileDTO) (*entities.Projectile, error) {
 	}
 
 	// NewProjectile benötigt name, weight UND bc
-	projectile, err := entities.NewProjectile(dto.Name, weight, dto.BC)
+	projectile, err := entities.NewProjectileWithDiameter(dto.Name, weight, dto.BC, dto.DiameterMM)
 	if err != nil {
 		return nil, err
 	}
+	projectile.BCDragModel = dto.BCDragModel
 
 	// Setze ID (für Updates)
 	projectile.ID = dto.ID

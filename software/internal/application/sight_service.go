@@ -10,13 +10,17 @@ import (
 
 // SightService orchestriert SightingSystem-Use-Cases.
 type SightService struct {
-	repo *persistence.SightRepository
+	repo       *persistence.SightRepository
+	opticRepo  *persistence.OpticRepository
+	reticleRepo *persistence.ReticleRepository
 }
 
 // NewSightService erstellt einen neuen SightService.
 func NewSightService(dataDir string) *SightService {
 	return &SightService{
-		repo: persistence.NewSightRepository(filepath.Join(dataDir, "inventory", "sights")),
+		repo:        persistence.NewSightRepository(filepath.Join(dataDir, "inventory", "sights")),
+		opticRepo:   persistence.NewOpticRepository(filepath.Join(dataDir, "inventory", "optics")),
+		reticleRepo: persistence.NewReticleRepository(filepath.Join(dataDir, "inventory", "reticles")),
 	}
 }
 
@@ -60,6 +64,19 @@ func (s *SightService) CreateSight(
 
 	if err := s.repo.Save(sight); err != nil {
 		return Fail[SightDTO](err)
+	}
+
+	// ADR 005: zur Sight gehört ein OpticProfile (gleiche ID) + Default-Reticle
+	cv, _ := valueobjects.NewClickValue(0.1, valueobjects.AngularUnitMRAD)
+	op := &entities.OpticProfile{
+		ID: sight.ID, ModelName: modelName, Type: entities.SightingSystemType(typeName),
+		WeightG: weightG, ClickValue: cv, FocalPlane: entities.FocalPlaneFFP,
+		MinZoom: minMag.Factor(), MaxZoom: maxMag.Factor(), ReferenceZoom: maxMag.Factor(),
+	}
+	if err := s.opticRepo.Save(op); err == nil {
+		sight.OpticProfileID = op.ID
+		sight.ReticleID = DefaultReticleID
+		_ = s.repo.Save(sight)
 	}
 
 	return OK(SightToDTO(sight))

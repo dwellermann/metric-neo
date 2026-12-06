@@ -16,6 +16,7 @@ const mainNav = [
   { to: '/projectiles', label: () => t('projectiles.title'), icon: 'mdi-ammunition' },
   { to: '/sights', label: () => t('sights.title'), icon: 'mdi-crosshairs-gps' },
   { to: '/sessions', label: () => t('sessions.title'), icon: 'mdi-chart-line' },
+  { to: '/ballistics', label: () => t('ballistics.title'), icon: 'mdi-chart-bell-curve-cumulative' },
 ];
 </script>
 

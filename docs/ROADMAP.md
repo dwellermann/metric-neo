@@ -47,10 +47,12 @@ This document tracks the full development history and future plans of Metric Neo
 - [x] UI-Migration auf @vuetify/v0 + Wellermann Design System (naive-ui entfernt)
 - [x] Velocity 0 m/s = gültige Fehlmessung (Tests grün)
 
-## ⏳ Phase 6: Ballistik-Rechner (Konzept in ADR 004)
-- [ ] `internal/domain/ballistics` (Punkt-Masse, G1/G7, Wind, Zeroing) + Tests
-- [ ] Application-Service + Wails-Binding + `BallisticsView.vue` (Tabelle + SVG-Chart)
+## 🔄 Phase 6: Ballistik-Rechner + Optik/Reticle (v0.2.0, ADR 004/005)
+- [ ] Physik via `go_ballisticcalc` (LGPL-3.0, GPL-kompatibel) in Application-Service + Bindings
+- [ ] ADR 005: OpticProfile (Klickwert, FFP/SFP, Zoom, Verstellbereich, Bauhöhe) + Reticle (Vektor-JSON→SVG), 2 JSON-Objekte, Migration
+- [ ] `BallisticsView.vue`: Formular + Trajektorie-Tabelle + SVG-Reticle mit Trajektorie-Overlay (MRAD/MOA, SFP-Skalierung)
 - [ ] Kaliber als Pflichtfeld im Projectile + Datenmigration
+- [ ] Chargennummer-Pflicht bei Session-Create (dirty-notes)
 
 ## ⏳ Phase 7: Web Presence & Ecosystem
 - [ ] VitePress Documentation & Landing Page

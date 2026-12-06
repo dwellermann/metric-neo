@@ -6,6 +6,223 @@
 // @ts-ignore: Unused imports
 import { Create as $Create } from "@wailsio/runtime";
 
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore: Unused imports
+import * as entities$0 from "../domain/entities/models.js";
+
+/**
+ * BallisticInputDTO — Eingabe für den Ballistik-Rechner (ADR 004/005).
+ */
+export class BallisticInputDTO {
+    /**
+     * Creates a new BallisticInputDTO instance.
+     * @param {Partial<BallisticInputDTO>} [$$source = {}] - The source object to create the BallisticInputDTO.
+     */
+    constructor($$source = {}) {
+        if (!("projectileId" in $$source)) {
+            /**
+             * Gewicht, BC, Kaliber
+             * @member
+             * @type {string}
+             */
+            this["projectileId"] = "";
+        }
+        if (!("profileId" in $$source)) {
+            /**
+             * Visierhöhe (Fallback), optional wenn opticProfile gesetzt
+             * @member
+             * @type {string}
+             */
+            this["profileId"] = "";
+        }
+        if (/** @type {any} */(false)) {
+            /**
+             * manuell; wenn nil → SessionID nutzen
+             * @member
+             * @type {number | null | undefined}
+             */
+            this["velocityMPS"] = undefined;
+        }
+        if (/** @type {any} */(false)) {
+            /**
+             * v0 = Ø gültiger Shots dieser Session
+             * @member
+             * @type {string | undefined}
+             */
+            this["sessionId"] = undefined;
+        }
+        if (!("zeroDistanceM" in $$source)) {
+            /**
+             * Einschießentfernung
+             * @member
+             * @type {number}
+             */
+            this["zeroDistanceM"] = 0;
+        }
+        if (!("windSpeedMPS" in $$source)) {
+            /**
+             * 0 = kein Wind
+             * @member
+             * @type {number}
+             */
+            this["windSpeedMPS"] = 0;
+        }
+        if (!("windDirectionDeg" in $$source)) {
+            /**
+             * 0 = von vorn, 90 = von links
+             * @member
+             * @type {number}
+             */
+            this["windDirectionDeg"] = 0;
+        }
+        if (!("maxDistanceM" in $$source)) {
+            /**
+             * default 500
+             * @member
+             * @type {number}
+             */
+            this["maxDistanceM"] = 0;
+        }
+        if (!("stepM" in $$source)) {
+            /**
+             * default 10
+             * @member
+             * @type {number}
+             */
+            this["stepM"] = 0;
+        }
+        if (/** @type {any} */(false)) {
+            /**
+             * Klickwert + SFP/FFP
+             * @member
+             * @type {string | undefined}
+             */
+            this["opticProfileId"] = undefined;
+        }
+        if (/** @type {any} */(false)) {
+            /**
+             * Absehen fürs Overlay
+             * @member
+             * @type {string | undefined}
+             */
+            this["reticleId"] = undefined;
+        }
+        if (/** @type {any} */(false)) {
+            /**
+             * aktueller Zoom (SFP-Skalierung)
+             * @member
+             * @type {number | undefined}
+             */
+            this["zoom"] = undefined;
+        }
+        if (/** @type {any} */(false)) {
+            /**
+             * optional, sonst ICAO
+             * @member
+             * @type {number | null | undefined}
+             */
+            this["temperatureC"] = undefined;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new BallisticInputDTO instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {BallisticInputDTO}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new BallisticInputDTO(/** @type {Partial<BallisticInputDTO>} */($$parsedSource));
+    }
+}
+
+/**
+ * BallisticResultDTO — Gesamtergebnis.
+ */
+export class BallisticResultDTO {
+    /**
+     * Creates a new BallisticResultDTO instance.
+     * @param {Partial<BallisticResultDTO>} [$$source = {}] - The source object to create the BallisticResultDTO.
+     */
+    constructor($$source = {}) {
+        if (!("samples" in $$source)) {
+            /**
+             * @member
+             * @type {TrajectorySampleDTO[]}
+             */
+            this["samples"] = [];
+        }
+        if (!("clicks" in $$source)) {
+            /**
+             * @member
+             * @type {ClickEntryDTO[]}
+             */
+            this["clicks"] = [];
+        }
+        if (!("clickUnit" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["clickUnit"] = "";
+        }
+        if (!("sightAngleMRAD" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["sightAngleMRAD"] = 0;
+        }
+        if (!("zeroDistanceM" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["zeroDistanceM"] = 0;
+        }
+        if (!("velocityMPS" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["velocityMPS"] = 0;
+        }
+        if (/** @type {any} */(false)) {
+            /**
+             * @member
+             * @type {ReticleOverlayDTO | null | undefined}
+             */
+            this["reticle"] = undefined;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new BallisticResultDTO instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {BallisticResultDTO}
+     */
+    static createFrom($$source = {}) {
+        const $$createField0_0 = $$createType1;
+        const $$createField1_0 = $$createType3;
+        const $$createField6_0 = $$createType5;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("samples" in $$parsedSource) {
+            $$parsedSource["samples"] = $$createField0_0($$parsedSource["samples"]);
+        }
+        if ("clicks" in $$parsedSource) {
+            $$parsedSource["clicks"] = $$createField1_0($$parsedSource["clicks"]);
+        }
+        if ("reticle" in $$parsedSource) {
+            $$parsedSource["reticle"] = $$createField6_0($$parsedSource["reticle"]);
+        }
+        return new BallisticResultDTO(/** @type {Partial<BallisticResultDTO>} */($$parsedSource));
+    }
+}
+
 /**
  * ChronoConfigDTO kapselt Chrono-Einstellungen für UI/Bindings.
  */
@@ -99,12 +316,59 @@ export class ChronoPollResultDTO {
      * @returns {ChronoPollResultDTO}
      */
     static createFrom($$source = {}) {
-        const $$createField2_0 = $$createType1;
+        const $$createField2_0 = $$createType7;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("session" in $$parsedSource) {
             $$parsedSource["session"] = $$createField2_0($$parsedSource["session"]);
         }
         return new ChronoPollResultDTO(/** @type {Partial<ChronoPollResultDTO>} */($$parsedSource));
+    }
+}
+
+/**
+ * ClickEntryDTO — Klick-Tabelle in Einheiten der Optik.
+ */
+export class ClickEntryDTO {
+    /**
+     * Creates a new ClickEntryDTO instance.
+     * @param {Partial<ClickEntryDTO>} [$$source = {}] - The source object to create the ClickEntryDTO.
+     */
+    constructor($$source = {}) {
+        if (!("distanceM" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["distanceM"] = 0;
+        }
+        if (!("clicks" in $$source)) {
+            /**
+             * in Klick-Einheiten (positiv = hoch)
+             * @member
+             * @type {number}
+             */
+            this["clicks"] = 0;
+        }
+        if (!("unit" in $$source)) {
+            /**
+             * MRAD | MOA | CM100M (von clickValue)
+             * @member
+             * @type {string}
+             */
+            this["unit"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ClickEntryDTO instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {ClickEntryDTO}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ClickEntryDTO(/** @type {Partial<ClickEntryDTO>} */($$parsedSource));
     }
 }
 
@@ -162,6 +426,165 @@ export class OpticDTO {
     static createFrom($$source = {}) {
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         return new OpticDTO(/** @type {Partial<OpticDTO>} */($$parsedSource));
+    }
+}
+
+/**
+ * OpticProfileDTO — Wails-kompatibel (ADR 005).
+ */
+export class OpticProfileDTO {
+    /**
+     * Creates a new OpticProfileDTO instance.
+     * @param {Partial<OpticProfileDTO>} [$$source = {}] - The source object to create the OpticProfileDTO.
+     */
+    constructor($$source = {}) {
+        if (!("id" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["id"] = "";
+        }
+        if (!("modelName" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["modelName"] = "";
+        }
+        if (!("type" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["type"] = "";
+        }
+        if (!("weightG" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["weightG"] = 0;
+        }
+        if (!("clickValue" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["clickValue"] = 0;
+        }
+        if (!("clickUnit" in $$source)) {
+            /**
+             * MRAD | MOA | CM100M
+             * @member
+             * @type {string}
+             */
+            this["clickUnit"] = "";
+        }
+        if (!("focalPlane" in $$source)) {
+            /**
+             * FFP | SFP
+             * @member
+             * @type {string}
+             */
+            this["focalPlane"] = "";
+        }
+        if (!("minZoom" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["minZoom"] = 0;
+        }
+        if (!("maxZoom" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["maxZoom"] = 0;
+        }
+        if (!("referenceZoom" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["referenceZoom"] = 0;
+        }
+        if (!("totalElevationTravelMRAD" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["totalElevationTravelMRAD"] = 0;
+        }
+        if (!("totalWindageTravelMRAD" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["totalWindageTravelMRAD"] = 0;
+        }
+        if (!("heightOverBoreMM" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["heightOverBoreMM"] = 0;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new OpticProfileDTO instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {OpticProfileDTO}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new OpticProfileDTO(/** @type {Partial<OpticProfileDTO>} */($$parsedSource));
+    }
+}
+
+export class OverlayPoint {
+    /**
+     * Creates a new OverlayPoint instance.
+     * @param {Partial<OverlayPoint>} [$$source = {}] - The source object to create the OverlayPoint.
+     */
+    constructor($$source = {}) {
+        if (!("x" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["x"] = 0;
+        }
+        if (!("y" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["y"] = 0;
+        }
+        if (!("distanceM" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["distanceM"] = 0;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new OverlayPoint instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {OverlayPoint}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new OverlayPoint(/** @type {Partial<OverlayPoint>} */($$parsedSource));
     }
 }
 
@@ -260,7 +683,7 @@ export class ProfileDTO {
      * @returns {ProfileDTO}
      */
     static createFrom($$source = {}) {
-        const $$createField6_0 = $$createType3;
+        const $$createField6_0 = $$createType9;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("optic" in $$parsedSource) {
             $$parsedSource["optic"] = $$createField6_0($$parsedSource["optic"]);
@@ -312,6 +735,22 @@ export class ProjectileDTO {
              * @type {number}
              */
             this["bc"] = 0;
+        }
+        if (!("diameterMM" in $$source)) {
+            /**
+             * Kaliber (Pflicht für Ballistik, ADR 004)
+             * @member
+             * @type {number}
+             */
+            this["diameterMM"] = 0;
+        }
+        if (/** @type {any} */(false)) {
+            /**
+             * "G1" (default) oder "G7"
+             * @member
+             * @type {string | undefined}
+             */
+            this["bcDragModel"] = undefined;
         }
 
         Object.assign(this, $$source);
@@ -381,6 +820,114 @@ export class Result {
             }
             return new Result(/** @type {Partial<Result<T>>} */($$parsedSource));
         };
+    }
+}
+
+/**
+ * ReticleDTO — Wails-kompatibel. Primitives als rohes JSON (flexibel).
+ */
+export class ReticleDTO {
+    /**
+     * Creates a new ReticleDTO instance.
+     * @param {Partial<ReticleDTO>} [$$source = {}] - The source object to create the ReticleDTO.
+     */
+    constructor($$source = {}) {
+        if (!("id" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["id"] = "";
+        }
+        if (!("name" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["name"] = "";
+        }
+        if (!("unit" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["unit"] = "";
+        }
+        if (!("primitives" in $$source)) {
+            /**
+             * @member
+             * @type {entities$0.ReticlePrimitive[]}
+             */
+            this["primitives"] = [];
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ReticleDTO instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {ReticleDTO}
+     */
+    static createFrom($$source = {}) {
+        const $$createField3_0 = $$createType10;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("primitives" in $$parsedSource) {
+            $$parsedSource["primitives"] = $$createField3_0($$parsedSource["primitives"]);
+        }
+        return new ReticleDTO(/** @type {Partial<ReticleDTO>} */($$parsedSource));
+    }
+}
+
+/**
+ * ReticleOverlayDTO — Daten fürs SVG-Overlay (Winkelkoordinaten in Reticle-Einheit).
+ */
+export class ReticleOverlayDTO {
+    /**
+     * Creates a new ReticleOverlayDTO instance.
+     * @param {Partial<ReticleOverlayDTO>} [$$source = {}] - The source object to create the ReticleOverlayDTO.
+     */
+    constructor($$source = {}) {
+        if (!("unit" in $$source)) {
+            /**
+             * MRAD | MOA
+             * @member
+             * @type {string}
+             */
+            this["unit"] = "";
+        }
+        if (!("scaleFactor" in $$source)) {
+            /**
+             * SFP-Skalierung (1 bei FFP)
+             * @member
+             * @type {number}
+             */
+            this["scaleFactor"] = 0;
+        }
+        if (!("points" in $$source)) {
+            /**
+             * Flugbahn relativ Zentrum (x=Windage, y=-Drop), in Reticle-Einheit
+             * @member
+             * @type {OverlayPoint[]}
+             */
+            this["points"] = [];
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ReticleOverlayDTO instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {ReticleOverlayDTO}
+     */
+    static createFrom($$source = {}) {
+        const $$createField2_0 = $$createType12;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("points" in $$parsedSource) {
+            $$parsedSource["points"] = $$createField2_0($$parsedSource["points"]);
+        }
+        return new ReticleOverlayDTO(/** @type {Partial<ReticleOverlayDTO>} */($$parsedSource));
     }
 }
 
@@ -459,9 +1006,9 @@ export class SessionDTO {
      * @returns {SessionDTO}
      */
     static createFrom($$source = {}) {
-        const $$createField1_0 = $$createType4;
-        const $$createField2_0 = $$createType5;
-        const $$createField3_0 = $$createType7;
+        const $$createField1_0 = $$createType13;
+        const $$createField2_0 = $$createType14;
+        const $$createField3_0 = $$createType16;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("profileSnapshot" in $$parsedSource) {
             $$parsedSource["profileSnapshot"] = $$createField1_0($$parsedSource["profileSnapshot"]);
@@ -766,12 +1313,105 @@ export class StatisticsDTO {
     }
 }
 
+/**
+ * TrajectorySampleDTO — ein Sample der Flugbahn.
+ */
+export class TrajectorySampleDTO {
+    /**
+     * Creates a new TrajectorySampleDTO instance.
+     * @param {Partial<TrajectorySampleDTO>} [$$source = {}] - The source object to create the TrajectorySampleDTO.
+     */
+    constructor($$source = {}) {
+        if (!("distanceM" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["distanceM"] = 0;
+        }
+        if (!("timeS" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["timeS"] = 0;
+        }
+        if (!("velocityMPS" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["velocityMPS"] = 0;
+        }
+        if (!("energyJ" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["energyJ"] = 0;
+        }
+        if (!("dropCM" in $$source)) {
+            /**
+             * relativ Visierlinie
+             * @member
+             * @type {number}
+             */
+            this["dropCM"] = 0;
+        }
+        if (!("windageCM" in $$source)) {
+            /**
+             * Drift
+             * @member
+             * @type {number}
+             */
+            this["windageCM"] = 0;
+        }
+        if (!("dropAdjustmentMRAD" in $$source)) {
+            /**
+             * Winkel-Korrektur Elevation
+             * @member
+             * @type {number}
+             */
+            this["dropAdjustmentMRAD"] = 0;
+        }
+        if (!("windageAdjustmentMRAD" in $$source)) {
+            /**
+             * Winkel-Korrektur Windage
+             * @member
+             * @type {number}
+             */
+            this["windageAdjustmentMRAD"] = 0;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new TrajectorySampleDTO instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {TrajectorySampleDTO}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new TrajectorySampleDTO(/** @type {Partial<TrajectorySampleDTO>} */($$parsedSource));
+    }
+}
+
 // Private type creation functions
-const $$createType0 = SessionDTO.createFrom;
-const $$createType1 = $Create.Nullable($$createType0);
-const $$createType2 = OpticDTO.createFrom;
-const $$createType3 = $Create.Nullable($$createType2);
-const $$createType4 = ProfileDTO.createFrom;
-const $$createType5 = ProjectileDTO.createFrom;
-const $$createType6 = ShotDTO.createFrom;
-const $$createType7 = $Create.Array($$createType6);
+const $$createType0 = TrajectorySampleDTO.createFrom;
+const $$createType1 = $Create.Array($$createType0);
+const $$createType2 = ClickEntryDTO.createFrom;
+const $$createType3 = $Create.Array($$createType2);
+const $$createType4 = ReticleOverlayDTO.createFrom;
+const $$createType5 = $Create.Nullable($$createType4);
+const $$createType6 = SessionDTO.createFrom;
+const $$createType7 = $Create.Nullable($$createType6);
+const $$createType8 = OpticDTO.createFrom;
+const $$createType9 = $Create.Nullable($$createType8);
+const $$createType10 = $Create.Array($Create.Any);
+const $$createType11 = OverlayPoint.createFrom;
+const $$createType12 = $Create.Array($$createType11);
+const $$createType13 = ProfileDTO.createFrom;
+const $$createType14 = ProjectileDTO.createFrom;
+const $$createType15 = ShotDTO.createFrom;
+const $$createType16 = $Create.Array($$createType15);

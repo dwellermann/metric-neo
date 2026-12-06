@@ -29,6 +29,8 @@ func (s *ProjectileService) CreateProjectile(
 	name string,
 	weightGrams float64,
 	bc float64,
+	diameterMM float64,
+	bcDragModel string,
 ) Result[ProjectileDTO] {
 	// Validierung
 	if name == "" {
@@ -46,10 +48,11 @@ func (s *ProjectileService) CreateProjectile(
 	}
 
 	// Entity erstellen (mit bc Parameter!)
-	projectile, err := entities.NewProjectile(name, weight, bc)
+	projectile, err := entities.NewProjectileWithDiameter(name, weight, bc, diameterMM)
 	if err != nil {
 		return Fail[ProjectileDTO](err)
 	}
+	projectile.BCDragModel = bcDragModel
 
 	// Speichern
 	if err := s.repo.Save(projectile); err != nil {
@@ -96,6 +99,8 @@ func (s *ProjectileService) UpdateProjectile(
 	name string,
 	weightGrams float64,
 	bc float64,
+	diameterMM float64,
+	bcDragModel string,
 ) Result[ProjectileDTO] {
 	if projectileID == "" {
 		return FailWithMessage[ProjectileDTO]("ID darf nicht leer sein")
@@ -122,6 +127,8 @@ func (s *ProjectileService) UpdateProjectile(
 	projectile.Name = name
 	projectile.Weight = weight
 	projectile.BC = bc
+	projectile.DiameterMM = diameterMM
+	projectile.BCDragModel = bcDragModel
 
 	if err := s.repo.Save(projectile); err != nil {
 		return Fail[ProjectileDTO](err)

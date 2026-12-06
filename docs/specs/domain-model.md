@@ -251,3 +251,14 @@ Zusätzlich zur reinen v0-Messung kann die **Flugbahn vorhergesagt** werden (Pun
 *   **Ausgaben je 10 m:** Drop (cm, relativ zur Visierlinie), Winddrift (cm), Restgeschwindigkeit (m/s), Restenergie (J), Flugzeit (s); aggregiert Click-Werte in **MOA und cm auf 100 m**.
 *   **Konsistenz:** Berechnungen nutzen ausschließlich die **Snapshots** der Session (ADR 003) — nachträgliche Stammdaten-Änderungen verfälschen keine historischen Vorhersagen.
 *   **Grenzen (dokumentiert):** kein Spin-Drift/Coriolis, G1/G7-Näherung typisch ±5–10 % Drop ab 300 m; transschalliger Bereich wird über Mach-Interpolation der Drag-Tabelle abgedeckt.
+
+### 3.6 OpticProfile (Zielfernrohr-Mechanik) & Reticle (Absehen) — siehe ADR 005
+
+Zielfernrohre sind **zwei getrennte JSON-Objekte**: `inventory/optics/<id>.json` (mechanisch: Klickwert, Bildebene FFP/SFP, Zoom-Bereich + referenceZoom, Verstellbereich, Bauhöhe über Laufachse) und `inventory/reticles/<id>.json` (Vektor-Absehen in MRAD/MOA ab Zentrum, Primitives line/dot/circle/text/chevron/hashLadder → rendert als SVG). SightingSystem verweist per ID auf beide.
+
+### 5.6 Ballistik-Rechner (ADR 004, Physik via go_ballisticcalc LGPL-3.0)
+
+- **Berechnung:** `externalballistics` (G1/G7, ICAO-Atmosphäre, Windvektor, Zero via SightAngle der Lib). SightAngle aus Zero-Entfernung + Visierhöhe (`OpticProfile.heightOverBoreMM` oder Profil-Feld).
+- **Ausgabe:** Trajektorie-Samples alle 10 m (Distanz, Drop, Windage/Drift, Rest-v, Rest-E, ToF, DropAdjustment/WindageAdjustment in Winkel) + Click-Tabelle in **Klick-Einheiten der Optik** (`clickValue`).
+- **Reticle-Overlay:** Holdover/Windvorhalt in MRAD/MOA als SVG-Linie über dem Reticle; bei SFP Skalierung mit `referenceZoom / aktueller Zoom`.
+- **Session-Quelle:** v0 = Ø gültiger Shots (`Session.CalculateAverageVelocity`), Snapshot-Werte (ADR 003).

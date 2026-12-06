@@ -33,6 +33,12 @@
         <WFormItem :label="t('projectiles.bc') || 'BC'" path="bc">
           <WNumberField v-model="createForm.bc" :min="0" :max="1" :step="0.001" />
         </WFormItem>
+        <WFormItem :label="t('projectiles.diameter') || 'Kaliber (mm)'" path="diameterMM">
+          <WNumberField v-model="createForm.diameterMM" :min="0" :step="0.01" />
+        </WFormItem>
+        <WFormItem :label="t('projectiles.bcDragModel') || 'BC-Modell'" path="bcDragModel">
+          <WSelect v-model="createForm.bcDragModel" :options="[{ label: 'G1', value: 'G1' }, { label: 'G7', value: 'G7' }]" />
+        </WFormItem>
       </WForm>
 
       <template #footer>
@@ -56,6 +62,12 @@
         </WFormItem>
         <WFormItem :label="t('projectiles.bc') || 'BC'" path="bc">
           <WNumberField v-model="editForm.bc" :min="0" :max="1" :step="0.001" />
+        </WFormItem>
+        <WFormItem :label="t('projectiles.diameter') || 'Kaliber (mm)'" path="diameterMM">
+          <WNumberField v-model="editForm.diameterMM" :min="0" :step="0.01" />
+        </WFormItem>
+        <WFormItem :label="t('projectiles.bcDragModel') || 'BC-Modell'" path="bcDragModel">
+          <WSelect v-model="editForm.bcDragModel" :options="[{ label: 'G1', value: 'G1' }, { label: 'G7', value: 'G7' }]" />
         </WFormItem>
       </WForm>
 
@@ -123,12 +135,16 @@ const createForm = ref({
   name: '',
   weight: 0,
   bc: 0.5,
+  diameterMM: 4.5,
+  bcDragModel: 'G1',
 });
 
 const editForm = ref({
   name: '',
   weight: 0,
   bc: 0.5,
+  diameterMM: 4.5,
+  bcDragModel: 'G1',
 });
 
 const formRules = {
@@ -152,7 +168,13 @@ const columns = [
   {
     title: t('projectiles.bc') || 'BC',
     key: 'bc',
-    render: (row) => row.bc ? `${row.bc.toFixed(3)}` : '-',
+    render: (row) => row.bc ? `${row.bc.toFixed(3)} ${row.bcDragModel === 'G7' ? 'G7' : 'G1'}` : '-',
+  },
+  {
+    title: t('projectiles.diameter') || 'Ø (mm)',
+    key: 'diameterMM',
+    render: (row) => row.diameterMM ? `${row.diameterMM.toFixed(2)}` : '-',
+    mono: true,
   },
   {
     title: 'Actions',
@@ -215,7 +237,9 @@ const handleCreateProjectile = async () => {
     const result = await fn(
       createForm.value.name,
       createForm.value.weight,
-      createForm.value.bc
+      createForm.value.bc,
+      createForm.value.diameterMM,
+      createForm.value.bcDragModel
     );
 
     if (result?.success) {
@@ -225,6 +249,8 @@ const handleCreateProjectile = async () => {
         name: '',
         weight: 0,
         bc: 0.5,
+        diameterMM: 4.5,
+        bcDragModel: 'G1',
       };
       await loadProjectiles();
     } else {
@@ -244,6 +270,8 @@ const openEditModal = (projectile) => {
     name: projectile.name || '',
     weight: projectile.weightGrams || 0,
     bc: projectile.bc || 0.5,
+    diameterMM: projectile.diameterMM || 4.5,
+    bcDragModel: projectile.bcDragModel || 'G1',
   };
   showEditModal.value = true;
 };
@@ -268,7 +296,9 @@ const handleSaveProjectile = async () => {
       editingProjectile.value.id,
       editForm.value.name,
       editForm.value.weight,
-      editForm.value.bc
+      editForm.value.bc,
+      editForm.value.diameterMM,
+      editForm.value.bcDragModel
     );
     if (result?.success) {
       message.success(t('common.saved') || 'Projectile updated');

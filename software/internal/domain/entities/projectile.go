@@ -33,6 +33,12 @@ type Projectile struct {
 	// BC (Ballistic Coefficient) - Optional für zukünftige Features
 	// Primitive Typen (float64, int, string) können direkt genutzt werden
 	BC float64 `json:"bc"`
+
+	// DiameterMM ist der Kaliber-Durchmesser des Projektils (Pflicht für Ballistik-Rechner, ADR 004)
+	DiameterMM float64 `json:"diameterMM,omitempty"`
+
+	// BCDragModel: "G1" (Default) oder "G7" — Drag-Tabelle für BC
+	BCDragModel string `json:"bcDragModel,omitempty"`
 }
 
 // NewProjectile ist der Constructor für Projectile.
@@ -52,6 +58,12 @@ type Projectile struct {
 //
 // GO-BEST-PRACTICE: Entities -> Pointer, Value Objects -> Value
 func NewProjectile(name string, weight valueobjects.Mass, bc float64) (*Projectile, error) {
+	return NewProjectileWithDiameter(name, weight, bc, 0)
+}
+
+// NewProjectileWithDiameter wie NewProjectile, zusätzlich Kaliber (mm).
+// diameterMM = 0 erlaubt (Alt-Daten), für Ballistik-Rechner aber Pflicht (Service prüft).
+func NewProjectileWithDiameter(name string, weight valueobjects.Mass, bc float64, diameterMM float64) (*Projectile, error) {
 	// Validierung: Name darf nicht leer sein
 	if name == "" {
 		return nil, fmt.Errorf("projectile name cannot be empty")
@@ -60,6 +72,10 @@ func NewProjectile(name string, weight valueobjects.Mass, bc float64) (*Projecti
 	// Validierung: BC muss >= 0 sein (physikalisch sinnvoll)
 	if bc < 0 {
 		return nil, fmt.Errorf("ballistic coefficient cannot be negative, got: %.3f", bc)
+	}
+
+	if diameterMM < 0 {
+		return nil, fmt.Errorf("diameter cannot be negative, got: %.2f mm", diameterMM)
 	}
 
 	// GO-KONZEPT: UUID Generierung
@@ -71,10 +87,11 @@ func NewProjectile(name string, weight valueobjects.Mass, bc float64) (*Projecti
 	// Wir erstellen eine Instanz und geben ihre ADRESSE zurück (&)
 	// Das & (Address-Of Operator) macht aus Projectile einen *Projectile
 	return &Projectile{
-		ID:     id,
-		Name:   name,
-		Weight: weight,
-		BC:     bc,
+		ID:         id,
+		Name:       name,
+		Weight:     weight,
+		BC:         bc,
+		DiameterMM: diameterMM,
 	}, nil
 }
 

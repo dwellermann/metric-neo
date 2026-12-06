@@ -74,6 +74,11 @@ type SightingSystem struct {
 	// Bei Festbrennweite (z.B. 4x32) ist Min == Max
 	MinMagnification valueobjects.Magnification `json:"min_magnification"`
 	MaxMagnification valueobjects.Magnification `json:"max_magnification"`
+
+	// ADR 005: Verknüpfung auf getrennte Objekte (mechanisches Profil + Absehen).
+	// leer = Alt-Daten (Legacy-SightingSystem ohne OpticProfile/Reticle).
+	OpticProfileID string `json:"opticProfileId,omitempty"`
+	ReticleID      string `json:"reticleId,omitempty"`
 }
 
 // NewSightingSystem erstellt eine neue SightingSystem-Instanz.

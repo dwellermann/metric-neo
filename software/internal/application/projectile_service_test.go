@@ -8,7 +8,7 @@ func TestProjectileService_CreateProjectile(t *testing.T) {
 	dir := t.TempDir()
 	service := NewProjectileService(dir)
 
-	result := service.CreateProjectile("JSB Exact 4.52mm", 0.547, 0.024)
+	result := service.CreateProjectile("JSB Exact 4.52mm", 0.547, 0.024, 4.52, "G1")
 
 	if !result.Success {
 		t.Fatalf("CreateProjectile failed: %s", result.Error)
@@ -31,19 +31,19 @@ func TestProjectileService_Validation(t *testing.T) {
 	service := NewProjectileService(dir)
 
 	// Test: Leerer Name
-	result := service.CreateProjectile("", 0.547, 0.024)
+	result := service.CreateProjectile("", 0.547, 0.024, 4.52, "G1")
 	if result.Success {
 		t.Error("Expected error for empty name")
 	}
 
 	// Test: Negativer BC
-	result = service.CreateProjectile("Test", 0.547, -0.1)
+	result = service.CreateProjectile("Test", 0.547, -0.1, 4.52, "G1")
 	if result.Success {
 		t.Error("Expected error for negative BC")
 	}
 
 	// Test: BC > 1
-	result = service.CreateProjectile("Test", 0.547, 1.5)
+	result = service.CreateProjectile("Test", 0.547, 1.5, 4.52, "G1")
 	if result.Success {
 		t.Error("Expected error for BC > 1")
 	}
@@ -56,7 +56,7 @@ func TestProjectileService_UpdateBC(t *testing.T) {
 	service := NewProjectileService(dir)
 
 	// Erstelle Projectile
-	createResult := service.CreateProjectile("Test Pellet", 0.547, 0.020)
+	createResult := service.CreateProjectile("Test Pellet", 0.547, 0.020, 4.52, "G1")
 	projectileID := createResult.Data.ID
 
 	// Update BC
@@ -77,9 +77,9 @@ func TestProjectileService_ListProjectiles(t *testing.T) {
 	service := NewProjectileService(dir)
 
 	// Erstelle mehrere Projectiles
-	service.CreateProjectile("JSB Exact", 0.547, 0.024)
-	service.CreateProjectile("H&N Baracuda", 0.690, 0.029)
-	service.CreateProjectile("RWS Meisterkugeln", 0.454, 0.018)
+	service.CreateProjectile("JSB Exact", 0.547, 0.024, 4.52, "G1")
+	service.CreateProjectile("H&N Baracuda", 0.690, 0.029, 4.52, "G1")
+	service.CreateProjectile("RWS Meisterkugeln", 0.454, 0.018, 4.52, "G1")
 
 	// Liste
 	listResult := service.ListProjectiles()

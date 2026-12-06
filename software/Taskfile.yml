@@ -5,6 +5,9 @@ vars:
   BIN_DIR: "bin"
   PACKAGE_MANAGER: '{{.PACKAGE_MANAGER | default "npm"}}'
   VITE_PORT: '{{.WAILS_VITE_PORT | default 9245}}'
+  # App-Version aus build/config.yml (info.version) → ldflags -X main.AppVersion
+  APP_VERSION:
+    sh: "awk '/^  version:/ {gsub(/[\",]/, \"\", $3); print $2; exit}' build/config.yml"
   # Target OS for build/package/run. Defaults to the host OS, and is overridden
   # by `wails3 build GOOS=...` (or the GOOS env var) for cross-compilation. The
   # tasks below dispatch to the matching platform Taskfile via this variable.

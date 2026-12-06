@@ -21,6 +21,38 @@
       <WTable v-else :columns="columns" :data="sights" :pagination="false" />
     </WCard>
 
+
+    <!-- Reticles (Absehen, ADR 005) -->
+    <div class="view-head" style="margin-top: 24px;">
+      <h2 class="view-title" style="font-size: 18px;"><span class="mdi mdi-shape"></span>{{ t('reticles.title') }}</h2>
+      <div class="view-actions">
+        <WButton variant="primary" @click="openReticleCreate">{{ t('common.add') || 'Add' }}</WButton>
+      </div>
+    </div>
+    <WCard>
+      <WTable :columns="reticleColumns" :data="reticles" :pagination="false" />
+    </WCard>
+
+    <!-- Reticle Editor Modal -->
+    <WModal v-model:show="showReticleModal" :title="editingReticle ? t('reticles.title') : (t('common.add') || 'Add')">
+      <WForm :model="reticleForm">
+        <WFormItem :label="'Name'">
+          <WInput v-model="reticleForm.name" />
+        </WFormItem>
+        <WFormItem :label="t('reticles.unit')">
+          <WSelect v-model="reticleForm.unit" :options="[{ label: 'MRAD', value: 'MRAD' }, { label: 'MOA', value: 'MOA' }]" />
+        </WFormItem>
+        <WFormItem :label="t('reticles.primitives')">
+          <WInput v-model="reticleForm.primitivesJSON" type="textarea" :rows="10" />
+        </WFormItem>
+      </WForm>
+      <template #footer>
+        <WSpace>
+          <WButton variant="quiet" @click="showReticleModal = false">{{ t('common.cancel') || 'Cancel' }}</WButton>
+          <WButton variant="primary" @click="saveReticle">{{ t('common.save') || 'Save' }}</WButton>
+        </WSpace>
+      </template>
+    </WModal>
     <!-- Create Sight Modal -->
     <WModal v-model:show="showCreateModal"  :title="t('sights.createNew') || 'New Sight'">
       <WForm ref="createFormRef" :model="createForm" :rules="formRules">
@@ -399,9 +431,86 @@ const handleDeleteSight = (sight) => {
   });
 };
 
+
+// ---- Reticles (ADR 005) ----
+const reticles = ref([]);
+const showReticleModal = ref(false);
+const editingReticle = ref(null);
+const reticleForm = ref({ name: '', unit: 'MRAD', primitivesJSON: '[]' });
+
+const reticleColumns = [
+  { title: 'Name', key: 'name' },
+  { title: t('reticles.unit'), key: 'unit', mono: true },
+  { title: 'Primitives', key: 'primitives', render: (row) => (row.primitives?.length ?? 0) },
+  {
+    title: 'Actions', key: 'actions', align: 'center',
+    render: (row) => h(WSpace, { size: 8 }, { default: () => [
+      h(WButton, { variant: 'quiet', size: 'small', onClick: () => openReticleEdit(row) }, { default: () => h('span', { class: 'mdi mdi-pencil' }) }),
+      h(WButton, { variant: 'danger', size: 'small', onClick: () => deleteReticle(row) }, { default: () => h('span', { class: 'mdi mdi-delete' }) }),
+    ] }),
+  },
+];
+
+const loadReticles = async () => {
+  const fn = getBinding('ReticleListReticles');
+  if (!fn) return;
+  const res = await fn();
+  if (res?.success) reticles.value = res.data || [];
+};
+
+const openReticleCreate = () => {
+  editingReticle.value = null;
+  reticleForm.value = { name: '', unit: 'MRAD', primitivesJSON: '[{"type":"line","x1":-6,"y1":0,"x2":6,"y2":0,"strokeWidth":0.05}]' };
+  showReticleModal.value = true;
+};
+
+const openReticleEdit = (row) => {
+  editingReticle.value = row;
+  reticleForm.value = { name: row.name, unit: row.unit, primitivesJSON: JSON.stringify(row.primitives || [], null, 2) };
+  showReticleModal.value = true;
+};
+
+const saveReticle = async () => {
+  try {
+    JSON.parse(reticleForm.value.primitivesJSON); // validieren
+  } catch (e) {
+    message.error('JSON: ' + e.message);
+    return;
+  }
+  const fn = editingReticle.value ? getBinding('ReticleUpdateReticle') : getBinding('ReticleCreateReticle');
+  if (!fn) return;
+  const res = editingReticle.value
+    ? await fn(editingReticle.value.id, reticleForm.value.name, reticleForm.value.unit, reticleForm.value.primitivesJSON)
+    : await fn(reticleForm.value.name, reticleForm.value.unit, reticleForm.value.primitivesJSON);
+  if (res?.success) {
+    message.success(t('common.saved') || 'Saved');
+    showReticleModal.value = false;
+    await loadReticles();
+  } else {
+    message.error(res?.error);
+  }
+};
+
+const deleteReticle = (row) => {
+  dialog.warning({
+    title: t('common.delete') || 'Delete',
+    content: `${t('common.deleteConfirm') || 'Delete'} "${row.name}"?`,
+    positiveText: t('common.delete') || 'Delete',
+    negativeText: t('common.cancel') || 'Cancel',
+    onPositiveClick: async () => {
+      const fn = getBinding('ReticleDeleteReticle');
+      if (!fn) return;
+      const res = await fn(row.id);
+      if (res?.success) { message.success(t('common.deleted') || 'Deleted'); await loadReticles(); }
+      else message.error(res?.error);
+    },
+  });
+};
+
 // Load on mount
 onMounted(async () => {
   await loadSights();
+  await loadReticles();
 });
 </script>
 

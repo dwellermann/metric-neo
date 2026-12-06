@@ -3,6 +3,7 @@ module metric-neo
 go 1.26.0
 
 require (
+	github.com/gehtsoft-usa/go_ballisticcalc v0.0.0-20260719171649-c61eed2c505a
 	github.com/google/uuid v1.6.0
 	github.com/wailsapp/wails/v3 v3.1.0
 	go.bug.st/serial v1.6.4

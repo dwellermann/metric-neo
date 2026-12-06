@@ -94,9 +94,6 @@ tasks:
     vars:
       DOCKER_ARCH: '{{.ARCH | default "amd64"}}'
       DEFAULT_OUTPUT: '{{.BIN_DIR}}/{{.APP_NAME}}'
-      # Version aus build/config.yml per ldflags in main.AppVersion injizieren
-      APP_VERSION:
-        sh: 'grep -oP "^\s*version: \"\K[^\"]+" build/config.yml | head -1'
       OUTPUT: '{{ .OUTPUT | default .DEFAULT_OUTPUT }}'
       # Generate Docker volume mounts: Go module cache + go.mod replace directives
       # Uses wails3 tool docker-mounts for cross-platform compatibility (Windows/Linux/macOS)

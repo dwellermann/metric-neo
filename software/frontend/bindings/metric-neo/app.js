@@ -18,6 +18,16 @@ import { Call as $Call, CancellablePromise as $CancellablePromise, Create as $Cr
 import * as application$0 from "./internal/application/models.js";
 
 /**
+ * @param {application$0.BallisticInputDTO} $in
+ * @returns {$CancellablePromise<application$0.Result<application$0.BallisticResultDTO>>}
+ */
+export function BallisticsCalculate($in) {
+    return $Call.ByID(197738299, $in).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType1($result);
+    }));
+}
+
+/**
  * ChangeDataDirectory ändert das Daten-Verzeichnis
  * 
  * WARNUNG: Verschiebt NICHT automatisch die Daten!
@@ -26,7 +36,7 @@ import * as application$0 from "./internal/application/models.js";
  */
 export function ChangeDataDirectory() {
     return $Call.ByID(2727207048).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType0($result);
+        return $$createType2($result);
     }));
 }
 
@@ -40,7 +50,7 @@ export function ChangeDataDirectory() {
  */
 export function CompleteSetup(dataDir) {
     return $Call.ByID(507086583, dataDir).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType1($result);
+        return $$createType3($result);
     }));
 }
 
@@ -50,7 +60,7 @@ export function CompleteSetup(dataDir) {
  */
 export function GetAppInfo() {
     return $Call.ByID(713661858).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType2($result);
+        return $$createType4($result);
     }));
 }
 
@@ -60,7 +70,7 @@ export function GetAppInfo() {
  */
 export function GetChronoConfig() {
     return $Call.ByID(352133994).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType4($result);
+        return $$createType6($result);
     }));
 }
 
@@ -115,6 +125,56 @@ export function NeedsSetup() {
 }
 
 /**
+ * @param {string} modelName
+ * @param {string} typ
+ * @param {number} weightG
+ * @param {number} clickValue
+ * @param {string} clickUnit
+ * @param {string} focalPlane
+ * @param {number} minZoom
+ * @param {number} maxZoom
+ * @param {number} referenceZoom
+ * @param {number} totalElevationMRAD
+ * @param {number} totalWindageMRAD
+ * @param {number} heightOverBoreMM
+ * @returns {$CancellablePromise<application$0.Result<application$0.OpticProfileDTO>>}
+ */
+export function OpticCreateOptic(modelName, typ, weightG, clickValue, clickUnit, focalPlane, minZoom, maxZoom, referenceZoom, totalElevationMRAD, totalWindageMRAD, heightOverBoreMM) {
+    return $Call.ByID(338897271, modelName, typ, weightG, clickValue, clickUnit, focalPlane, minZoom, maxZoom, referenceZoom, totalElevationMRAD, totalWindageMRAD, heightOverBoreMM).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType8($result);
+    }));
+}
+
+/**
+ * @param {string} id
+ * @returns {$CancellablePromise<application$0.Result<boolean>>}
+ */
+export function OpticDeleteOptic(id) {
+    return $Call.ByID(1257909762, id).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType3($result);
+    }));
+}
+
+/**
+ * @returns {$CancellablePromise<application$0.Result<application$0.OpticProfileDTO[]>>}
+ */
+export function OpticListOptics() {
+    return $Call.ByID(3792020828).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType10($result);
+    }));
+}
+
+/**
+ * @param {application$0.OpticProfileDTO} d
+ * @returns {$CancellablePromise<application$0.Result<application$0.OpticProfileDTO>>}
+ */
+export function OpticUpdateOptic(d) {
+    return $Call.ByID(3427782180, d).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType8($result);
+    }));
+}
+
+/**
  * ProfileCreateProfile erstellt ein neues Profil
  * @param {string} name
  * @param {string} category
@@ -125,7 +185,7 @@ export function NeedsSetup() {
  */
 export function ProfileCreateProfile(name, category, barrelLengthMM, triggerWeightG, sightHeightMM) {
     return $Call.ByID(2532110479, name, category, barrelLengthMM, triggerWeightG, sightHeightMM).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType6($result);
+        return $$createType12($result);
     }));
 }
 
@@ -136,7 +196,7 @@ export function ProfileCreateProfile(name, category, barrelLengthMM, triggerWeig
  */
 export function ProfileDeleteProfile(id) {
     return $Call.ByID(1080424258, id).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType1($result);
+        return $$createType3($result);
     }));
 }
 
@@ -148,7 +208,7 @@ export function ProfileDeleteProfile(id) {
  */
 export function ProfileLinkOpticByID(profileID, sightID) {
     return $Call.ByID(2687177787, profileID, sightID).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType6($result);
+        return $$createType12($result);
     }));
 }
 
@@ -158,7 +218,7 @@ export function ProfileLinkOpticByID(profileID, sightID) {
  */
 export function ProfileListProfiles() {
     return $Call.ByID(3136390916).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType8($result);
+        return $$createType14($result);
     }));
 }
 
@@ -169,7 +229,7 @@ export function ProfileListProfiles() {
  */
 export function ProfileLoadProfile(id) {
     return $Call.ByID(4226186107, id).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType6($result);
+        return $$createType12($result);
     }));
 }
 
@@ -180,7 +240,7 @@ export function ProfileLoadProfile(id) {
  */
 export function ProfileRemoveOptic(profileID) {
     return $Call.ByID(443564887, profileID).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType6($result);
+        return $$createType12($result);
     }));
 }
 
@@ -191,7 +251,7 @@ export function ProfileRemoveOptic(profileID) {
  */
 export function ProfileRemoveTwistRate(profileID) {
     return $Call.ByID(3678382647, profileID).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType6($result);
+        return $$createType12($result);
     }));
 }
 
@@ -207,7 +267,7 @@ export function ProfileRemoveTwistRate(profileID) {
  */
 export function ProfileSetOptic(profileID, opticType, modelName, weightG, minMagnification, maxMagnification) {
     return $Call.ByID(3856849819, profileID, opticType, modelName, weightG, minMagnification, maxMagnification).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType6($result);
+        return $$createType12($result);
     }));
 }
 
@@ -219,7 +279,7 @@ export function ProfileSetOptic(profileID, opticType, modelName, weightG, minMag
  */
 export function ProfileSetTwistRate(profileID, twistRateMM) {
     return $Call.ByID(748154435, profileID, twistRateMM).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType6($result);
+        return $$createType12($result);
     }));
 }
 
@@ -235,7 +295,7 @@ export function ProfileSetTwistRate(profileID, twistRateMM) {
  */
 export function ProfileUpdateProfile(profileID, name, category, barrelLengthMM, triggerWeightG, sightHeightMM) {
     return $Call.ByID(1706095600, profileID, name, category, barrelLengthMM, triggerWeightG, sightHeightMM).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType6($result);
+        return $$createType12($result);
     }));
 }
 
@@ -244,11 +304,13 @@ export function ProfileUpdateProfile(profileID, name, category, barrelLengthMM, 
  * @param {string} name
  * @param {number} weightGrams
  * @param {number} bc
+ * @param {number} diameterMM
+ * @param {string} bcDragModel
  * @returns {$CancellablePromise<application$0.Result<application$0.ProjectileDTO>>}
  */
-export function ProjectileCreateProjectile(name, weightGrams, bc) {
-    return $Call.ByID(4057115509, name, weightGrams, bc).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType10($result);
+export function ProjectileCreateProjectile(name, weightGrams, bc, diameterMM, bcDragModel) {
+    return $Call.ByID(4057115509, name, weightGrams, bc, diameterMM, bcDragModel).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType16($result);
     }));
 }
 
@@ -259,7 +321,7 @@ export function ProjectileCreateProjectile(name, weightGrams, bc) {
  */
 export function ProjectileDeleteProjectile(id) {
     return $Call.ByID(3259643442, id).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType1($result);
+        return $$createType3($result);
     }));
 }
 
@@ -269,7 +331,7 @@ export function ProjectileDeleteProjectile(id) {
  */
 export function ProjectileListProjectiles() {
     return $Call.ByID(3506883530).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType12($result);
+        return $$createType18($result);
     }));
 }
 
@@ -280,7 +342,7 @@ export function ProjectileListProjectiles() {
  */
 export function ProjectileLoadProjectile(id) {
     return $Call.ByID(103814209, id).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType10($result);
+        return $$createType16($result);
     }));
 }
 
@@ -292,7 +354,7 @@ export function ProjectileLoadProjectile(id) {
  */
 export function ProjectileUpdateBC(projectileID, newBC) {
     return $Call.ByID(2347328840, projectileID, newBC).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType10($result);
+        return $$createType16($result);
     }));
 }
 
@@ -302,11 +364,57 @@ export function ProjectileUpdateBC(projectileID, newBC) {
  * @param {string} name
  * @param {number} weightGrams
  * @param {number} bc
+ * @param {number} diameterMM
+ * @param {string} bcDragModel
  * @returns {$CancellablePromise<application$0.Result<application$0.ProjectileDTO>>}
  */
-export function ProjectileUpdateProjectile(projectileID, name, weightGrams, bc) {
-    return $Call.ByID(595248408, projectileID, name, weightGrams, bc).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType10($result);
+export function ProjectileUpdateProjectile(projectileID, name, weightGrams, bc, diameterMM, bcDragModel) {
+    return $Call.ByID(595248408, projectileID, name, weightGrams, bc, diameterMM, bcDragModel).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType16($result);
+    }));
+}
+
+/**
+ * @param {string} name
+ * @param {string} unit
+ * @param {string} primitivesJSON
+ * @returns {$CancellablePromise<application$0.Result<application$0.ReticleDTO>>}
+ */
+export function ReticleCreateReticle(name, unit, primitivesJSON) {
+    return $Call.ByID(163100109, name, unit, primitivesJSON).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType20($result);
+    }));
+}
+
+/**
+ * @param {string} id
+ * @returns {$CancellablePromise<application$0.Result<boolean>>}
+ */
+export function ReticleDeleteReticle(id) {
+    return $Call.ByID(1033327988, id).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType3($result);
+    }));
+}
+
+/**
+ * @returns {$CancellablePromise<application$0.Result<application$0.ReticleDTO[]>>}
+ */
+export function ReticleListReticles() {
+    return $Call.ByID(1043347578).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType22($result);
+    }));
+}
+
+/**
+ * @param {string} id
+ * @param {string} name
+ * @param {string} unit
+ * @param {string} primitivesJSON
+ * @returns {$CancellablePromise<application$0.Result<application$0.ReticleDTO>>}
+ */
+export function ReticleUpdateReticle(id, name, unit, primitivesJSON) {
+    return $Call.ByID(3660503690, id, name, unit, primitivesJSON).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType20($result);
     }));
 }
 
@@ -320,7 +428,7 @@ export function ProjectileUpdateProjectile(projectileID, name, weightGrams, bc) 
  */
 export function SelectDataDirectory() {
     return $Call.ByID(278524424).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType0($result);
+        return $$createType2($result);
     }));
 }
 
@@ -334,7 +442,7 @@ export function SelectDataDirectory() {
  */
 export function SessionCreateSession(profileID, projectileID, temperatureCelsius, note) {
     return $Call.ByID(4072616049, profileID, projectileID, temperatureCelsius, note).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType14($result);
+        return $$createType24($result);
     }));
 }
 
@@ -345,7 +453,7 @@ export function SessionCreateSession(profileID, projectileID, temperatureCelsius
  */
 export function SessionDeleteSession(id) {
     return $Call.ByID(2475639256, id).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType1($result);
+        return $$createType3($result);
     }));
 }
 
@@ -356,7 +464,7 @@ export function SessionDeleteSession(id) {
  */
 export function SessionGetStatistics(sessionID) {
     return $Call.ByID(2128432422, sessionID).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType16($result);
+        return $$createType26($result);
     }));
 }
 
@@ -366,7 +474,7 @@ export function SessionGetStatistics(sessionID) {
  */
 export function SessionListSessions() {
     return $Call.ByID(56748550).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType19($result);
+        return $$createType29($result);
     }));
 }
 
@@ -377,7 +485,7 @@ export function SessionListSessions() {
  */
 export function SessionLoadSession(id) {
     return $Call.ByID(4238580737, id).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType14($result);
+        return $$createType24($result);
     }));
 }
 
@@ -389,7 +497,7 @@ export function SessionLoadSession(id) {
  */
 export function SessionMarkShotInvalid(sessionID, shotIndex) {
     return $Call.ByID(2421836249, sessionID, shotIndex).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType14($result);
+        return $$createType24($result);
     }));
 }
 
@@ -401,7 +509,7 @@ export function SessionMarkShotInvalid(sessionID, shotIndex) {
  */
 export function SessionPollChrono(sessionID) {
     return $Call.ByID(2541771853, sessionID).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType21($result);
+        return $$createType31($result);
     }));
 }
 
@@ -413,7 +521,7 @@ export function SessionPollChrono(sessionID) {
  */
 export function SessionRecordShot(sessionID, velocityMPS) {
     return $Call.ByID(4059154862, sessionID, velocityMPS).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType14($result);
+        return $$createType24($result);
     }));
 }
 
@@ -425,7 +533,7 @@ export function SessionRecordShot(sessionID, velocityMPS) {
  */
 export function SessionUpdateNote(sessionID, note) {
     return $Call.ByID(1831691338, sessionID, note).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType14($result);
+        return $$createType24($result);
     }));
 }
 
@@ -449,7 +557,7 @@ export function ShowAbout() {
  */
 export function SightCreateSight(typeName, modelName, weightG, minMagnification, maxMagnification) {
     return $Call.ByID(3211613303, typeName, modelName, weightG, minMagnification, maxMagnification).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType23($result);
+        return $$createType33($result);
     }));
 }
 
@@ -460,7 +568,7 @@ export function SightCreateSight(typeName, modelName, weightG, minMagnification,
  */
 export function SightDeleteSight(id) {
     return $Call.ByID(2125616818, id).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType1($result);
+        return $$createType3($result);
     }));
 }
 
@@ -470,7 +578,7 @@ export function SightDeleteSight(id) {
  */
 export function SightListSights() {
     return $Call.ByID(3251652508).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType25($result);
+        return $$createType35($result);
     }));
 }
 
@@ -481,7 +589,7 @@ export function SightListSights() {
  */
 export function SightLoadSight(id) {
     return $Call.ByID(2835246579, id).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType23($result);
+        return $$createType33($result);
     }));
 }
 
@@ -497,7 +605,7 @@ export function SightLoadSight(id) {
  */
 export function SightUpdateSight(id, typeName, modelName, weightG, minMagnification, maxMagnification) {
     return $Call.ByID(1975493748, id, typeName, modelName, weightG, minMagnification, maxMagnification).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType23($result);
+        return $$createType33($result);
     }));
 }
 
@@ -511,34 +619,44 @@ export function SightUpdateSight(id, typeName, modelName, weightG, minMagnificat
  */
 export function UpdateChronoConfig(enabled, port, baudRate, autoRecord) {
     return $Call.ByID(4034438181, enabled, port, baudRate, autoRecord).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType4($result);
+        return $$createType6($result);
     }));
 }
 
 // Private type creation functions
-const $$createType0 = application$0.Result.createFrom($Create.Any);
-const $$createType1 = application$0.Result.createFrom($Create.Any);
-const $$createType2 = $Create.Map($Create.Any, $Create.Any);
-const $$createType3 = application$0.ChronoConfigDTO.createFrom;
-const $$createType4 = application$0.Result.createFrom($$createType3);
-const $$createType5 = application$0.ProfileDTO.createFrom;
+const $$createType0 = application$0.BallisticResultDTO.createFrom;
+const $$createType1 = application$0.Result.createFrom($$createType0);
+const $$createType2 = application$0.Result.createFrom($Create.Any);
+const $$createType3 = application$0.Result.createFrom($Create.Any);
+const $$createType4 = $Create.Map($Create.Any, $Create.Any);
+const $$createType5 = application$0.ChronoConfigDTO.createFrom;
 const $$createType6 = application$0.Result.createFrom($$createType5);
-const $$createType7 = $Create.Array($$createType5);
+const $$createType7 = application$0.OpticProfileDTO.createFrom;
 const $$createType8 = application$0.Result.createFrom($$createType7);
-const $$createType9 = application$0.ProjectileDTO.createFrom;
+const $$createType9 = $Create.Array($$createType7);
 const $$createType10 = application$0.Result.createFrom($$createType9);
-const $$createType11 = $Create.Array($$createType9);
+const $$createType11 = application$0.ProfileDTO.createFrom;
 const $$createType12 = application$0.Result.createFrom($$createType11);
-const $$createType13 = application$0.SessionDTO.createFrom;
+const $$createType13 = $Create.Array($$createType11);
 const $$createType14 = application$0.Result.createFrom($$createType13);
-const $$createType15 = application$0.StatisticsDTO.createFrom;
+const $$createType15 = application$0.ProjectileDTO.createFrom;
 const $$createType16 = application$0.Result.createFrom($$createType15);
-const $$createType17 = application$0.SessionMetaDTO.createFrom;
-const $$createType18 = $Create.Array($$createType17);
-const $$createType19 = application$0.Result.createFrom($$createType18);
-const $$createType20 = application$0.ChronoPollResultDTO.createFrom;
-const $$createType21 = application$0.Result.createFrom($$createType20);
-const $$createType22 = application$0.SightDTO.createFrom;
-const $$createType23 = application$0.Result.createFrom($$createType22);
-const $$createType24 = $Create.Array($$createType22);
-const $$createType25 = application$0.Result.createFrom($$createType24);
+const $$createType17 = $Create.Array($$createType15);
+const $$createType18 = application$0.Result.createFrom($$createType17);
+const $$createType19 = application$0.ReticleDTO.createFrom;
+const $$createType20 = application$0.Result.createFrom($$createType19);
+const $$createType21 = $Create.Array($$createType19);
+const $$createType22 = application$0.Result.createFrom($$createType21);
+const $$createType23 = application$0.SessionDTO.createFrom;
+const $$createType24 = application$0.Result.createFrom($$createType23);
+const $$createType25 = application$0.StatisticsDTO.createFrom;
+const $$createType26 = application$0.Result.createFrom($$createType25);
+const $$createType27 = application$0.SessionMetaDTO.createFrom;
+const $$createType28 = $Create.Array($$createType27);
+const $$createType29 = application$0.Result.createFrom($$createType28);
+const $$createType30 = application$0.ChronoPollResultDTO.createFrom;
+const $$createType31 = application$0.Result.createFrom($$createType30);
+const $$createType32 = application$0.SightDTO.createFrom;
+const $$createType33 = application$0.Result.createFrom($$createType32);
+const $$createType34 = $Create.Array($$createType32);
+const $$createType35 = application$0.Result.createFrom($$createType34);

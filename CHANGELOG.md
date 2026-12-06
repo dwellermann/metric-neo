@@ -7,6 +7,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.2.0] — 2026-12-07
+
+### Added
+- **Ballistik-Rechner** (ADR 004): Trajektorie, Drop/Drift, Restenergie, ToF, Click-Tabelle — Physik via `go_ballisticcalc` (LGPL-3.0, GPL-kompatibel), v0 manuell oder Ø aus Session, Wind, Zero, Temperatur
+- **Optik-Mechanik & Absehen** (ADR 005): OpticProfile (Klickwert MRAD/MOA/cm@100m, FFP/SFP + referenceZoom, Verstellbereich, Bauhöhe) und Reticle (Vektor-JSON → SVG) als getrennte JSON-Objekte; Migration von Legacy-Sights; Default-Reticle „Duplex"
+- `BallisticsView`: Formular + Trajektorie-Tabelle + SVG-Reticle mit Trajektorie-Overlay (MRAD/MOA, SFP-Skalierung)
+- Reticle-Editor (JSON) in der Optiken-Ansicht; Kaliber + BC-Modell (G1/G7) am Projektil (Pflicht für Rechner)
+
 ## [0.1.0] — 2026-12-06
 
 ### Added

@@ -55,7 +55,9 @@
     "name": "Name",
     "weight": "Weight (g)",
     "bc": "BC (Ballistic Coefficient)",
-    "edit": "Edit"
+    "edit": "Edit",
+    "diameter": "Caliber (mm)",
+    "bcDragModel": "BC model"
   },
   "sessions": {
     "title": "Sessions",
@@ -133,5 +135,50 @@
   },
   "validation": {
     "required": "Required"
+  },
+  "ballistics": {
+    "title": "Ballistics",
+    "description": "Trajectory, clicks & reticle overlay",
+    "projectile": "Projectile",
+    "profile": "Weapon / Profile",
+    "optic": "Optic (mechanical)",
+    "reticle": "Reticle",
+    "velocity": "v0 (m/s)",
+    "velocityHint": "empty = avg from session",
+    "session": "Session (v0 source)",
+    "zero": "Zero distance (m)",
+    "windSpeed": "Wind (m/s)",
+    "windDir": "Wind direction (°)",
+    "zoom": "Zoom",
+    "maxDist": "Max distance (m)",
+    "temp": "Temperature (°C)",
+    "calculate": "Calculate",
+    "distance": "Distance (m)",
+    "drop": "Drop (cm)",
+    "windage": "Drift (cm)",
+    "velocityShort": "v (m/s)",
+    "energy": "E (J)",
+    "tof": "ToF (s)",
+    "clicks": "Clicks",
+    "reticleView": "Reticle (overlay)",
+    "noReticle": "No reticle selected"
+  },
+  "optics": {
+    "clickValue": "Click value",
+    "clickUnit": "Click unit",
+    "focalPlane": "Focal plane",
+    "ffp": "FFP (1st focal)",
+    "sfp": "SFP (2nd focal)",
+    "minZoom": "Min magnification",
+    "maxZoom": "Max magnification",
+    "referenceZoom": "Reference zoom (SFP)",
+    "elevTravel": "Elevation travel (mrad)",
+    "windTravel": "Windage travel (mrad)",
+    "heightOverBore": "Height over bore (mm)"
+  },
+  "reticles": {
+    "title": "Reticles",
+    "primitives": "Primitives (JSON)",
+    "unit": "Unit"
   }
 }

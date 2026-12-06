@@ -55,7 +55,9 @@
     "name": "Name",
     "weight": "Gewicht (g)",
     "bc": "BC (Ballistic Coefficient)",
-    "edit": "Bearbeiten"
+    "edit": "Bearbeiten",
+    "diameter": "Kaliber (mm)",
+    "bcDragModel": "BC-Modell"
   },
   "sessions": {
     "title": "Sessions",
@@ -133,5 +135,50 @@
   },
   "validation": {
     "required": "Erforderlich"
+  },
+  "ballistics": {
+    "title": "Ballistik",
+    "description": "Trajektorie, Klicks & Absehen-Overlay",
+    "projectile": "Projektil",
+    "profile": "Waffe / Profil",
+    "optic": "Optik (mechanisch)",
+    "reticle": "Absehen",
+    "velocity": "v0 (m/s)",
+    "velocityHint": "leer = Ø aus Session",
+    "session": "Session (v0-Quelle)",
+    "zero": "Zero-Entfernung (m)",
+    "windSpeed": "Wind (m/s)",
+    "windDir": "Windrichtung (°)",
+    "zoom": "Zoom",
+    "maxDist": "Max. Distanz (m)",
+    "temp": "Temperatur (°C)",
+    "calculate": "Berechnen",
+    "distance": "Distanz (m)",
+    "drop": "Drop (cm)",
+    "windage": "Drift (cm)",
+    "velocityShort": "v (m/s)",
+    "energy": "E (J)",
+    "tof": "ToF (s)",
+    "clicks": "Klicks",
+    "reticleView": "Absehen (Overlay)",
+    "noReticle": "Kein Absehen gewählt"
+  },
+  "optics": {
+    "clickValue": "Klickwert",
+    "clickUnit": "Klick-Einheit",
+    "focalPlane": "Bildebene",
+    "ffp": "FFP (1. BE)",
+    "sfp": "SFP (2. BE)",
+    "minZoom": "Min. Vergrößerung",
+    "maxZoom": "Max. Vergrößerung",
+    "referenceZoom": "Referenz-Zoom (SFP)",
+    "elevTravel": "Verstellweg Elevation (mrad)",
+    "windTravel": "Verstellweg Windage (mrad)",
+    "heightOverBore": "Bauhöhe über Lauf (mm)"
+  },
+  "reticles": {
+    "title": "Absehen",
+    "primitives": "Primitives (JSON)",
+    "unit": "Einheit"
   }
 }

@@ -1,6 +1,6 @@
 # ADR 004: Externer Ballistik-Rechner (Trajektorie, Wind, Zeroing)
 
-* **Status:** Akzeptiert (Konzept) — Implementierung folgt
+* **Status:** Akzeptiert — Umsetzung v0.2.0 (Physik via go_ballisticcalc, LGPL-3.0)
 * **Datum:** 2026-12-04
 * **Autor:** Daniel Wellermann
 * **Projekt:** Metric Neo
@@ -19,18 +19,14 @@ Anwender erwarten einen Rechner, der:
 
 ## Entscheidung
 
-### 1. Physikalisches Modell: Punkt-Masse-Modell (3 DOF)
+### 1. Physikalisches Modell: Bibliothek `go_ballisticcalc` (externalballistics)
 
-Das Projektil wird als Punktmasse mit konstantem Gewicht modelliert. Bewegungsgleichung:
+Statt einer eigenen Integration nutzen wir **github.com/gehtsoft-usa/go_ballisticcalc** (LGPL-3.0 — als Dependency in unserer GPL-3.0-App zulässig; Lib-Source bleibt via GitHub-Link verfügbar, im About/Changelog vermerkt).
 
-```
-dv/dt = -(ρ · v² · C_D(M) · A / (2 · m)) · v_rel + g + Wind
-```
-
-* Drag-Kraft über den **ballistischen Koeffizienten (BC)** des Projektils (bereits in `Projectile.BC` vorhanden).
-* **Drag-Modell:** G1 oder G7 (wählbar), umgerechnet über Standard-Atmosphäre (ICAO: ρ₀ = 1.225 kg/m³, 15 °C, 1013.25 hPa). Das Projektil-Querschnitts-/Formfaktor wird über das Gx-Referenzprojektil normiert: `C_D = (m / (BC · d²)) · C_D,ref(M)` mit Kaliber d.
-* **Mach-Abhängigkeit:** C_D ist machzahlabhängig (transschalliger Bereich ist kritisch) — G1/G7-Tabellen werden interpoliert.
-* **Numerische Integration:** RK4 mit festem Schritt (z. B. dt = 0.0001 s) bis zur Zielentfernung; Sample-Rate für die Ausgabe: alle 10 m (bzw. konfigurierbar).
+* Punkt-Masse-Modell (3 DOF) mit G1/G7-Drag-Tabellen, ICAO-Atmosphäre (optional korrigiert), Windvektoren, optional Twist/Spin-Drift und Coriolis.
+* Unsere Domain bleibt dünn: BallisticInput-DTO → Lib-Objekte (Weapon/Ammunition/ShotParameters/WindInfo) → TrajectoryData-Samples → BallisticResult-DTO.
+* **SightAngle** wird von der Lib berechnet (Zero-Entfernung + Visierhöhe) und als `sightAngle` in die ShotParameters gesetzt.
+* Sample-Rate: `step` = 10 m bis `maxDistance` (default 500 m, konfigurierbar).
 
 ### 2. Eingaben (Input-DTO)
 
@@ -64,16 +60,13 @@ Aggregiert:
 ### 4. Architektur (DDD-konform)
 
 ```
-internal/domain/ballistics/        ← reine Physik, keine I/O, eigene Tests
-  drag.go          G1/G7-Tabellen, Mach-Interpolation
-  atmosphere.go    ICAO-Modell, Dichte aus Temperatur/Druck/Höhe
-  trajectory.go    RK4-Integration, Punkt-Masse-Modell
-  calculator.go    Calculate(input BallisticInput) → TrajectoryResult
 internal/application/ballistics_service.go + ballistics_dto.go
-  BallisticsCalculate(input) Result[TrajectoryDTO]   ← Wails-Binding in app.go
-  BallisticsFromSession(sessionID, ...)               ← v0 aus Session-Statistik
+  BallisticsCalculate(input) Result[BallisticResultDTO]  ← Wails-Binding in app.go
+  BallisticsFromSession(sessionID, ...)                  ← v0 aus Session-Statistik
+  (Physik delegiert an go_ballisticcalc; Domain-Schicht domain/ballistics entfällt)
 frontend: BallisticsView.vue + Route /ballistics + Sidebar-Eintrag
-  Eingabe-Formular (WForm) + Trajektorie-Tabelle (WTable) + SVG-Chart (Drop/Drift)
+  Eingabe-Formular (WForm) + Trajektorie-Tabelle (WTable) + SVG-Reticle mit Trajektorie-Overlay
+Optik/Reticle: siehe ADR 005
 ```
 
 Wichtig: Der Rechner arbeitet mit **Snapshot-Werten** (ADR 003) — historische Sessions bleiben konsistent, auch wenn Stammdaten später geändert werden.

@@ -2,8 +2,10 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"metric-neo/internal/application"
+	"metric-neo/internal/domain/entities"
 	"metric-neo/internal/infrastructure/chrono"
 	"os"
 	"sync"
@@ -23,6 +25,9 @@ type App struct {
 	projectileService *application.ProjectileService
 	sessionService    *application.SessionService
 	sightService      *application.SightService
+	opticService      *application.OpticService
+	reticleService    *application.ReticleService
+	ballisticsService *application.BallisticsService
 
 	chronoService      chrono.ChronoService
 	chronoVelocityChan chan float32
@@ -86,6 +91,17 @@ func (a *App) initializeServices() error {
 	a.projectileService = application.NewProjectileService(dataDir)
 	a.sessionService = application.NewSessionService(dataDir)
 	a.sightService = application.NewSightService(dataDir)
+	a.opticService = application.NewOpticService(dataDir)
+	a.reticleService = application.NewReticleService(dataDir)
+	a.ballisticsService = application.NewBallisticsService(a.projectileService, a.sessionService, a.profileService, a.opticService, a.reticleService)
+
+	// ADR 005: Legacy-Sights → OpticProfiles migrieren + Default-Reticle anlegen (idempotent)
+	if res := a.opticService.MigrateSightsToOptics(dataDir); !res.Success {
+		a.app.Logger.Warn("Sights→Optics migration failed", "error", res.Error)
+	}
+	if err := a.reticleService.EnsureDefaultReticle(); err != nil {
+		a.app.Logger.Warn("Default reticle failed", "error", err.Error())
+	}
 
 	if a.chronoService == nil {
 		a.chronoService = chrono.NewSerialChrono()
@@ -518,11 +534,11 @@ func (a *App) SightDeleteSight(id string) application.Result[bool] {
 // ==================== PROJECTILE SERVICE DELEGATION ====================
 
 // ProjectileCreateProjectile erstellt ein neues Projektil/Munitionstyp
-func (a *App) ProjectileCreateProjectile(name string, weightGrams float64, bc float64) application.Result[application.ProjectileDTO] {
+func (a *App) ProjectileCreateProjectile(name string, weightGrams float64, bc float64, diameterMM float64, bcDragModel string) application.Result[application.ProjectileDTO] {
 	if a.projectileService == nil {
 		return application.FailWithMessage[application.ProjectileDTO]("Services not initialized - setup not completed")
 	}
-	return a.projectileService.CreateProjectile(name, weightGrams, bc)
+	return a.projectileService.CreateProjectile(name, weightGrams, bc, diameterMM, bcDragModel)
 }
 
 // ProjectileLoadProjectile lädt ein Projektil nach ID
@@ -558,11 +574,11 @@ func (a *App) ProjectileUpdateBC(projectileID string, newBC float64) application
 }
 
 // ProjectileUpdateProjectile aktualisiert die Basisdaten eines Projektils
-func (a *App) ProjectileUpdateProjectile(projectileID string, name string, weightGrams float64, bc float64) application.Result[application.ProjectileDTO] {
+func (a *App) ProjectileUpdateProjectile(projectileID string, name string, weightGrams float64, bc float64, diameterMM float64, bcDragModel string) application.Result[application.ProjectileDTO] {
 	if a.projectileService == nil {
 		return application.FailWithMessage[application.ProjectileDTO]("Services not initialized - setup not completed")
 	}
-	return a.projectileService.UpdateProjectile(projectileID, name, weightGrams, bc)
+	return a.projectileService.UpdateProjectile(projectileID, name, weightGrams, bc, diameterMM, bcDragModel)
 }
 
 // ==================== SESSION SERVICE DELEGATION ====================
@@ -629,4 +645,87 @@ func (a *App) SessionUpdateNote(sessionID string, note string) application.Resul
 		return application.FailWithMessage[application.SessionDTO]("Services not initialized - setup not completed")
 	}
 	return a.sessionService.UpdateNote(sessionID, note)
+}
+
+// ==================== OPTIC PROFILE (ADR 005) ====================
+
+func (a *App) OpticCreateOptic(modelName string, typ string, weightG float64, clickValue float64, clickUnit string, focalPlane string, minZoom float64, maxZoom float64, referenceZoom float64, totalElevationMRAD float64, totalWindageMRAD float64, heightOverBoreMM float64) application.Result[application.OpticProfileDTO] {
+	if a.opticService == nil {
+		return application.FailWithMessage[application.OpticProfileDTO]("Services not initialized - setup not completed")
+	}
+	return a.opticService.CreateOptic(application.OpticProfileDTO{
+		ModelName: modelName, Type: typ, WeightG: weightG,
+		ClickValue: clickValue, ClickUnit: clickUnit, FocalPlane: focalPlane,
+		MinZoom: minZoom, MaxZoom: maxZoom, ReferenceZoom: referenceZoom,
+		TotalElevationTravelMRAD: totalElevationMRAD, TotalWindageTravelMRAD: totalWindageMRAD,
+		HeightOverBoreMM: heightOverBoreMM,
+	})
+}
+
+func (a *App) OpticListOptics() application.Result[[]application.OpticProfileDTO] {
+	if a.opticService == nil {
+		return application.FailWithMessage[[]application.OpticProfileDTO]("Services not initialized - setup not completed")
+	}
+	return a.opticService.ListOptics()
+}
+
+func (a *App) OpticUpdateOptic(d application.OpticProfileDTO) application.Result[application.OpticProfileDTO] {
+	if a.opticService == nil {
+		return application.FailWithMessage[application.OpticProfileDTO]("Services not initialized - setup not completed")
+	}
+	return a.opticService.UpdateOptic(d)
+}
+
+func (a *App) OpticDeleteOptic(id string) application.Result[bool] {
+	if a.opticService == nil {
+		return application.FailWithMessage[bool]("Services not initialized - setup not completed")
+	}
+	return a.opticService.DeleteOptic(id)
+}
+
+// ==================== RETICLE (ADR 005) ====================
+
+func (a *App) ReticleListReticles() application.Result[[]application.ReticleDTO] {
+	if a.reticleService == nil {
+		return application.FailWithMessage[[]application.ReticleDTO]("Services not initialized - setup not completed")
+	}
+	return a.reticleService.ListReticles()
+}
+
+func (a *App) ReticleCreateReticle(name string, unit string, primitivesJSON string) application.Result[application.ReticleDTO] {
+	if a.reticleService == nil {
+		return application.FailWithMessage[application.ReticleDTO]("Services not initialized - setup not completed")
+	}
+	var prims []entities.ReticlePrimitive
+	if err := json.Unmarshal([]byte(primitivesJSON), &prims); err != nil {
+		return application.FailWithMessage[application.ReticleDTO]("Primitives-JSON ungültig: " + err.Error())
+	}
+	return a.reticleService.CreateReticle(application.ReticleDTO{Name: name, Unit: unit, Primitives: prims})
+}
+
+func (a *App) ReticleUpdateReticle(id string, name string, unit string, primitivesJSON string) application.Result[application.ReticleDTO] {
+	if a.reticleService == nil {
+		return application.FailWithMessage[application.ReticleDTO]("Services not initialized - setup not completed")
+	}
+	var prims []entities.ReticlePrimitive
+	if err := json.Unmarshal([]byte(primitivesJSON), &prims); err != nil {
+		return application.FailWithMessage[application.ReticleDTO]("Primitives-JSON ungültig: " + err.Error())
+	}
+	return a.reticleService.UpdateReticle(application.ReticleDTO{ID: id, Name: name, Unit: unit, Primitives: prims})
+}
+
+func (a *App) ReticleDeleteReticle(id string) application.Result[bool] {
+	if a.reticleService == nil {
+		return application.FailWithMessage[bool]("Services not initialized - setup not completed")
+	}
+	return a.reticleService.DeleteReticle(id)
+}
+
+// ==================== BALLISTICS (ADR 004) ====================
+
+func (a *App) BallisticsCalculate(in application.BallisticInputDTO) application.Result[application.BallisticResultDTO] {
+	if a.ballisticsService == nil {
+		return application.FailWithMessage[application.BallisticResultDTO]("Services not initialized - setup not completed")
+	}
+	return a.ballisticsService.Calculate(in)
 }

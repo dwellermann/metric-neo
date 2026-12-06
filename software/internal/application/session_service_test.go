@@ -13,7 +13,7 @@ func TestSessionService_CreateSession(t *testing.T) {
 	sessionService := NewSessionService(dir)
 
 	profileResult := profileService.CreateProfile("Test Profile", "air_rifle", 420.0, 500.0, 50.0)
-	projectileResult := projectileService.CreateProjectile("JSB Exact", 0.547, 0.024)
+	projectileResult := projectileService.CreateProjectile("JSB Exact", 0.547, 0.024, 4.52, "G1")
 
 	if !profileResult.Success || !projectileResult.Success {
 		t.Fatal("Setup failed")
@@ -61,7 +61,7 @@ func TestSessionService_SnapshotIsolation(t *testing.T) {
 
 	// Erstelle Profile und Projectile
 	profileResult := profileService.CreateProfile("Original Profile", "air_rifle", 420.0, 500.0, 50.0)
-	projectileResult := projectileService.CreateProjectile("Original Pellet", 0.547, 0.024)
+	projectileResult := projectileService.CreateProjectile("Original Pellet", 0.547, 0.024, 4.52, "G1")
 
 	profileID := profileResult.Data.ID
 	projectileID := projectileResult.Data.ID
@@ -102,7 +102,7 @@ func TestSessionService_RecordShots(t *testing.T) {
 
 	// Setup
 	profileResult := profileService.CreateProfile("Test", "air_rifle", 420.0, 500.0, 50.0)
-	projectileResult := projectileService.CreateProjectile("Test", 0.547, 0.024)
+	projectileResult := projectileService.CreateProjectile("Test", 0.547, 0.024, 4.52, "G1")
 
 	sessionResult := sessionService.CreateSession(
 		profileResult.Data.ID,
@@ -150,7 +150,7 @@ func TestSessionService_GetStatistics(t *testing.T) {
 
 	// Setup
 	profileResult := profileService.CreateProfile("Test", "air_rifle", 420.0, 500.0, 50.0)
-	projectileResult := projectileService.CreateProjectile("Test", 0.547, 0.024)
+	projectileResult := projectileService.CreateProjectile("Test", 0.547, 0.024, 4.52, "G1")
 
 	sessionResult := sessionService.CreateSession(
 		profileResult.Data.ID,
@@ -215,7 +215,7 @@ func TestSessionService_ListSessions(t *testing.T) {
 
 	// Setup
 	profileResult := profileService.CreateProfile("Test", "air_rifle", 420.0, 500.0, 50.0)
-	projectileResult := projectileService.CreateProjectile("Test", 0.547, 0.024)
+	projectileResult := projectileService.CreateProjectile("Test", 0.547, 0.024, 4.52, "G1")
 
 	// Erstelle mehrere Sessions
 	sessionService.CreateSession(profileResult.Data.ID, projectileResult.Data.ID, nil, "Session 1")
@@ -253,7 +253,7 @@ func TestSessionService_MarkShotInvalid(t *testing.T) {
 
 	// Setup
 	profileResult := profileService.CreateProfile("Test", "air_rifle", 420.0, 500.0, 50.0)
-	projectileResult := projectileService.CreateProjectile("Test", 0.547, 0.024)
+	projectileResult := projectileService.CreateProjectile("Test", 0.547, 0.024, 4.52, "G1")
 
 	sessionResult := sessionService.CreateSession(
 		profileResult.Data.ID,
